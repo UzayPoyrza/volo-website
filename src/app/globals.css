@@ -209,9 +209,36 @@ header {
 }
 .hero-device-right {
   z-index: 1;
-  left: 50%; margin-left: -25px; top: 0px;
-  transform: perspective(1800px) rotateZ(8deg) rotateY(-16deg) rotateX(4deg) scale(0.97);
+  width: 280px; height: 400px;
+  left: 50%; margin-left: -40px; top: 30px;
+  transform: perspective(1800px) rotateZ(6deg) rotateY(-14deg) rotateX(4deg) scale(0.97);
   animation: float-right 5s ease-in-out 0.5s infinite;
+}
+
+/* iPad frame overlay (same technique as iPhone) */
+.ipad-wrap {
+  position: relative;
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.18))
+         drop-shadow(0 8px 16px rgba(0,0,0,0.12))
+         drop-shadow(0 2px 6px rgba(0,0,0,0.08));
+}
+.ipad-screenshot {
+  position: absolute;
+  top: 2.2%; left: 3.2%; right: 3.2%; bottom: 2.2%;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ipad-screenshot img {
+  width: 100%; height: 100%;
+  object-fit: fill; display: block;
+}
+.ipad-frame-img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 2;
 }
 
 @keyframes float-left {
@@ -231,13 +258,22 @@ header {
          drop-shadow(0 8px 16px rgba(0,0,0,0.08));
 }
 
+/* Two phones side by side in a feature */
+.feature-phones-duo {
+  display: flex; justify-content: center; gap: 1.5rem;
+}
+.feature-phones-duo .feature-device { width: 240px; height: 492px; }
+
 @media (max-width: 1024px) {
-  .hero-phones { height: 440px; }
-  .hero-device { width: 175px; height: 359px; }
+  .hero-phones { height: 400px; }
+  .hero-device { width: 160px; height: 328px; }
   .device-screenshot { border-radius: 26px; }
-  .hero-device-left { margin-left: -160px; top: 50px; }
-  .hero-device-right { margin-left: -15px; top: 10px; }
+  .hero-device-left { margin-left: -150px; top: 40px; }
+  .hero-device-right { width: 210px; height: 300px; margin-left: -25px; top: 20px; }
+  .ipad-wrap { padding: 8px; border-radius: 14px; }
+  .ipad-wrap img { border-radius: 6px; }
   .feature-device { width: 230px; height: 471px; }
+  .feature-phones-duo .feature-device { width: 190px; height: 390px; }
   @keyframes float-left {
     0%, 100% { transform: perspective(1800px) rotateZ(-10deg) rotateY(25deg) rotateX(3deg) translateY(0); }
     50% { transform: perspective(1800px) rotateZ(-10deg) rotateY(25deg) rotateX(3deg) translateY(-8px); }

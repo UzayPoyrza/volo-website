@@ -83,9 +83,13 @@ function PhoneMockup({ screen, alt = "App screenshot" }: { screen: string; alt?:
 }
 
 const featureScreens: Record<string, string> = {
-  suitability: "/screen-taf.png",
+  suitability: "/screen-ops.png",
   nat: "/screen-nat.png",
   departure: "/screen-tools.png",
+};
+
+const featureScreens2: Record<string, string> = {
+  suitability: "/screen-taf.png",
 };
 
 /* ── Radar ── */
@@ -199,7 +203,12 @@ export default function Home() {
                   <PhoneMockup screen="/screen-home.png" alt="Volo home screen" />
                 </div>
                 <div className="hero-device hero-device-right">
-                  <PhoneMockup screen="/screen-ops.png" alt="Ops Suitability screen" />
+                  <div className="ipad-wrap">
+                    <div className="ipad-screenshot">
+                      <img src="/screen-ipad.jpg" alt="Volo on iPad" />
+                    </div>
+                    <img className="ipad-frame-img" src="/ipad-frame.png" alt="" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -257,11 +266,22 @@ export default function Home() {
                     </ScrollReveal>
                     <ScrollReveal direction={reversed ? "left" : "right"} delay={150} className={reversed ? "lg:[direction:ltr]" : ""}>
                       {featureScreens[feature.visual] && (
-                        <div className="flex justify-center">
-                          <div className="feature-device">
-                            <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                        featureScreens2[feature.visual] ? (
+                          <div className="feature-phones-duo">
+                            <div className="feature-device">
+                              <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                            </div>
+                            <div className="feature-device">
+                              <PhoneMockup screen={featureScreens2[feature.visual]} alt={`${feature.title} detail`} />
+                            </div>
                           </div>
-                        </div>
+                        ) : (
+                          <div className="flex justify-center">
+                            <div className="feature-device">
+                              <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                            </div>
+                          </div>
+                        )
                       )}
                     </ScrollReveal>
                   </div>
@@ -281,11 +301,22 @@ export default function Home() {
                         </p>
                       </div>
                       {featureScreens[feature.visual] && (
-                        <div className="mt-10 flex justify-center">
-                          <div className="feature-device">
-                            <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                        featureScreens2[feature.visual] ? (
+                          <div className="feature-phones-duo mt-10">
+                            <div className="feature-device">
+                              <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                            </div>
+                            <div className="feature-device">
+                              <PhoneMockup screen={featureScreens2[feature.visual]} alt={`${feature.title} detail`} />
+                            </div>
                           </div>
-                        </div>
+                        ) : (
+                          <div className="mt-10 flex justify-center">
+                            <div className="feature-device">
+                              <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                            </div>
+                          </div>
+                        )
                       )}
                     </ScrollReveal>
                   </div>
