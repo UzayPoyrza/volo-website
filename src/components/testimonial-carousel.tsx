@@ -4,19 +4,14 @@ import { useState } from "react";
 
 const testimonials = [
   {
-    quote: "Volo completely changed my pre-flight workflow. What used to take 15 minutes now takes seconds.",
-    name: "Capt. Mehmet Y.",
-    role: "A330 Captain, Turkish Airlines",
+    quote: "\u00d6zellikle Operational Suitability ve NAT HLA mod\u00fclleri sayesinde 30dk s\u00fcren haz\u0131rl\u0131k safhas\u0131 1 dakikan\u0131n alt\u0131nda ger\u00e7ekle\u015febiliyor.",
+    name: "Capt. Ibrahim Poyraz",
+    role: "B777 Captain, Turkish Airlines",
   },
   {
-    quote: "The NAT route checker alone saves me so much time on long-haul. Absolutely essential app.",
-    name: "F/O Elif K.",
-    role: "B777 First Officer, Turkish Airlines",
-  },
-  {
-    quote: "Finally an app built by someone who actually flies the line. Every tool is exactly what you need.",
-    name: "Capt. Burak S.",
-    role: "B737 Captain, Turkish Airlines",
+    quote: "Bizim OPF ile harika \u00e7al\u0131\u015f\u0131yor. 5 dk i\u00e7inde (kopyalama h\u0131z\u0131n\u0131za ba\u011fl\u0131) NAT brifingi i\u00e7in her \u015fey haz\u0131r hale geliyor.",
+    name: "Capt. \u015eerif G.",
+    role: "Captain Pilot, Turkish Airlines",
   },
 ];
 
