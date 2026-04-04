@@ -4,14 +4,14 @@ import { useState } from "react";
 
 const testimonials = [
   {
-    quote: "With the Operational Suitability and NAT HLA modules, the 30-minute preparation phase can now be done in under a minute.",
-    original: "\u00d6zellikle Operational Suitability ve NAT HLA mod\u00fclleri sayesinde 30dk s\u00fcren haz\u0131rl\u0131k safhas\u0131 1 dakikan\u0131n alt\u0131nda ger\u00e7ekle\u015febiliyor.",
+    quote: "...with the Operational Suitability and NAT HLA modules, the 30-minute preparation phase can now be done in under a minute.",
+    original: "...\u00d6zellikle Operational Suitability ve NAT HLA mod\u00fclleri sayesinde 30dk s\u00fcren haz\u0131rl\u0131k safhas\u0131 1 dakikan\u0131n alt\u0131nda ger\u00e7ekle\u015febiliyor.",
     name: "Capt. I. P.",
     role: "B777 Captain Pilot, Turkish Airlines",
   },
   {
-    quote: "Works great with our OPF. In 5 minutes (depending on how fast you copy) everything is ready for the NAT briefing.",
-    original: "Bizim OPF ile harika \u00e7al\u0131\u015f\u0131yor. 5 dk i\u00e7inde (kopyalama h\u0131z\u0131n\u0131za ba\u011fl\u0131) NAT brifingi i\u00e7in her \u015fey haz\u0131r hale geliyor.",
+    quote: "...works great with our OPF. In 5 minutes (depending on how fast you copy) everything is ready for the NAT briefing.",
+    original: "...Bizim OPF ile harika \u00e7al\u0131\u015f\u0131yor. 5 dk i\u00e7inde (kopyalama h\u0131z\u0131n\u0131za ba\u011fl\u0131) NAT brifingi i\u00e7in her \u015fey haz\u0131r hale geliyor.",
     name: "Capt. \u015e. G.",
     role: "Captain Pilot, Turkish Airlines",
   },
