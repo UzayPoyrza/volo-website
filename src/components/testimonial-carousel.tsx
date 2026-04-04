@@ -21,7 +21,7 @@ export function TestimonialCarousel() {
 
   return (
     <section className="border-b border-border-custom/15 py-5">
-      <div className="mx-auto flex max-w-[1400px] items-center gap-6 px-10 lg:px-14">
+      <div className="mx-auto flex max-w-[1400px] items-start gap-6 px-10 lg:px-14">
         <button
           onClick={() => setIdx((idx - 1 + testimonials.length) % testimonials.length)}
           className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-accent-cyan text-accent-cyan transition-opacity hover:opacity-70"
@@ -32,13 +32,15 @@ export function TestimonialCarousel() {
           </svg>
         </button>
 
-        <div className="min-w-0 flex-1 text-center">
-          <p className="text-[15px] leading-relaxed text-text-secondary">
-            &ldquo;{t.quote}&rdquo;
-          </p>
-          <p className="mt-1.5 text-[13px] font-medium text-text-dim">
-            - {t.name}, {t.role}
-          </p>
+        <div className="flex min-h-[70px] min-w-0 flex-1 items-center justify-center text-center">
+          <div>
+            <p className="text-[15px] leading-relaxed text-text-secondary">
+              &ldquo;{t.quote}&rdquo;
+            </p>
+            <p className="mt-1.5 text-[13px] font-medium text-text-dim">
+              - {t.name}, {t.role}
+            </p>
+          </div>
         </div>
 
         <button
