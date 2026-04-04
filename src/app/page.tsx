@@ -1,4 +1,5 @@
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { TestimonialCarousel } from "@/components/testimonial-carousel";
 import { ShieldCheck, Clock3, Languages, Cloud } from "lucide-react";
 
 /* ── Data ── */
@@ -152,7 +153,7 @@ export default function Home() {
         <div className="relative z-10 mx-auto w-full max-w-[1400px]">
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
             {/* Left — Copy */}
-            <div>
+            <div className="text-center lg:text-left">
               <h1 className="animate-fade-up mt-10 text-[clamp(3rem,5.5vw,5rem)] font-bold leading-[1.1] tracking-[-0.025em]">
                 Your flight ops
                 <br />
@@ -162,12 +163,12 @@ export default function Home() {
                 </span>
               </h1>
 
-              <p className="animate-fade-up delay-400 mt-8 max-w-[500px] text-[18px] leading-relaxed text-text-secondary">
+              <p className="animate-fade-up delay-400 mx-auto mt-8 max-w-[500px] text-[18px] leading-relaxed text-text-secondary lg:mx-0">
                 Check weather suitability, calculate crew rest and slot times,
                 verify NAT routes, and run cabin briefings — all offline, from one app.
               </p>
 
-              <div className="animate-fade-up delay-500 mt-10 flex flex-wrap items-center gap-5">
+              <div className="animate-fade-up delay-500 mt-10 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
                 <a
                   href="#features"
                   className="inline-flex items-center gap-2.5 rounded-xl bg-accent-cyan px-8 py-4 text-[15px] font-semibold text-background transition-all hover:shadow-[0_0_32px_rgba(0,212,255,0.18)]"
@@ -199,43 +200,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── TRUST STRIP ── */}
-      <section className="border-y border-border-custom/15 py-16">
-        <div className="mx-auto max-w-[1400px] px-10 lg:px-14">
-          <ScrollReveal>
-            <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
-              {trustItems.map((item) => (
-                <div key={item.label} className="text-center">
-                  <div className="mx-auto mb-4 flex h-[54px] w-[54px] items-center justify-center text-accent-cyan">
-                    <item.icon className="h-[54px] w-[54px]" strokeWidth={1.75} aria-hidden="true" />
-                  </div>
-                  <p className="text-[14px] font-medium tracking-wide text-text-secondary">{item.label}</p>
-                </div>
-              ))}
+      {/* ── TRUST STRIP (marquee) ── */}
+      <section className="marquee-section border-y border-border-custom/15 overflow-hidden py-10">
+        <div className="marquee-track flex w-max gap-16">
+          {[...trustItems, ...trustItems].map((item, i) => (
+            <div key={`${item.label}-${i}`} className="flex shrink-0 items-center gap-3">
+              <item.icon className="h-6 w-6 text-accent-cyan" strokeWidth={1.75} aria-hidden="true" />
+              <span className="whitespace-nowrap text-[14px] font-medium tracking-wide text-text-secondary">{item.label}</span>
             </div>
-          </ScrollReveal>
+          ))}
         </div>
       </section>
 
 
+      {/* ── TESTIMONIALS ── */}
+      <TestimonialCarousel />
+
       {/* ── FEATURE SHOWCASE ── */}
       <section id="features" className="py-28">
         <div className="mx-auto max-w-[1400px] px-10 lg:px-14">
-          <ScrollReveal>
-            <div className="mb-24 max-w-[650px]">
-              <p className="mb-5 text-[14px] font-medium uppercase tracking-[0.15em] text-accent-cyan">
-                Features
-              </p>
-              <h2 className="text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.15] tracking-[-0.02em]">
-                Every tool solves a real cockpit problem
-              </h2>
-              <p className="mt-6 text-[17px] leading-relaxed text-text-secondary">
-                Three flagship features powered by live aviation data, plus six
-                more calculators and references — all working offline.
-              </p>
-            </div>
-          </ScrollReveal>
-
           <div className="space-y-36">
             {showcaseFeatures.map((feature, i) => {
               const reversed = i % 2 === 1;
