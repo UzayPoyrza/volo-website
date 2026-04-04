@@ -1,5 +1,4 @@
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { AnimatedCounter } from "@/components/animated-counter";
 import { ShieldCheck, Clock3, Languages, Cloud } from "lucide-react";
 
 /* ── Data ── */
@@ -57,7 +56,7 @@ const trustItems = [
     icon: ShieldCheck,
   },
   {
-    label: "Real-Time Data",
+    label: "11 Pilot Tools",
     icon: Clock3,
   },
   {
@@ -70,87 +69,22 @@ const trustItems = [
   },
 ];
 
-/* ── Visual mocks ── */
-function SuitabilityMock() {
+/* ── Phone mockup (Neurotype-style) ── */
+function PhoneMockup({ screen, alt = "App screenshot" }: { screen: string; alt?: string }) {
   return (
-    <div className="rounded-2xl border border-card-border/50 bg-card-bg/70 p-7">
-      <div className="mb-5 flex items-center justify-between">
-        <span className="text-[15px] font-medium text-text-secondary">Suitability Check</span>
-        <span className="font-mono text-[12px] text-text-dim">3 airports</span>
+    <div className="device-wrap">
+      <div className="device-screenshot">
+        <img src={screen} alt={alt} />
       </div>
-      {[
-        { icao: "EGLL", name: "Heathrow", status: "SUITABLE", color: "text-accent-green", bg: "bg-accent-green/5", border: "border-accent-green/15" },
-        { icao: "LFPG", name: "De Gaulle", status: "MARGINAL", color: "text-accent-amber", bg: "bg-accent-amber/5", border: "border-accent-amber/15" },
-        { icao: "EHAM", name: "Schiphol", status: "SUITABLE", color: "text-accent-green", bg: "bg-accent-green/5", border: "border-accent-green/15" },
-      ].map((apt) => (
-        <div key={apt.icao} className={`mb-3 flex items-center justify-between rounded-xl border ${apt.border} ${apt.bg} px-6 py-4 last:mb-0`}>
-          <div className="flex items-center gap-4">
-            <span className="font-mono text-[16px] font-semibold text-foreground">{apt.icao}</span>
-            <span className="text-[14px] text-text-dim">{apt.name}</span>
-          </div>
-          <span className={`font-mono text-[13px] font-medium ${apt.color}`}>{apt.status}</span>
-        </div>
-      ))}
+      <img className="device-frame-img" src="/iphone-frame.png" alt="" />
     </div>
   );
 }
 
-function NatMock() {
-  return (
-    <div className="rounded-2xl border border-card-border/50 bg-card-bg/70 p-7">
-      <div className="mb-5 flex items-center justify-between">
-        <span className="text-[15px] font-medium text-text-secondary">Route Validation</span>
-        <span className="font-mono text-[12px] text-accent-green">VALID</span>
-      </div>
-      <div className="space-y-2.5">
-        {[
-          { wpt: "MALOT", dist: "\u2014", brg: "\u2014" },
-          { wpt: "56N020W", dist: "342 nm", brg: "312\u00b0" },
-          { wpt: "57N030W", dist: "387 nm", brg: "298\u00b0" },
-          { wpt: "56N040W", dist: "401 nm", brg: "284\u00b0" },
-          { wpt: "CLAVY", dist: "256 nm", brg: "271\u00b0" },
-        ].map((leg, i) => (
-          <div key={i} className="flex items-center justify-between rounded-xl bg-background/40 px-5 py-3">
-            <span className="font-mono text-[14px] font-medium text-accent-cyan">{leg.wpt}</span>
-            <div className="flex items-center gap-6">
-              <span className="font-mono text-[13px] text-text-secondary">{leg.dist}</span>
-              <span className="font-mono text-[13px] text-text-dim">{leg.brg}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function DepartureMock() {
-  return (
-    <div className="rounded-2xl border border-card-border/50 bg-card-bg/70 p-7">
-      <div className="mb-5 flex items-center justify-between">
-        <span className="text-[15px] font-medium text-text-secondary">Departure Info</span>
-        <span className="font-mono text-[12px] text-accent-cyan">THY 1990</span>
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        {[
-          { label: "Runway", value: "35L", color: "text-accent-cyan" },
-          { label: "SID", value: "BAVMA 2A", color: "text-accent-green" },
-          { label: "CTOT", value: "08:25Z", color: "text-accent-amber" },
-          { label: "Gate", value: "F12", color: "text-foreground" },
-        ].map((item) => (
-          <div key={item.label} className="rounded-xl border border-border-custom/25 bg-background/30 px-5 py-5">
-            <p className="mb-2 text-[12px] font-medium uppercase tracking-wider text-text-dim">{item.label}</p>
-            <p className={`font-mono text-2xl font-bold ${item.color}`}>{item.value}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-const visuals: Record<string, () => React.ReactNode> = {
-  suitability: SuitabilityMock,
-  nat: NatMock,
-  departure: DepartureMock,
+const featureScreens: Record<string, string> = {
+  suitability: "/screen-taf.png",
+  nat: "/screen-nat.png",
+  departure: "/screen-tools.png",
 };
 
 /* ── Radar ── */
@@ -196,57 +130,6 @@ function RadarSweep() {
   );
 }
 
-/* ── MFD ── */
-function MfdDisplay() {
-  return (
-    <div className="rounded-2xl border border-card-border/50 bg-card-bg/60 p-6 backdrop-blur-sm">
-      <div className="mb-5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="animate-blink h-2 w-2 rounded-full bg-accent-green" />
-          <span className="font-mono text-[11px] uppercase tracking-widest text-accent-green">Online</span>
-        </div>
-        <span className="font-mono text-[11px] text-text-dim">v1.0.0</span>
-      </div>
-      <div className="mb-4 rounded-xl border border-border-custom/25 bg-background/40 p-5">
-        <div className="mb-3 flex items-center justify-between">
-          <span className="text-[12px] font-medium uppercase tracking-wider text-text-dim">Active route</span>
-          <span className="font-mono text-[12px] text-accent-cyan">THY 1990</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <div className="text-center">
-            <p className="text-2xl font-bold">LTFM</p>
-            <p className="text-[12px] text-text-dim">Istanbul</p>
-          </div>
-          <div className="flex flex-1 items-center px-5">
-            <div className="h-px flex-1 bg-gradient-to-r from-accent-cyan/30 to-transparent" />
-            <div className="mx-3 flex h-8 w-8 items-center justify-center rounded-full border border-accent-cyan/20 bg-accent-cyan/5">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="text-accent-cyan">
-                <path d="M2 7h10m0 0L8.5 3.5M12 7L8.5 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
-            <div className="h-px flex-1 bg-gradient-to-l from-accent-green/30 to-transparent" />
-          </div>
-          <div className="text-center">
-            <p className="text-2xl font-bold">EGLL</p>
-            <p className="text-[12px] text-text-dim">London</p>
-          </div>
-        </div>
-      </div>
-      <div className="grid grid-cols-3 gap-2.5">
-        {[
-          { label: "OPS SUIT", value: "OK", color: "text-accent-green" },
-          { label: "REST", value: "12:40", color: "text-accent-cyan" },
-          { label: "CTOT", value: "08:25Z", color: "text-accent-amber" },
-        ].map((item) => (
-          <div key={item.label} className="rounded-lg border border-border-custom/20 bg-background/25 px-3 py-3 text-center">
-            <p className="mb-1.5 font-mono text-[10px] uppercase tracking-widest text-text-dim">{item.label}</p>
-            <p className={`font-mono text-[15px] font-bold ${item.color}`}>{item.value}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /* ══════════════════════ PAGE ══════════════════════ */
 export default function Home() {
@@ -270,17 +153,7 @@ export default function Home() {
           <div className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
             {/* Left — Copy */}
             <div>
-              <div className="animate-fade-up">
-                <span className="inline-flex items-center gap-2.5 rounded-full border border-border-custom/30 bg-card-bg/50 px-5 py-2.5 text-[14px] text-text-secondary backdrop-blur-sm">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-green" />
-                  </span>
-                  Pilot companion app
-                </span>
-              </div>
-
-              <h1 className="animate-fade-up delay-200 mt-10 text-[clamp(3rem,5.5vw,5rem)] font-bold leading-[1.1] tracking-[-0.025em]">
+              <h1 className="animate-fade-up mt-10 text-[clamp(3rem,5.5vw,5rem)] font-bold leading-[1.1] tracking-[-0.025em]">
                 Your flight ops
                 <br />
                 toolkit,{" "}
@@ -311,9 +184,16 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right — MFD */}
-            <div className="animate-fade-up delay-600 hidden lg:block">
-              <MfdDisplay />
+            {/* Right — Phone Mockups */}
+            <div className="animate-fade-up delay-600 order-first lg:order-none">
+              <div className="hero-phones">
+                <div className="hero-device hero-device-left">
+                  <PhoneMockup screen="/screen-home.png" alt="Volo home screen" />
+                </div>
+                <div className="hero-device hero-device-right">
+                  <PhoneMockup screen="/screen-ops.png" alt="Ops Suitability screen" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -337,26 +217,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── STATS ── */}
-      <section className="py-20">
-        <div className="mx-auto max-w-[1100px] px-10 lg:px-14">
-          <div className="grid grid-cols-2 gap-10 md:grid-cols-2">
-            {[
-              { target: 11, suffix: "", label: "Pilot Tools" },
-              { target: 0, suffix: "", label: "Ads, Ever", static: true },
-            ].map((stat, i) => (
-              <ScrollReveal key={stat.label} delay={i * 120}>
-                <div className="text-center">
-                  <p className="font-mono text-[46px] font-bold leading-none text-accent-cyan md:text-[54px]">
-                    {stat.static ? "0" : <AnimatedCounter target={stat.target} suffix={stat.suffix} />}
-                  </p>
-                  <p className="mt-4 text-[14px] font-medium tracking-wide text-text-secondary">{stat.label}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── FEATURE SHOWCASE ── */}
       <section id="features" className="py-28">
@@ -378,7 +238,6 @@ export default function Home() {
 
           <div className="space-y-36">
             {showcaseFeatures.map((feature, i) => {
-              const Visual = visuals[feature.visual];
               const reversed = i % 2 === 1;
               return (
                 <div key={feature.tag} className={`grid items-center gap-14 lg:grid-cols-2 lg:gap-24 ${reversed ? "lg:[direction:rtl]" : ""}`}>
@@ -406,7 +265,13 @@ export default function Home() {
                     </div>
                   </ScrollReveal>
                   <ScrollReveal direction={reversed ? "left" : "right"} delay={150} className={reversed ? "lg:[direction:ltr]" : ""}>
-                    {Visual && <Visual />}
+                    {featureScreens[feature.visual] && (
+                      <div className="flex justify-center">
+                        <div className="feature-device">
+                          <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                        </div>
+                      </div>
+                    )}
                   </ScrollReveal>
                 </div>
               );

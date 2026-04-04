@@ -153,6 +153,93 @@ header {
   box-shadow: 0 12px 40px -12px rgba(0, 212, 255, 0.06);
 }
 
+/* ── Phone mockups (Neurotype-style) ── */
+.device-wrap {
+  position: relative;
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.18))
+         drop-shadow(0 8px 16px rgba(0,0,0,0.12))
+         drop-shadow(0 2px 6px rgba(0,0,0,0.08));
+}
+.device-screenshot {
+  position: absolute;
+  top: 1.4%; left: 3.6%; right: 3.6%; bottom: 1.4%;
+  border-radius: 32px;
+  overflow: hidden;
+}
+.device-screenshot img {
+  width: 100%; height: 100%;
+  object-fit: fill; display: block;
+}
+.device-frame-img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Hero phones */
+.hero-phones {
+  position: relative;
+  display: flex; justify-content: center; align-items: center;
+  height: 640px;
+}
+.hero-device {
+  position: absolute;
+  width: 268px; height: 550px;
+}
+.hero-device-left {
+  z-index: 2;
+  left: 50%; margin-left: -250px; top: 60px;
+  transform: perspective(1800px) rotateZ(-10deg) rotateY(25deg) rotateX(3deg);
+  animation: float-left 5s ease-in-out infinite;
+}
+.hero-device-right {
+  z-index: 1;
+  left: 50%; margin-left: -30px; top: -20px;
+  transform: perspective(1800px) rotateZ(8deg) rotateY(-16deg) rotateX(4deg) scale(0.97);
+  animation: float-right 5s ease-in-out 0.5s infinite;
+}
+
+@keyframes float-left {
+  0%, 100% { transform: perspective(1800px) rotateZ(-10deg) rotateY(25deg) rotateX(3deg) translateY(0); }
+  50% { transform: perspective(1800px) rotateZ(-10deg) rotateY(25deg) rotateX(3deg) translateY(-12px); }
+}
+@keyframes float-right {
+  0%, 100% { transform: perspective(1800px) rotateZ(8deg) rotateY(-16deg) rotateX(4deg) scale(0.97) translateY(0); }
+  50% { transform: perspective(1800px) rotateZ(8deg) rotateY(-16deg) rotateX(4deg) scale(0.97) translateY(-10px); }
+}
+
+/* Feature phone mockup */
+.feature-device {
+  width: 280px; height: 574px;
+  position: relative;
+  filter: drop-shadow(0 24px 48px rgba(0,0,0,0.15))
+         drop-shadow(0 8px 16px rgba(0,0,0,0.08));
+}
+
+@media (max-width: 1024px) {
+  .hero-phones { height: 460px; }
+  .hero-device { width: 200px; height: 410px; }
+  .device-screenshot { border-radius: 26px; }
+  .hero-device-left { margin-left: -185px; top: 30px; }
+  .hero-device-right { margin-left: -15px; top: -10px; }
+  .feature-device { width: 230px; height: 471px; }
+  @keyframes float-left {
+    0%, 100% { transform: perspective(1800px) rotateZ(-10deg) rotateY(25deg) rotateX(3deg) translateY(0); }
+    50% { transform: perspective(1800px) rotateZ(-10deg) rotateY(25deg) rotateX(3deg) translateY(-8px); }
+  }
+  @keyframes float-right {
+    0%, 100% { transform: perspective(1800px) rotateZ(8deg) rotateY(-16deg) rotateX(4deg) scale(0.97) translateY(0); }
+    50% { transform: perspective(1800px) rotateZ(8deg) rotateY(-16deg) rotateX(4deg) scale(0.97) translateY(-7px); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-device-left, .hero-device-right { animation: none; }
+}
+
 /* ── Legal pages ── */
 .legal-content section {
   padding: 1.75rem;
