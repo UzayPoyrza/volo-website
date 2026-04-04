@@ -273,7 +273,8 @@ header {
   .ipad-wrap { padding: 8px; border-radius: 14px; }
   .ipad-wrap img { border-radius: 6px; }
   .feature-device { width: 230px; height: 471px; }
-  .feature-phones-duo .feature-device { width: 190px; height: 390px; }
+  .feature-phones-duo { gap: 0.75rem; }
+  .feature-phones-duo .feature-device { width: 42vw; max-width: 190px; height: auto; aspect-ratio: 938 / 1926; }
   @keyframes float-left {
     0%, 100% { transform: perspective(1800px) rotateZ(-10deg) rotateY(25deg) rotateX(3deg) translateY(0); }
     50% { transform: perspective(1800px) rotateZ(-10deg) rotateY(25deg) rotateX(3deg) translateY(-8px); }
