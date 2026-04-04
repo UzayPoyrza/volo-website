@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
       {/* Background glow */}
       <div className="pointer-events-none absolute left-1/2 top-0 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-accent-cyan/[0.02] blur-[120px]" />
 
-      <div className="relative z-10 mx-auto max-w-[720px] px-8">
+      <div className="relative z-10 mx-auto w-full max-w-[900px] px-8">
         {/* Header */}
         <div className="mb-14">
           <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.15em] text-accent-cyan">
@@ -21,7 +21,7 @@ export default function PrivacyPolicy() {
             Privacy Policy
           </h1>
           <p className="mt-4 text-[13px] text-text-dim">
-            Last updated: February 24, 2026
+            Last updated: March 23, 2026
           </p>
         </div>
 
@@ -97,12 +97,10 @@ export default function PrivacyPolicy() {
                 "CTOT departure planner",
                 "Flight times calculator",
                 "IMP cargo code reference",
-                "Aircraft SIM registration code lookup",
                 "Meter-to-feet altitude conversion table",
                 "NAT HLA route verification (great-circle calculations)",
-                "Operational suitability weather checker (fetches live TAFs and applies OM Part A weather minima rules)",
+                "Operational suitability weather checker (fetches live TAFs and applies ICAO weather minima rules)",
                 "Departure assist (fetches runway/SID/departure info)",
-                "Bilingual cabin briefing announcement scripts (English/Turkish)",
                 "PDF export and sharing for results",
                 "Light/dark theme",
               ].map((item) => (
@@ -173,18 +171,6 @@ export default function PrivacyPolicy() {
                 </li>
               ))}
             </ul>
-            <p className="mb-2 text-sm">Plans (as described):</p>
-            <ul className="mb-2 list-none space-y-2 text-sm">
-              {[
-                "Monthly: $5.00/month",
-                "Yearly: $36.00/year",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent-cyan/60" />
-                  {item}
-                </li>
-              ))}
-            </ul>
             <p className="mb-4 text-sm">
               Subscriptions auto-renew unless cancelled.
             </p>
@@ -219,36 +205,19 @@ export default function PrivacyPolicy() {
                 </li>
               ))}
             </ul>
-            <p className="mb-4 text-sm">
+            <p className="mb-2 text-sm">
               On mobile, this uses local storage (e.g., AsyncStorage). On the
               Web, it may use browser storage (e.g., localStorage/sessionStorage
               and/or cookies) to maintain preferences and session state.
             </p>
-
-            <h3 className="mb-2 text-sm font-medium text-foreground">
-              E) Camera / Photo Library (for local OCR of OFP screenshots)
-            </h3>
-            <p className="mb-2 text-sm">
-              Volo uses the device camera and/or photo library (via
-              expo-image-picker) only to let you select an OFP (Operational
-              Flight Plan) screenshot for OCR inside the operational suitability
-              feature.
+            <p className="mb-4 text-sm">
+              Volo does not use tracking cookies or any cookies for advertising
+              purposes. Any cookies used on the Web version are strictly
+              necessary for functionality (e.g., maintaining your session).
             </p>
-            <ul className="mb-4 list-none space-y-2 text-sm">
-              {[
-                "Images are processed locally on your device",
-                "Images are not uploaded",
-                "Images are not stored by Volo (beyond what your operating system may temporarily cache as part of normal device behavior)",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent-cyan/60" />
-                  {item}
-                </li>
-              ))}
-            </ul>
 
             <h3 className="mb-2 text-sm font-medium text-foreground">
-              F) Clipboard access
+              E) Clipboard access
             </h3>
             <p className="mb-2 text-sm">
               Volo may read clipboard content (via expo-clipboard) only to allow
@@ -267,7 +236,7 @@ export default function PrivacyPolicy() {
             </ul>
 
             <h3 className="mb-2 text-sm font-medium text-foreground">
-              G) Network/technical data (limited)
+              F) Network/technical data (limited)
             </h3>
             <p className="mb-2 text-sm">
               When the App connects to external services, those services may
@@ -290,6 +259,11 @@ export default function PrivacyPolicy() {
               but standard server logs at service providers (e.g., Supabase and
               the third-party data sources you query) may exist as part of their
               normal operations.
+            </p>
+            <p className="mt-2 text-sm">
+              Volo does not track you across other companies&apos; apps or
+              websites. No App Tracking Transparency (ATT) prompt is required
+              because no cross-app or cross-site tracking occurs.
             </p>
           </section>
 
@@ -332,6 +306,27 @@ export default function PrivacyPolicy() {
                 "Provide core app functionality and user preferences (theme/onboarding)",
                 "Provide customer support (if you contact us)",
                 "Maintain security, prevent abuse, and comply with legal obligations where applicable",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent-cyan/60" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-4 mb-2 text-sm font-medium text-foreground">
+              Legal basis for processing (EEA/UK users)
+            </h3>
+            <p className="mb-2 text-sm">
+              If you are located in the European Economic Area or the United
+              Kingdom, we rely on the following legal bases:
+            </p>
+            <ul className="list-none space-y-2 text-sm">
+              {[
+                "Contract performance — authentication, profile storage, and subscription management are necessary to provide the service you signed up for.",
+                "Legitimate interests — maintaining security, preventing abuse, and improving the App, where those interests are not overridden by your rights.",
+                "Legal obligation — where we are required to retain or disclose data under applicable law.",
+                "Consent — where required (e.g., optional communications), which you may withdraw at any time.",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent-cyan/60" />
@@ -394,12 +389,6 @@ export default function PrivacyPolicy() {
                   purpose: "Istanbul Airport (LTFM) departure info",
                 },
                 {
-                  name: "FlightAware",
-                  domain: "flightaware.com",
-                  purpose:
-                    "HTML retrieval/scraping fallback for non-LTFM departure info",
-                },
-                {
                   name: "Supabase",
                   domain: "supabase.co",
                   purpose: "Authentication/profile/subscription syncing",
@@ -407,7 +396,7 @@ export default function PrivacyPolicy() {
               ].map((svc) => (
                 <div
                   key={svc.name}
-                  className="flex items-center justify-between rounded-lg border border-border-custom/30 bg-background/50 px-4 py-2.5"
+                  className="flex flex-col gap-1 rounded-lg border border-border-custom/30 bg-background/50 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div>
                     <span className="text-sm font-medium text-foreground">
@@ -422,9 +411,11 @@ export default function PrivacyPolicy() {
               ))}
             </div>
             <p className="mt-3 text-sm">
-              <strong className="text-foreground">Important:</strong> These
-              third-party sources may change, be unavailable, rate-limit
-              requests, or provide incomplete/incorrect information.
+              <strong className="text-foreground">Important:</strong> Volo may
+              also query other publicly available aviation data sources for
+              departure and flight information. These third-party sources may
+              change, be unavailable, rate-limit requests, or provide
+              incomplete/incorrect information.
             </p>
           </section>
 
@@ -488,14 +479,15 @@ export default function PrivacyPolicy() {
               is active or as needed to provide the service.
             </p>
             <p className="mb-2 text-sm">
-              If you request account deletion, we will delete or anonymize
-              account/profile data from our systems, subject to:
+              If you request account deletion (see &quot;Account deletion&quot;
+              below), we will delete or anonymize account/profile data from our
+              systems within 30 days, subject to:
             </p>
             <ul className="mb-2 list-none space-y-2 text-sm">
               {[
-                "Legal obligations",
+                "Legal obligations that require longer retention",
                 "Security/fraud prevention",
-                "Limited backups retained for a short period (where applicable)",
+                "Encrypted backups that may persist for up to 90 days before automatic rotation",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent-cyan/60" />
@@ -506,6 +498,26 @@ export default function PrivacyPolicy() {
             <p className="text-sm">
               Local preferences (theme/onboarding) remain on your device/browser
               until you clear app data or uninstall/clear browser storage.
+            </p>
+
+            <h3 className="mt-4 mb-2 text-sm font-medium text-foreground">
+              Account deletion
+            </h3>
+            <p className="text-sm">
+              You can delete your account directly from the App by navigating to
+              your profile/settings screen and selecting &quot;Delete
+              Account.&quot; You may also request deletion by emailing us at{" "}
+              <a
+                href="mailto:contact@launchspace.org"
+                className="font-mono text-accent-cyan hover:underline"
+              >
+                contact@launchspace.org
+              </a>
+              . Upon deletion, your Supabase profile data, subscription
+              metadata, and any associated records will be permanently removed
+              within 30 days. Deleting your account does not automatically
+              cancel an active Apple subscription — you must cancel it
+              separately through your Apple account settings.
             </p>
           </section>
 
@@ -526,11 +538,15 @@ export default function PrivacyPolicy() {
             <h2 className="mb-3 text-lg font-semibold text-foreground">
               11. International transfers
             </h2>
-            <p className="text-sm">
+            <p className="mb-2 text-sm">
               Your information may be processed in countries other than your own
-              depending on where service providers (such as Supabase) operate.
+              depending on where service providers operate. Supabase
+              infrastructure used by Volo is hosted in the United States.
+            </p>
+            <p className="text-sm">
               When required, we rely on appropriate safeguards for cross-border
-              data transfers.
+              data transfers, such as Standard Contractual Clauses approved by
+              the European Commission.
             </p>
           </section>
 
@@ -574,14 +590,38 @@ export default function PrivacyPolicy() {
             <p className="text-sm">
               Volo is intended for airline pilots and aviation professionals and
               is not directed to children. We do not knowingly collect personal
-              information from children.
+              information from children under 13 (or under 16 where the GDPR
+              applies). If we learn that we have inadvertently collected personal
+              information from a child under the applicable age threshold, we
+              will promptly delete that information. If you believe a child has
+              provided us with personal data, please contact us at{" "}
+              <a
+                href="mailto:contact@launchspace.org"
+                className="font-mono text-accent-cyan hover:underline"
+              >
+                contact@launchspace.org
+              </a>
+              .
             </p>
           </section>
 
-          {/* 14. Changes to this policy */}
+          {/* 14. App Store privacy label */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-foreground">
-              14. Changes to this policy
+              14. App Store privacy label
+            </h2>
+            <p className="text-sm">
+              Our App Store privacy nutrition label accurately reflects the data
+              practices described in this Privacy Policy. If you notice any
+              discrepancy between the label and this policy, this Privacy Policy
+              takes precedence and we will update the label accordingly.
+            </p>
+          </section>
+
+          {/* 15. Changes to this policy */}
+          <section>
+            <h2 className="mb-3 text-lg font-semibold text-foreground">
+              15. Changes to this policy
             </h2>
             <p className="text-sm">
               We may update this Privacy Policy from time to time. We will
@@ -590,10 +630,10 @@ export default function PrivacyPolicy() {
             </p>
           </section>
 
-          {/* 15. Contact Us */}
+          {/* 16. Contact Us */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-foreground">
-              15. Contact Us
+              16. Contact Us
             </h2>
             <p className="mb-2 text-sm font-medium text-foreground">
               LaunchSpace LLC

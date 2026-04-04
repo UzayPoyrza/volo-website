@@ -11,7 +11,7 @@ export default function TermsOfService() {
       {/* Background glow */}
       <div className="pointer-events-none absolute left-1/2 top-0 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-accent-cyan/[0.02] blur-[120px]" />
 
-      <div className="relative z-10 mx-auto max-w-[720px] px-8">
+      <div className="relative z-10 mx-auto w-full max-w-[900px] px-8">
         {/* Header */}
         <div className="mb-14">
           <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.15em] text-accent-cyan">
@@ -21,7 +21,7 @@ export default function TermsOfService() {
             Terms of Service
           </h1>
           <p className="mt-4 text-[13px] text-text-dim">
-            Last updated: February 24, 2026
+            Last updated: March 23, 2026
           </p>
         </div>
 
@@ -184,21 +184,7 @@ export default function TermsOfService() {
             </h2>
 
             <h3 className="mb-2 text-sm font-medium text-foreground">
-              A) Plans and pricing (iOS)
-            </h3>
-            <p className="mb-4 text-sm">
-              Volo offers a free tier and optional paid subscription plans
-              (&quot;Volo Pro&quot;) available via Apple StoreKit. Volo Pro may
-              include monthly, yearly, or other billing options, and may offer
-              introductory pricing, promotional offers, or free trial periods at
-              our discretion. Current pricing, plan details, and any active
-              offers are displayed within the App and on the applicable App Store
-              listing at the time of purchase. Prices may vary by region and may
-              include applicable taxes as determined by Apple.
-            </p>
-
-            <h3 className="mb-2 text-sm font-medium text-foreground">
-              B) Auto-renewal
+              A) Auto-renewal
             </h3>
             <p className="mb-4 text-sm">
               Subscriptions auto-renew unless cancelled at least 24 hours before
@@ -207,7 +193,7 @@ export default function TermsOfService() {
             </p>
 
             <h3 className="mb-2 text-sm font-medium text-foreground">
-              C) Payment and management
+              B) Payment and management
             </h3>
             <ul className="mb-4 list-none space-y-2 text-sm">
               {[
@@ -223,7 +209,7 @@ export default function TermsOfService() {
             </ul>
 
             <h3 className="mb-2 text-sm font-medium text-foreground">
-              D) Refunds
+              C) Refunds
             </h3>
             <p className="mb-4 text-sm">
               Refund requests are handled by Apple under Apple&apos;s policies.
@@ -231,7 +217,7 @@ export default function TermsOfService() {
             </p>
 
             <h3 className="mb-2 text-sm font-medium text-foreground">
-              E) Changes
+              D) Changes
             </h3>
             <p className="mb-2 text-sm">
               We reserve the right to modify subscription offerings, features,
@@ -301,11 +287,10 @@ export default function TermsOfService() {
           {/* 8. On-device features */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-foreground">
-              8. On-device features: camera, photos, clipboard, and PDF sharing
+              8. On-device features: clipboard and PDF sharing
             </h2>
             <ul className="mb-3 list-none space-y-2.5 text-sm">
               {[
-                "OFP OCR: If you choose to use OCR, images are processed locally and not uploaded by Volo.",
                 "Clipboard: Clipboard reading occurs to support paste actions; clipboard data is not stored or transmitted by Volo.",
                 "PDF export/sharing: PDFs are generated on-device; if you share them, you control where they go.",
               ].map((item) => (
@@ -317,7 +302,7 @@ export default function TermsOfService() {
             </ul>
             <p className="text-sm">
               You are responsible for ensuring that any content you import or
-              share (including OFP screenshots and exported PDFs) is handled in
+              share (including exported PDFs) is handled in
               accordance with your employer&apos;s policies, applicable laws, and
               confidentiality requirements.
             </p>
@@ -496,10 +481,109 @@ export default function TermsOfService() {
             </p>
           </section>
 
-          {/* 17. Contact */}
+          {/* 17. Apple-specific terms */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-foreground">
-              17. Contact
+              17. Apple-specific terms
+            </h2>
+            <p className="mb-3 text-sm">
+              The following terms apply to your use of Volo obtained through the
+              Apple App Store. These terms are required by Apple and supplement
+              the rest of these Terms.
+            </p>
+
+            <h3 className="mb-2 text-sm font-medium text-foreground">
+              A) Acknowledgement
+            </h3>
+            <p className="mb-4 text-sm">
+              These Terms are between you and LaunchSpace LLC only, and not with
+              Apple Inc. (&quot;Apple&quot;). LaunchSpace LLC, not Apple, is
+              solely responsible for the App and its content.
+            </p>
+
+            <h3 className="mb-2 text-sm font-medium text-foreground">
+              B) Scope of license
+            </h3>
+            <p className="mb-4 text-sm">
+              The license granted to you for the App is limited to a
+              non-transferable license to use the App on any Apple-branded
+              device that you own or control, as permitted by the Usage Rules
+              set forth in the Apple Media Services Terms and Conditions.
+            </p>
+
+            <h3 className="mb-2 text-sm font-medium text-foreground">
+              C) Maintenance and support
+            </h3>
+            <p className="mb-4 text-sm">
+              LaunchSpace LLC is solely responsible for providing any
+              maintenance and support services with respect to the App, as
+              specified in these Terms or as required under applicable law.
+              Apple has no obligation whatsoever to furnish any maintenance and
+              support services with respect to the App.
+            </p>
+
+            <h3 className="mb-2 text-sm font-medium text-foreground">
+              D) Warranty
+            </h3>
+            <p className="mb-4 text-sm">
+              LaunchSpace LLC is solely responsible for any product warranties,
+              whether express or implied by law, to the extent not effectively
+              disclaimed. In the event of any failure of the App to conform to
+              any applicable warranty, you may notify Apple, and Apple will
+              refund the purchase price (if any) for the App. To the maximum
+              extent permitted by applicable law, Apple will have no other
+              warranty obligation whatsoever with respect to the App.
+            </p>
+
+            <h3 className="mb-2 text-sm font-medium text-foreground">
+              E) Product claims
+            </h3>
+            <p className="mb-4 text-sm">
+              LaunchSpace LLC, not Apple, is responsible for addressing any
+              claims relating to the App or your possession and/or use of the
+              App, including but not limited to: (i) product liability claims;
+              (ii) any claim that the App fails to conform to any applicable
+              legal or regulatory requirement; and (iii) claims arising under
+              consumer protection, privacy, or similar legislation.
+            </p>
+
+            <h3 className="mb-2 text-sm font-medium text-foreground">
+              F) Intellectual property claims
+            </h3>
+            <p className="mb-4 text-sm">
+              In the event of any third-party claim that the App or your
+              possession and use of the App infringes that third party&apos;s
+              intellectual property rights, LaunchSpace LLC, not Apple, will be
+              solely responsible for the investigation, defense, settlement, and
+              discharge of any such intellectual property infringement claim.
+            </p>
+
+            <h3 className="mb-2 text-sm font-medium text-foreground">
+              G) Legal compliance
+            </h3>
+            <p className="mb-4 text-sm">
+              You represent and warrant that (i) you are not located in a
+              country that is subject to a U.S. Government embargo, or that has
+              been designated by the U.S. Government as a &quot;terrorist
+              supporting&quot; country; and (ii) you are not listed on any U.S.
+              Government list of prohibited or restricted parties.
+            </p>
+
+            <h3 className="mb-2 text-sm font-medium text-foreground">
+              H) Third-party beneficiary
+            </h3>
+            <p className="text-sm">
+              Apple and its subsidiaries are third-party beneficiaries of these
+              Terms. Upon your acceptance of these Terms, Apple will have the
+              right (and will be deemed to have accepted the right) to enforce
+              these Terms against you as a third-party beneficiary thereof.
+            </p>
+          </section>
+
+          {/* 18. Contact */}
+          <section>
+            <h2 className="mb-3 text-lg font-semibold text-foreground">
+              18. Contact
             </h2>
             <p className="mb-2 text-sm font-medium text-foreground">
               LaunchSpace LLC
