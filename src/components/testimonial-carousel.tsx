@@ -38,12 +38,12 @@ export function TestimonialCarousel() {
         </button>
 
         <div className="min-w-0 flex-1 text-center">
-          <span className="text-[13px] leading-relaxed text-text-secondary">
+          <p className="text-[13px] leading-relaxed text-text-secondary">
             &ldquo;{t.quote}&rdquo;
-          </span>
-          <span className="ml-3 whitespace-nowrap text-[12px] font-medium text-text-dim">
-            — {t.name}, {t.role}
-          </span>
+          </p>
+          <p className="mt-1.5 text-[12px] font-medium text-text-dim">
+            - {t.name}, {t.role}
+          </p>
         </div>
 
         <button

@@ -137,7 +137,7 @@ export default function Home() {
   return (
     <main className="relative overflow-hidden">
       {/* ── HERO ── */}
-      <section className="hero-section relative flex min-h-screen items-center justify-center px-10 lg:px-14">
+      <section className="hero-section relative flex min-h-[90vh] items-center justify-center px-10 lg:px-14">
         {/* Mobile: top-down glow */}
         <div className="pointer-events-none absolute inset-0 lg:hidden">
           <div className="absolute left-1/2 top-0 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/4 rounded-full bg-accent-cyan/[0.04] blur-[160px]" />
@@ -151,37 +151,44 @@ export default function Home() {
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-[1400px]">
-          <div className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          <div className="grid items-center gap-0 lg:grid-cols-[1fr_1fr] lg:gap-20">
             {/* Left — Copy */}
-            <div className="text-center lg:text-left">
+            <div className="-mt-12 text-center lg:mt-0 lg:text-left">
               <h1 className="animate-fade-up mt-10 text-[clamp(3rem,5.5vw,5rem)] font-bold leading-[1.1] tracking-[-0.025em]">
                 Your flight ops
                 <br />
                 toolkit,{" "}
-                <span className="bg-gradient-to-r from-accent-cyan to-accent-green bg-clip-text text-transparent">
+                <span className="text-accent-cyan">
                   in your pocket
                 </span>
               </h1>
 
               <p className="animate-fade-up delay-400 mx-auto mt-8 max-w-[500px] text-[18px] leading-relaxed text-text-secondary lg:mx-0">
                 Check weather suitability, calculate crew rest and slot times,
-                verify NAT routes, and run cabin briefings — all offline, from one app.
+                verify NAT routes, and run cabin briefings. All offline, from one app.
               </p>
 
               <div className="animate-fade-up delay-500 mt-10 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
                 <a
-                  href="#features"
-                  className="inline-flex items-center gap-2.5 rounded-xl bg-accent-cyan px-8 py-4 text-[15px] font-semibold text-background transition-all hover:shadow-[0_0_32px_rgba(0,212,255,0.18)]"
+                  href="https://apps.apple.com/app/volo-pilot-companion/id6744076307"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-4 rounded-xl bg-black px-6 py-3 transition-opacity hover:opacity-80"
                 >
-                  Explore Features
-                  <svg width="15" height="15" viewBox="0 0 14 14" fill="none">
-                    <path d="M2 7h10m0 0L8.5 3.5M12 7L8.5 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
                   </svg>
+                  <div className="flex flex-col leading-tight text-white">
+                    <span className="text-[10px] font-normal">Download on the</span>
+                    <span className="text-[18px] font-semibold -mt-0.5">App Store</span>
+                  </div>
                 </a>
-                <div className="flex items-center gap-2.5 rounded-xl border border-border-custom/40 px-6 py-4">
-                  <span className="h-2 w-2 rounded-full bg-accent-amber" />
-                  <span className="text-[14px] text-text-secondary">App Store — Soon</span>
-                </div>
+                <a
+                  href="#features"
+                  className="inline-flex items-center justify-center rounded-full border border-text-secondary/40 px-8 py-3 text-[15px] font-semibold text-foreground transition-colors hover:border-foreground"
+                >
+                  Learn More
+                </a>
               </div>
             </div>
 
@@ -201,7 +208,7 @@ export default function Home() {
       </section>
 
       {/* ── TRUST STRIP (marquee) ── */}
-      <section className="marquee-section border-y border-border-custom/15 overflow-hidden py-10">
+      <section className="marquee-section mt-8 border-y border-border-custom/15 overflow-hidden py-5">
         <div className="marquee-track flex w-max gap-16">
           {[...trustItems, ...trustItems].map((item, i) => (
             <div key={`${item.label}-${i}`} className="flex shrink-0 items-center gap-3">
@@ -212,50 +219,76 @@ export default function Home() {
         </div>
       </section>
 
-
       {/* ── TESTIMONIALS ── */}
       <TestimonialCarousel />
 
       {/* ── FEATURE SHOWCASE ── */}
-      <section id="features" className="py-28">
+      <section id="features" className="py-20">
         <div className="mx-auto max-w-[1400px] px-10 lg:px-14">
-          <div className="space-y-36">
+          <div className="space-y-28">
             {showcaseFeatures.map((feature, i) => {
               const reversed = i % 2 === 1;
               return (
-                <div key={feature.tag} className={`grid items-center gap-14 lg:grid-cols-2 lg:gap-24 ${reversed ? "lg:[direction:rtl]" : ""}`}>
-                  <ScrollReveal direction={reversed ? "right" : "left"} className={reversed ? "lg:[direction:ltr]" : ""}>
-                    <div>
-                      <span className="mb-5 inline-block rounded-full border border-accent-cyan/15 bg-accent-cyan/5 px-4 py-1.5 font-mono text-[12px] font-medium uppercase tracking-widest text-accent-cyan">
-                        {feature.tag}
-                      </span>
-                      <h3 className="text-[30px] font-bold leading-[1.2] tracking-[-0.015em] md:text-[36px]">
-                        {feature.title}
-                      </h3>
-                      <p className="mt-5 max-w-[460px] text-[16px] leading-relaxed text-text-secondary">
-                        {feature.description}
-                      </p>
-                      <ul className="mt-7 space-y-3.5">
-                        {feature.details.map((detail) => (
-                          <li key={detail} className="flex items-start gap-3 text-[15px] text-text-secondary">
-                            <svg className="mt-1 h-4 w-4 shrink-0 text-accent-cyan" viewBox="0 0 16 16" fill="none">
-                              <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                            {detail}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </ScrollReveal>
-                  <ScrollReveal direction={reversed ? "left" : "right"} delay={150} className={reversed ? "lg:[direction:ltr]" : ""}>
-                    {featureScreens[feature.visual] && (
-                      <div className="flex justify-center">
-                        <div className="feature-device">
-                          <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
-                        </div>
+                <div key={feature.tag}>
+                  {/* Desktop: side by side */}
+                  <div className={`hidden items-center gap-24 lg:grid lg:grid-cols-2 ${reversed ? "lg:[direction:rtl]" : ""}`}>
+                    <ScrollReveal direction={reversed ? "right" : "left"} className={reversed ? "lg:[direction:ltr]" : ""}>
+                      <div>
+                        <span className="mb-5 inline-block rounded-full border border-accent-cyan/15 bg-accent-cyan/5 px-4 py-1.5 font-mono text-[12px] font-medium uppercase tracking-widest text-accent-cyan">
+                          {feature.tag}
+                        </span>
+                        <h3 className="text-[30px] font-bold leading-[1.2] tracking-[-0.015em] md:text-[36px]">
+                          {feature.title}
+                        </h3>
+                        <p className="mt-5 max-w-[460px] text-[16px] leading-relaxed text-text-secondary">
+                          {feature.description}
+                        </p>
+                        <ul className="mt-7 space-y-3.5">
+                          {feature.details.map((detail) => (
+                            <li key={detail} className="flex items-start gap-3 text-[15px] text-text-secondary">
+                              <svg className="mt-1 h-4 w-4 shrink-0 text-accent-cyan" viewBox="0 0 16 16" fill="none">
+                                <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
+                              {detail}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                    )}
-                  </ScrollReveal>
+                    </ScrollReveal>
+                    <ScrollReveal direction={reversed ? "left" : "right"} delay={150} className={reversed ? "lg:[direction:ltr]" : ""}>
+                      {featureScreens[feature.visual] && (
+                        <div className="flex justify-center">
+                          <div className="feature-device">
+                            <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                          </div>
+                        </div>
+                      )}
+                    </ScrollReveal>
+                  </div>
+
+                  {/* Mobile: centered text, phone below */}
+                  <div className="lg:hidden">
+                    <ScrollReveal>
+                      <div className="mx-auto max-w-[700px] text-center">
+                        <span className="mb-5 inline-block rounded-full border border-accent-cyan/15 bg-accent-cyan/5 px-4 py-1.5 font-mono text-[12px] font-medium uppercase tracking-widest text-accent-cyan">
+                          {feature.tag}
+                        </span>
+                        <h3 className="text-[30px] font-bold leading-[1.2] tracking-[-0.015em] md:text-[36px]">
+                          {feature.title}
+                        </h3>
+                        <p className="mx-auto mt-5 max-w-[520px] text-[16px] leading-relaxed text-text-secondary">
+                          {feature.description}
+                        </p>
+                      </div>
+                      {featureScreens[feature.visual] && (
+                        <div className="mt-10 flex justify-center">
+                          <div className="feature-device">
+                            <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                          </div>
+                        </div>
+                      )}
+                    </ScrollReveal>
+                  </div>
                 </div>
               );
             })}
@@ -264,10 +297,10 @@ export default function Home() {
       </section>
 
       {/* ── MORE TOOLS ── */}
-      <section className="py-28">
+      <section className="py-16">
         <div className="mx-auto max-w-[1400px] px-10 lg:px-14">
           <ScrollReveal>
-            <div className="mb-16 text-center">
+            <div className="mb-12 text-center">
               <p className="mb-5 text-[14px] font-medium uppercase tracking-[0.15em] text-accent-cyan">
                 More Tools
               </p>
@@ -294,7 +327,7 @@ export default function Home() {
       </section>
 
       {/* ── QUOTE ── */}
-      <section className="py-28">
+      <section className="py-16">
         <div className="mx-auto max-w-[900px] px-10 lg:px-14">
           <ScrollReveal>
             <div className="relative rounded-2xl border border-card-border/30 bg-card-bg/30 px-12 py-16 text-center backdrop-blur-sm md:px-20">
@@ -312,28 +345,32 @@ export default function Home() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="relative py-36">
+      <section className="relative py-20">
         <div className="pointer-events-none absolute inset-0">
           <div className="animate-pulse-glow absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-cyan/[0.02] blur-[140px]" />
         </div>
         <div className="relative z-10 mx-auto max-w-[650px] px-10 text-center">
           <ScrollReveal>
-            <p className="mb-5 text-[14px] font-medium uppercase tracking-[0.15em] text-accent-cyan">
-              Get Started
-            </p>
             <h2 className="text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.15] tracking-[-0.02em]">
               Ready for your next flight?
             </h2>
             <p className="mt-6 text-[17px] text-text-secondary">
-              Bring a smarter toolkit to the flight deck.
+              Available now on the App Store. Free for all pilots.
             </p>
-            <div className="mt-12 inline-flex items-center gap-3 rounded-full border border-border-custom/30 bg-card-bg/50 px-7 py-4 backdrop-blur-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-amber opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-amber" />
-              </span>
-              <span className="text-[15px] text-text-secondary">Coming soon to the App Store</span>
-            </div>
+            <a
+              href="https://apps.apple.com/app/volo-pilot-companion/id6744076307"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-10 inline-flex items-center gap-4 rounded-xl bg-black px-6 py-3 transition-opacity hover:opacity-80"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+              </svg>
+              <div className="flex flex-col leading-tight text-white">
+                <span className="text-[10px] font-normal">Download on the</span>
+                <span className="text-[18px] font-semibold -mt-0.5">App Store</span>
+              </div>
+            </a>
           </ScrollReveal>
         </div>
       </section>
