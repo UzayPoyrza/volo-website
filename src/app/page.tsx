@@ -164,8 +164,8 @@ export default function Home() {
               </h1>
 
               <p className="animate-fade-up delay-400 mx-auto mt-8 max-w-[500px] text-[18px] leading-relaxed text-text-secondary lg:mx-0">
-                Check weather suitability, calculate crew rest and slot times,
-                verify NAT routes, and run cabin briefings. All offline, from one app.
+                Weather suitability, crew rest, CTOT, NAT routes, cabin briefings, and more.
+                Tools that actually solve real cockpit problems.
               </p>
 
               <div className="animate-fade-up delay-500 mt-10 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
