@@ -355,7 +355,7 @@ export default function Home() {
               Ready for your next flight?
             </h2>
             <p className="mt-6 text-[17px] text-text-secondary">
-              Available now on the App Store. Free for all pilots.
+              Available now on the App Store.
             </p>
             <a
               href="https://apps.apple.com/app/volo-pilot-companion/id6744076307"
