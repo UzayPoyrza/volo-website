@@ -22,7 +22,7 @@ export async function signInWithPassword(formData: FormData) {
 
   const { data: isAdmin } = await supabase.rpc("is_content_admin");
   if (!isAdmin) {
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: "local" });
     return await loginError("This account has not been approved for the Volo dashboard.");
   }
 
@@ -51,6 +51,6 @@ export async function signInWithGoogle() {
 
 export async function signOut() {
   const supabase = await createClient();
-  await supabase.auth.signOut();
+  await supabase.auth.signOut({ scope: "local" });
   redirect("/dashboard/login");
 }
