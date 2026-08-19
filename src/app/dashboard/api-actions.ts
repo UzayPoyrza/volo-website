@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireContentAdmin } from "@/lib/content/auth";
+import { setFlashError } from "@/lib/content/flash";
 import type { ApiAdapterKey } from "@/lib/content/types";
 
 const APPROVED_HOST_SUFFIXES: Record<ApiAdapterKey, string[]> = {
@@ -17,9 +18,10 @@ function value(formData: FormData, name: string): string {
   return String(formData.get(name) ?? "").trim();
 }
 
-function editorError(key: string, error: unknown): never {
+async function editorError(key: string, error: unknown): Promise<never> {
   const message = error instanceof Error ? error.message : "The API connection could not be saved.";
-  redirect(`/dashboard/apis/${encodeURIComponent(key)}?error=${encodeURIComponent(message)}`);
+  await setFlashError(message);
+  redirect(`/dashboard/apis/${encodeURIComponent(key)}?error=1`);
 }
 
 function isPrivateHost(hostname: string): boolean {
@@ -93,7 +95,10 @@ function integerValue(formData: FormData, name: string, label: string, min: numb
 
 export async function saveApiConnection(formData: FormData) {
   const key = value(formData, "key");
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key)) redirect("/dashboard/apis");
+  if (!/^[a-z0-9]+(?:[_-][a-z0-9]+)*$/.test(key)) {
+    await setFlashError("That API connection address is not valid.");
+    redirect("/dashboard/apis?error=1");
+  }
   const editorPath = `/dashboard/apis/${key}`;
   const { supabase } = await requireContentAdmin();
 
@@ -127,7 +132,7 @@ export async function saveApiConnection(formData: FormData) {
       .single();
     if (error || !data) throw new Error(error?.message ?? "The connection could not be saved.");
   } catch (error) {
-    editorError(key, error);
+    await editorError(key, error);
   }
 
   revalidatePath("/dashboard");

@@ -71,9 +71,9 @@ export function displayStatus(status: ContentStatus): "Draft" | "Published" | "A
   return "Published";
 }
 
-export function toDateTimeLocal(value: string | null): string {
+export function toUtcDateTimeInput(value: string | null): string {
   if (!value) return "";
   const date = new Date(value);
-  const offset = date.getTimezoneOffset() * 60_000;
-  return new Date(date.getTime() - offset).toISOString().slice(0, 16);
+  if (!Number.isFinite(date.getTime())) return "";
+  return date.toISOString().slice(0, 16);
 }

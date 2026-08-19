@@ -2,14 +2,29 @@ import Link from "next/link";
 import { ArrowRight, Cable, ShieldCheck } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { requireContentAdmin } from "@/lib/content/auth";
+import { readFlashError } from "@/lib/content/flash";
 import type { ApiConnection } from "@/lib/content/types";
+
+function hostLabel(baseUrl: string): string {
+  try {
+    return new URL(baseUrl).hostname;
+  } catch {
+    return baseUrl || "Not configured";
+  }
+}
 
 export const metadata = {
   title: "API connections — Volo",
   robots: { index: false, follow: false },
 };
 
-export default async function ApiConnectionsPage() {
+interface ApiConnectionsPageProps {
+  searchParams: Promise<{ error?: string }>;
+}
+
+export default async function ApiConnectionsPage({ searchParams }: ApiConnectionsPageProps) {
+  const { error: errorMarker } = await searchParams;
+  const error = await readFlashError(errorMarker);
   const { supabase, user } = await requireContentAdmin();
   const { data } = await supabase.from("api_connections").select("*").order("display_name");
   const connections = (data ?? []) as ApiConnection[];
@@ -30,6 +45,10 @@ export default async function ApiConnectionsPage() {
         </div>
       </header>
 
+      {error ? (
+        <p role="alert" className="mt-6 border border-accent-red/30 bg-accent-red/8 px-4 py-3 text-[13px] leading-5 text-red-200">{error}</p>
+      ) : null}
+
       <section className="mt-8 flex items-start gap-3 border-y border-accent-cyan/20 bg-accent-cyan/[0.035] px-4 py-5">
         <Cable size={17} className="mt-0.5 shrink-0 text-accent-cyan" />
         <div>
@@ -41,7 +60,7 @@ export default async function ApiConnectionsPage() {
       <section className="mt-10">
         <div className="border-t border-border-custom/60">
           {connections.length ? connections.map((connection) => {
-            const host = new URL(connection.upstream_base_url).hostname;
+            const host = hostLabel(connection.upstream_base_url);
             return (
               <Link
                 key={connection.key}

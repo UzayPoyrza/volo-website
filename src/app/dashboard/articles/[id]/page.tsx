@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ArticleEditor } from "@/components/article-editor";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { requireContentAdmin } from "@/lib/content/auth";
+import { readFlashError } from "@/lib/content/flash";
 import type { NewsArticle } from "@/lib/content/types";
 
 interface ArticlePageProps {
@@ -11,7 +12,8 @@ interface ArticlePageProps {
 
 export default async function ArticlePage({ params, searchParams }: ArticlePageProps) {
   const { id } = await params;
-  const { error, saved } = await searchParams;
+  const { error: errorMarker, saved } = await searchParams;
+  const error = await readFlashError(errorMarker);
   const { supabase, user } = await requireContentAdmin();
   const { data } = await supabase.from("news_articles").select("*").eq("id", id).maybeSingle();
   if (!data) notFound();
