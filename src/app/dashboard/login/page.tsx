@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { LockKeyhole } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { readFlashError } from "@/lib/content/flash";
 import { sendMagicLink, signInWithGoogle, signInWithPassword, signOut } from "../auth-actions";
 
 interface LoginPageProps {
@@ -13,7 +14,8 @@ export const metadata = {
 };
 
 export default async function DashboardLoginPage({ searchParams }: LoginPageProps) {
-  const { error, sent } = await searchParams;
+  const { error: errorMarker, sent } = await searchParams;
+  const error = await readFlashError(errorMarker);
   const supabase = await createClient();
   const {
     data: { user },

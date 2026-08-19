@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ApiConnectionEditor } from "@/components/api-connection-editor";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { requireContentAdmin } from "@/lib/content/auth";
+import { readFlashError } from "@/lib/content/flash";
 import type { ApiConnection, ApiConnectionChange } from "@/lib/content/types";
 
 interface ApiConnectionPageProps {
@@ -11,7 +12,8 @@ interface ApiConnectionPageProps {
 
 export default async function ApiConnectionPage({ params, searchParams }: ApiConnectionPageProps) {
   const { key } = await params;
-  const { error, saved } = await searchParams;
+  const { error: errorMarker, saved } = await searchParams;
+  const error = await readFlashError(errorMarker);
   const { supabase, user } = await requireContentAdmin();
   const [connectionResult, changesResult] = await Promise.all([
     supabase.from("api_connections").select("*").eq("key", key).maybeSingle(),

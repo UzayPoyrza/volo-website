@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, Archive, Save, Send, ShieldCheck } from "lucide-react";
 import { saveRelease } from "@/app/dashboard/content-actions";
 import type { AppRelease } from "@/lib/content/types";
-import { toDateTimeLocal } from "@/lib/content/types";
+import { toUtcDateTimeInput } from "@/lib/content/types";
 
 interface ReleaseEditorProps {
   release?: AppRelease;
@@ -83,9 +83,9 @@ export function ReleaseEditor({ release, error, saved }: ReleaseEditorProps) {
               inputMode="decimal"
             />
           </label>
-          <label className={labelClass}>Publication time
-            <input className={fieldClass} type="datetime-local" name="published_at" defaultValue={toDateTimeLocal(release?.published_at ?? null)} />
-            <span className="mt-2 block normal-case tracking-normal text-[11px] leading-5 text-text-dim">Leave empty to publish immediately when you choose Publish.</span>
+          <label className={labelClass}>Publication time (UTC)
+            <input className={fieldClass} type="datetime-local" name="published_at" defaultValue={toUtcDateTimeInput(release?.published_at ?? null)} />
+            <span className="mt-2 block normal-case tracking-normal text-[11px] leading-5 text-text-dim">Times are stored and shown in UTC. Leave empty to publish immediately when you choose Publish.</span>
           </label>
           <label className={`${labelClass} md:col-span-2`}>App Store URL
             <input

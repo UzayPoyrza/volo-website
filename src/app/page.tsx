@@ -35,7 +35,7 @@ const showcaseFeatures = [
       "Enter your flight number and get instant runway assignments, SID information, and taxi estimates. Live data for LTFM from IGA CDM.",
     details: [
       "Live IGA CDM integration for Istanbul",
-      "FlightAware fallback for worldwide coverage",
+      "Worldwide coverage via public flight data",
       "Runway and SID assignments in seconds",
     ],
     visual: "departure",
@@ -57,7 +57,7 @@ const trustItems = [
     icon: ShieldCheck,
   },
   {
-    label: "11 Pilot Tools",
+    label: "9+ Pilot Tools",
     icon: Clock3,
   },
   {

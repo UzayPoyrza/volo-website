@@ -56,12 +56,19 @@ NEXT_PUBLIC_SITE_URL=https://www.volopilot.app
 These are browser-safe project identifiers. Never add the Supabase service-role
 key to a `NEXT_PUBLIC_` variable.
 
-Add these Supabase Auth redirect URLs before enabling Google sign-in:
+Add these Supabase Auth redirect URLs before enabling Google sign-in and the
+secure email sign-in links:
 
 ```text
 http://localhost:3000/auth/callback
 https://www.volopilot.app/auth/callback
+http://localhost:3000/auth/confirm
+https://www.volopilot.app/auth/confirm
 ```
+
+Google sign-in returns through `/auth/callback`; the emailed one-time links
+return through `/auth/confirm`. Both must be allowlisted or Supabase falls back
+to the Site URL and the sign-in never completes.
 
 ## Adding the first administrators
 

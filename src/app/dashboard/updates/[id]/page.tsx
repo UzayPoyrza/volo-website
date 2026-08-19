@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { ReleaseEditor } from "@/components/release-editor";
 import { requireContentAdmin } from "@/lib/content/auth";
+import { readFlashError } from "@/lib/content/flash";
 import type { AppRelease } from "@/lib/content/types";
 
 interface ReleasePageProps {
@@ -11,7 +12,8 @@ interface ReleasePageProps {
 
 export default async function ReleasePage({ params, searchParams }: ReleasePageProps) {
   const { id } = await params;
-  const { error, saved } = await searchParams;
+  const { error: errorMarker, saved } = await searchParams;
+  const error = await readFlashError(errorMarker);
   const { supabase, user } = await requireContentAdmin();
   const { data } = await supabase.from("app_releases").select("*").eq("id", id).maybeSingle();
   if (!data) notFound();

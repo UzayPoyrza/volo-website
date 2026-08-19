@@ -3,10 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-
-function safeDestination(value: string | null): string {
-  return value?.startsWith("/") && !value.startsWith("//") ? value : "/dashboard";
-}
+import { safeDestination } from "@/lib/auth/safe-destination";
 
 export default function AuthConfirmPage() {
   const router = useRouter();
@@ -31,7 +28,7 @@ export default function AuthConfirmPage() {
 
       if (!active) return;
       router.replace(error
-        ? "/dashboard/login?error=Sign-in%20could%20not%20be%20completed."
+        ? "/dashboard/login?error=signin-failed"
         : destination);
     }
 

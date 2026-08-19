@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, Archive, Save, Send } from "lucide-react";
 import { saveArticle } from "@/app/dashboard/content-actions";
 import type { NewsArticle } from "@/lib/content/types";
-import { toDateTimeLocal } from "@/lib/content/types";
+import { toUtcDateTimeInput } from "@/lib/content/types";
 
 interface ArticleEditorProps {
   article?: NewsArticle;
@@ -74,9 +74,9 @@ export function ArticleEditor({ article, error, saved }: ArticleEditorProps) {
               <input className="min-w-0 flex-1 bg-transparent px-3 py-3 font-mono text-[12px] outline-none" name="slug" defaultValue={article?.slug ?? ""} placeholder="created-from-title" />
             </div>
           </label>
-          <label className={labelClass}>Publication time
-            <input className={fieldClass} type="datetime-local" name="published_at" defaultValue={toDateTimeLocal(article?.published_at ?? null)} />
-            <span className="mt-2 block normal-case tracking-normal text-[11px] leading-5 text-text-dim">Leave empty to publish immediately when you choose Publish.</span>
+          <label className={labelClass}>Publication time (UTC)
+            <input className={fieldClass} type="datetime-local" name="published_at" defaultValue={toUtcDateTimeInput(article?.published_at ?? null)} />
+            <span className="mt-2 block normal-case tracking-normal text-[11px] leading-5 text-text-dim">Times are stored and shown in UTC. Leave empty to publish immediately when you choose Publish.</span>
           </label>
         </section>
 

@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireContentAdmin } from "@/lib/content/auth";
+import { setFlashError } from "@/lib/content/flash";
 import type { ContentStatus } from "@/lib/content/types";
 
 const STATUS_BY_INTENT: Record<string, ContentStatus> = {
@@ -44,7 +45,10 @@ function publicationDate(formData: FormData, status: ContentStatus): string | nu
   if (!raw && status !== "published") return null;
   if (!raw) return new Date().toISOString();
 
-  const date = new Date(raw);
+  const match = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(:\d{2})?$/.exec(raw);
+  if (!match) throw new Error("Publication date is invalid.");
+
+  const date = new Date(`${match[1]}${match[2] ?? ":00"}Z`);
   if (!Number.isFinite(date.getTime())) throw new Error("Publication date is invalid.");
   return date.toISOString();
 }
@@ -59,9 +63,10 @@ function slugify(input: string): string {
     .slice(0, 100);
 }
 
-function editorError(path: string, error: unknown): never {
+async function editorError(path: string, error: unknown): Promise<never> {
   const message = error instanceof Error ? error.message : "The content could not be saved.";
-  redirect(`${path}?error=${encodeURIComponent(message)}`);
+  await setFlashError(message);
+  redirect(`${path}?error=1`);
 }
 
 export async function saveArticle(formData: FormData) {
@@ -91,10 +96,16 @@ export async function saveArticle(formData: FormData) {
     };
 
     if (id) {
-      const { error } = await supabase.from("news_articles").update(record).eq("id", id);
+      const { data, error } = await supabase
+        .from("news_articles")
+        .update(record)
+        .eq("id", id)
+        .select("id")
+        .maybeSingle();
       if (error) {
         throw new Error(error.code === "23505" ? "That article address is already in use." : error.message);
       }
+      if (!data) throw new Error("This article no longer exists.");
       destination = `${editorPath}?saved=1`;
     } else {
       const { data, error } = await supabase
@@ -108,7 +119,7 @@ export async function saveArticle(formData: FormData) {
       destination = `/dashboard/articles/${data.id}?saved=1`;
     }
   } catch (error) {
-    editorError(editorPath, error);
+    await editorError(editorPath, error);
   }
 
   revalidatePath("/dashboard");
@@ -155,10 +166,16 @@ export async function saveRelease(formData: FormData) {
     };
 
     if (id) {
-      const { error } = await supabase.from("app_releases").update(record).eq("id", id);
+      const { data, error } = await supabase
+        .from("app_releases")
+        .update(record)
+        .eq("id", id)
+        .select("id")
+        .maybeSingle();
       if (error) {
         throw new Error(error.code === "23505" ? "That version already exists." : error.message);
       }
+      if (!data) throw new Error("This app update no longer exists.");
       destination = `${editorPath}?saved=1`;
     } else {
       const { data, error } = await supabase
@@ -172,7 +189,7 @@ export async function saveRelease(formData: FormData) {
       destination = `/dashboard/updates/${data.id}?saved=1`;
     }
   } catch (error) {
-    editorError(editorPath, error);
+    await editorError(editorPath, error);
   }
 
   revalidatePath("/dashboard");
