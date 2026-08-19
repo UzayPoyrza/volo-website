@@ -4,13 +4,16 @@ export interface NewsArticle {
   id: string;
   slug: string;
   title_en: string;
-  title_tr: string | null;
   excerpt_en: string | null;
-  excerpt_tr: string | null;
   body_en: string;
-  body_tr: string | null;
+  scheduled_at: string | null;
   status: ContentStatus;
   published_at: string | null;
+  published_slug: string | null;
+  published_title: string | null;
+  published_excerpt: string | null;
+  published_body: string | null;
+  published_updated_at: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -20,11 +23,15 @@ export interface AppRelease {
   platform: "ios";
   latest_version: string;
   title_en: string;
-  title_tr: string | null;
   message_en: string;
-  message_tr: string | null;
   app_store_url: string;
+  scheduled_at: string | null;
   published_at: string | null;
+  published_latest_version: string | null;
+  published_title: string | null;
+  published_message: string | null;
+  published_app_store_url: string | null;
+  published_updated_at: string | null;
   is_required: false;
   status: ContentStatus;
   created_at: string;

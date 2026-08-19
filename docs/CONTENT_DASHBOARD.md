@@ -8,13 +8,15 @@ unrelated project.
 
 ## What the dashboard manages
 
-- Newsletter articles in English with optional Turkish translations
+- Newsletter articles
 - iOS update availability, including the version, message, App Store link, and
   publication time
-- Draft, published, scheduled-by-date, and archived content. Publication times
+- Draft, previewed, published, scheduled-by-date, and archived content. Saving
+  opens a private preview and never changes the app's published copy. Publishing
+  copies the reviewed draft into a separate live snapshot. Publication times
   are entered, stored, and shown in UTC, so a scheduled item goes live at the
   same moment regardless of the editor's local timezone. Leaving the time empty
-  and choosing Publish publishes immediately.
+  publishes immediately after approval on the preview screen.
 - Third-party API provider addresses, endpoint paths, timeouts, cache durations,
   and enabled states
 
@@ -42,6 +44,7 @@ The schema is defined in the mobile repository migration:
 ```text
 ../volo/supabase/migrations/20260819090000_remote_content_dashboard.sql
 ../volo/supabase/migrations/20260819150000_api_proxy_connections.sql
+../volo/supabase/migrations/20260819190000_content_preview_workflow.sql
 ```
 
 The migration creates separate tables because articles and app releases have
@@ -116,9 +119,7 @@ Function is required for these stored-content reads.
 ### Newsletter
 
 ```ts
-const { data } = await supabase.rpc("get_news_articles_v1", {
-  p_locale: "en",
-});
+const { data } = await supabase.rpc("get_news_articles_v1");
 ```
 
 ```json
@@ -141,9 +142,7 @@ const { data } = await supabase.rpc("get_news_articles_v1", {
 ### iOS update availability
 
 ```ts
-const { data } = await supabase.rpc("get_ios_update_v1", {
-  p_locale: "en",
-});
+const { data } = await supabase.rpc("get_ios_update_v1");
 ```
 
 ```json

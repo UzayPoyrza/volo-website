@@ -77,7 +77,7 @@ export default async function DashboardPage() {
           {articles.length ? articles.map((article) => (
             <Link
               key={article.id}
-              href={`/dashboard/articles/${article.id}`}
+              href={`/dashboard/articles/${article.id}/preview`}
               className="group grid gap-3 border-b border-border-custom/40 py-5 transition-colors hover:bg-panel/35 sm:grid-cols-[minmax(0,1fr)_140px_155px_18px] sm:items-center sm:px-3"
             >
               <div className="min-w-0">
@@ -87,7 +87,7 @@ export default async function DashboardPage() {
                 <span className="mt-1 block truncate font-mono text-[10px] text-text-dim">/{article.slug}</span>
               </div>
               <ContentStatusBadge status={article.status} />
-              <span className="text-[11px] text-text-dim">{readableDate(article.published_at)}</span>
+              <span className="text-[11px] text-text-dim">{readableDate(article.status === "published" ? article.published_at : article.scheduled_at)}</span>
               <ArrowRight size={14} className="hidden text-text-dim transition-transform group-hover:translate-x-1 group-hover:text-accent-cyan sm:block" />
             </Link>
           )) : (
@@ -120,13 +120,13 @@ export default async function DashboardPage() {
           {releases.length ? releases.map((release) => (
             <Link
               key={release.id}
-              href={`/dashboard/updates/${release.id}`}
+              href={`/dashboard/updates/${release.id}/preview`}
               className="group grid gap-3 border-b border-border-custom/40 py-5 transition-colors hover:bg-panel/35 sm:grid-cols-[90px_minmax(0,1fr)_140px_155px_18px] sm:items-center sm:px-3"
             >
               <span className="font-mono text-[13px] font-semibold text-foreground">v{release.latest_version}</span>
               <strong className="block truncate text-[14px] font-medium group-hover:text-accent-cyan">{release.title_en}</strong>
               <ContentStatusBadge status={release.status} />
-              <span className="text-[11px] text-text-dim">{readableDate(release.published_at)}</span>
+              <span className="text-[11px] text-text-dim">{readableDate(release.status === "published" ? release.published_at : release.scheduled_at)}</span>
               <ArrowRight size={14} className="hidden text-text-dim transition-transform group-hover:translate-x-1 group-hover:text-accent-cyan sm:block" />
             </Link>
           )) : (

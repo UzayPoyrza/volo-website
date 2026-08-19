@@ -1,0 +1,102 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Archive, ArrowLeft, ExternalLink, Eye, Pencil, Send } from "lucide-react";
+import { archiveRelease, publishRelease } from "@/app/dashboard/content-actions";
+import { ContentStatusBadge } from "@/components/content-status";
+import { DashboardShell } from "@/components/dashboard-shell";
+import { requireContentAdmin } from "@/lib/content/auth";
+import { readFlashError } from "@/lib/content/flash";
+import type { AppRelease } from "@/lib/content/types";
+
+interface ReleasePreviewPageProps {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ archived?: string; error?: string; published?: string; saved?: string }>;
+}
+
+function publicationLabel(value: string | null) {
+  if (!value) return "Immediately after approval";
+  return new Intl.DateTimeFormat("en", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "UTC",
+  }).format(new Date(value)) + " UTC";
+}
+
+export default async function ReleasePreviewPage({ params, searchParams }: ReleasePreviewPageProps) {
+  const { id } = await params;
+  const state = await searchParams;
+  const error = await readFlashError(state.error);
+  const { supabase, user } = await requireContentAdmin();
+  const { data } = await supabase.from("app_releases").select("*").eq("id", id).maybeSingle();
+  if (!data) notFound();
+  const release = data as AppRelease;
+
+  return (
+    <DashboardShell email={user.email ?? "Approved team member"} section="updates">
+      <Link href="/dashboard#updates" className="inline-flex items-center gap-2 text-[12px] text-text-secondary transition-colors hover:text-foreground">
+        <ArrowLeft size={14} /> Back to app updates
+      </Link>
+
+      <header className="mt-8 flex flex-col gap-5 border-b border-border-custom/50 pb-7 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div className="flex items-center gap-3">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-cyan">Private preview</p>
+            <ContentStatusBadge status={release.status} />
+          </div>
+          <h1 className="mt-3 text-[clamp(2rem,5vw,3.4rem)] font-semibold leading-none tracking-[-0.04em]">Volo {release.latest_version}</h1>
+          <p className="mt-4 text-[12px] text-text-dim">Planned publication: {publicationLabel(release.scheduled_at)}</p>
+        </div>
+        <Link href={`/dashboard/updates/${release.id}`} className="inline-flex h-10 shrink-0 items-center gap-2 border border-border-custom px-4 text-[12px] text-text-secondary transition-colors hover:border-text-secondary hover:text-foreground">
+          <Pencil size={13} /> Edit draft
+        </Link>
+      </header>
+
+      {state.saved === "1" ? <p role="status" className="mt-6 border border-accent-green/30 bg-accent-green/8 px-4 py-3 text-[13px] text-green-300">Draft saved. Review it below before publishing.</p> : null}
+      {state.published === "1" ? <p role="status" className="mt-6 border border-accent-green/30 bg-accent-green/8 px-4 py-3 text-[13px] text-green-300">Published update snapshot changed successfully.</p> : null}
+      {state.archived === "1" ? <p role="status" className="mt-6 border border-accent-amber/30 bg-accent-amber/8 px-4 py-3 text-[13px] text-amber-200">Update notice archived. The app will no longer receive it.</p> : null}
+      {error ? <p role="alert" className="mt-6 border border-accent-red/30 bg-accent-red/8 px-4 py-3 text-[13px] text-red-200">{error}</p> : null}
+
+      <div className="mt-8 flex items-start gap-3 border border-accent-cyan/25 bg-accent-cyan/7 px-4 py-4">
+        <Eye size={17} className="mt-0.5 shrink-0 text-accent-cyan" />
+        <p className="text-[12px] leading-5 text-text-secondary">
+          This is the dashboard preview for the future app row. The app keeps its previous published copy until you press Publish below.
+        </p>
+      </div>
+
+      <div className="mx-auto mt-12 max-w-[390px] rounded-[42px] border-[9px] border-[#20252d] bg-[#edf1f5] p-4 shadow-2xl shadow-black/30">
+        <div className="mx-auto mb-5 h-5 w-28 rounded-full bg-[#20252d]" />
+        <div className="rounded-[28px] bg-white px-5 py-6 text-[#111827] shadow-sm">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#dff6ff] text-[14px] font-bold text-[#17627e]">V</div>
+            <span className="rounded-full bg-[#eef2f5] px-3 py-1 text-[11px] font-semibold text-[#53606d]">v{release.latest_version}</span>
+          </div>
+          <h2 className="mt-6 text-[22px] font-semibold leading-7 tracking-[-0.025em]">{release.title_en}</h2>
+          <p className="mt-3 text-[14px] leading-6 text-[#5f6975]">{release.message_en}</p>
+          <div className="mt-6 flex h-11 items-center justify-center rounded-xl bg-[#1e7b9b] text-[13px] font-semibold text-white">View in App Store</div>
+          <p className="mt-3 text-center text-[11px] text-[#8a949e]">Optional update · startup is never blocked</p>
+        </div>
+      </div>
+
+      <a href={release.app_store_url} target="_blank" rel="noreferrer" className="mx-auto mt-5 flex w-fit items-center gap-2 text-[12px] text-text-secondary transition-colors hover:text-accent-cyan">
+        Verify App Store link <ExternalLink size={13} />
+      </a>
+
+      <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-border-custom/50 pt-7">
+        <form action={publishRelease}>
+          <input type="hidden" name="id" value={release.id} />
+          <button type="submit" className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90">
+            <Send size={14} /> {release.status === "published" ? "Publish draft changes" : "Publish update"}
+          </button>
+        </form>
+        {release.status === "published" ? (
+          <form action={archiveRelease} className="ml-auto">
+            <input type="hidden" name="id" value={release.id} />
+            <button type="submit" className="inline-flex h-11 items-center gap-2 px-3 text-[12px] text-text-dim transition-colors hover:text-red-300">
+              <Archive size={14} /> Archive
+            </button>
+          </form>
+        ) : null}
+      </div>
+    </DashboardShell>
+  );
+}

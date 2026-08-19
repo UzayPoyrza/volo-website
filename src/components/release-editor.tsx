@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Archive, Save, Send, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Eye, ShieldCheck } from "lucide-react";
 import { saveRelease } from "@/app/dashboard/content-actions";
 import type { AppRelease } from "@/lib/content/types";
 import { toUtcDateTimeInput } from "@/lib/content/types";
@@ -27,6 +27,9 @@ export function ReleaseEditor({ release, error, saved }: ReleaseEditorProps) {
         <h1 className="mt-3 text-[clamp(2rem,5vw,3.4rem)] font-semibold leading-none tracking-[-0.04em]">
           {release ? `Volo ${release.latest_version}` : "Update availability"}
         </h1>
+        <p className="mt-4 max-w-2xl text-[13px] leading-6 text-text-secondary">
+          Saving opens a private preview. Pilots will not see the update until you publish from that preview.
+        </p>
       </div>
 
       <div className="mt-6 flex items-start gap-3 border border-accent-green/25 bg-accent-green/7 px-4 py-4">
@@ -43,28 +46,13 @@ export function ReleaseEditor({ release, error, saved }: ReleaseEditorProps) {
       <form action={saveRelease} className="mt-9">
         {release ? <input type="hidden" name="id" value={release.id} /> : null}
 
-        <div className="grid gap-x-8 gap-y-7 xl:grid-cols-2">
+        <div className="max-w-4xl">
           <section className="space-y-6">
-            <div className="border-b border-border-custom/40 pb-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-text-dim">English · required</span>
-            </div>
             <label className={labelClass}>Update title
               <input className={fieldClass} name="title_en" maxLength={120} required defaultValue={release?.title_en ?? "A new Volo update is available"} />
             </label>
             <label className={labelClass}>Update message
               <textarea className={`${fieldClass} min-h-32 resize-y`} name="message_en" maxLength={500} required defaultValue={release?.message_en ?? "Update in the App Store when convenient."} />
-            </label>
-          </section>
-
-          <section className="space-y-6">
-            <div className="border-b border-border-custom/40 pb-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-text-dim">Turkish · optional fallback to English</span>
-            </div>
-            <label className={labelClass}>Güncelleme başlığı
-              <input className={fieldClass} name="title_tr" maxLength={120} defaultValue={release?.title_tr ?? ""} placeholder="Yeni Volo güncellemesi mevcut" />
-            </label>
-            <label className={labelClass}>Güncelleme mesajı
-              <textarea className={`${fieldClass} min-h-32 resize-y`} name="message_tr" maxLength={500} defaultValue={release?.message_tr ?? ""} placeholder="Uygun olduğunuzda App Store'dan güncelleyebilirsiniz." />
             </label>
           </section>
         </div>
@@ -83,9 +71,9 @@ export function ReleaseEditor({ release, error, saved }: ReleaseEditorProps) {
               inputMode="decimal"
             />
           </label>
-          <label className={labelClass}>Publication time (UTC)
-            <input className={fieldClass} type="datetime-local" name="published_at" defaultValue={toUtcDateTimeInput(release?.published_at ?? null)} />
-            <span className="mt-2 block normal-case tracking-normal text-[11px] leading-5 text-text-dim">Times are stored and shown in UTC. Leave empty to publish immediately when you choose Publish.</span>
+          <label className={labelClass}>Planned publication time (UTC)
+            <input className={fieldClass} type="datetime-local" name="scheduled_at" defaultValue={toUtcDateTimeInput(release?.scheduled_at ?? null)} />
+            <span className="mt-2 block normal-case tracking-normal text-[11px] leading-5 text-text-dim">Enter UTC time, or leave empty to publish immediately after preview approval.</span>
           </label>
           <label className={`${labelClass} md:col-span-2`}>App Store URL
             <input
@@ -103,17 +91,9 @@ export function ReleaseEditor({ release, error, saved }: ReleaseEditorProps) {
         </section>
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
-          <button type="submit" name="intent" value="draft" className="inline-flex h-11 items-center gap-2 border border-border-custom px-5 text-[12px] font-semibold text-text-secondary transition-colors hover:border-text-secondary hover:text-foreground">
-            <Save size={14} /> Save draft
+          <button type="submit" className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90">
+            <Eye size={14} /> Save and preview
           </button>
-          <button type="submit" name="intent" value="publish" className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90">
-            <Send size={14} /> {release?.status === "published" ? "Save published" : "Publish"}
-          </button>
-          {release ? (
-            <button type="submit" name="intent" value="archive" className="ml-auto inline-flex h-11 items-center gap-2 px-3 text-[12px] text-text-dim transition-colors hover:text-red-300">
-              <Archive size={14} /> Archive
-            </button>
-          ) : null}
         </div>
       </form>
     </div>
