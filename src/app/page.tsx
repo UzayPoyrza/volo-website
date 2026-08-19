@@ -75,8 +75,10 @@ function PhoneMockup({ screen, alt = "App screenshot" }: { screen: string; alt?:
   return (
     <div className="device-wrap">
       <div className="device-screenshot">
+        {/* eslint-disable-next-line @next/next/no-img-element -- device mockup framing is sized by globals.css rules that assume a plain <img> */}
         <img src={screen} alt={alt} />
       </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- device mockup framing is sized by globals.css rules that assume a plain <img> */}
       <img className="device-frame-img" src="/iphone-frame.png" alt="" />
     </div>
   );
@@ -205,8 +207,10 @@ export default function Home() {
                 <div className="hero-device hero-device-right">
                   <div className="ipad-wrap">
                     <div className="ipad-screenshot">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- device mockup framing is sized by globals.css rules that assume a plain <img> */}
                       <img src="/screen-ipad.jpg" alt="Volo on iPad" />
                     </div>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- device mockup framing is sized by globals.css rules that assume a plain <img> */}
                     <img className="ipad-frame-img" src="/ipad-frame.png" alt="" />
                   </div>
                 </div>
