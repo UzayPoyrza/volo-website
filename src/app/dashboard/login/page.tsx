@@ -2,10 +2,10 @@ import { redirect } from "next/navigation";
 import { LockKeyhole } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { readFlashError } from "@/lib/content/flash";
-import { sendMagicLink, signInWithGoogle, signInWithPassword, signOut } from "../auth-actions";
+import { signInWithGoogle, signInWithPassword, signOut } from "../auth-actions";
 
 interface LoginPageProps {
-  searchParams: Promise<{ error?: string; sent?: string }>;
+  searchParams: Promise<{ error?: string }>;
 }
 
 export const metadata = {
@@ -14,7 +14,7 @@ export const metadata = {
 };
 
 export default async function DashboardLoginPage({ searchParams }: LoginPageProps) {
-  const { error: errorMarker, sent } = await searchParams;
+  const { error: errorMarker } = await searchParams;
   const error = await readFlashError(errorMarker);
   const supabase = await createClient();
   const {
@@ -60,12 +60,6 @@ export default async function DashboardLoginPage({ searchParams }: LoginPageProp
             </p>
           ) : null}
 
-          {sent ? (
-            <p role="status" className="mb-5 border border-accent-green/30 bg-accent-green/8 px-4 py-3 text-[13px] leading-5 text-green-300">
-              Check your email and open the secure Volo sign-in link.
-            </p>
-          ) : null}
-
           {unapprovedEmail ? (
             <div className="mb-5 border border-accent-amber/30 bg-accent-amber/8 px-4 py-3 text-[13px] leading-5 text-amber-100">
               <p>{unapprovedEmail} is signed in but is not on the dashboard admin list.</p>
@@ -86,33 +80,7 @@ export default async function DashboardLoginPage({ searchParams }: LoginPageProp
 
           <div className="my-6 flex items-center gap-3" aria-hidden="true">
             <span className="h-px flex-1 bg-border-custom/70" />
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-text-dim">or use email</span>
-            <span className="h-px flex-1 bg-border-custom/70" />
-          </div>
-
-          <form action={sendMagicLink} className="space-y-4">
-            <label className="block">
-              <span className="mb-2 block text-[12px] font-medium text-text-secondary">Email</span>
-              <input
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                className="h-12 w-full border border-border-custom bg-panel/70 px-4 text-[14px] outline-none transition-colors placeholder:text-text-dim focus:border-accent-cyan/70"
-                placeholder="name@company.com"
-              />
-            </label>
-            <button
-              type="submit"
-              className="h-12 w-full border border-accent-cyan/45 bg-accent-cyan/10 px-5 text-[14px] font-semibold text-accent-cyan transition-colors hover:bg-accent-cyan/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan"
-            >
-              Email me a secure sign-in link
-            </button>
-          </form>
-
-          <div className="my-6 flex items-center gap-3" aria-hidden="true">
-            <span className="h-px flex-1 bg-border-custom/70" />
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-text-dim">or use a password</span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-text-dim">or</span>
             <span className="h-px flex-1 bg-border-custom/70" />
           </div>
 
@@ -142,7 +110,7 @@ export default async function DashboardLoginPage({ searchParams }: LoginPageProp
               type="submit"
               className="h-12 w-full border border-accent-cyan/45 bg-accent-cyan/10 px-5 text-[14px] font-semibold text-accent-cyan transition-colors hover:bg-accent-cyan/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan"
             >
-              Sign in with email
+              Sign in with email and password
             </button>
           </form>
         </div>

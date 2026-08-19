@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 const FLASH_ERROR_COOKIE = "volo_dashboard_error";
 
 const KNOWN_ERRORS: Record<string, string> = {
-  "signin-failed": "Sign-in could not be completed. Request a new secure sign-in link.",
+  "signin-failed": "Sign-in could not be completed. Try Google or your email and password.",
 };
 
 export async function setFlashError(message: string): Promise<void> {

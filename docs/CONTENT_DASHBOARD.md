@@ -25,9 +25,8 @@ content so it remains recoverable.
 
 ## Security model
 
-1. Every teammate signs in with their own Supabase Auth account, using Google,
-   a one-time email sign-in link, or an email and password. There is no shared
-   account and no public sign-up.
+1. Every teammate signs in with their own Supabase Auth account, using Google
+   or an email and password. There is no shared account and no public sign-up.
 2. `public.content_admins` is the allowlist of accounts permitted to use the
    dashboard.
 3. Postgres Row Level Security checks that allowlist on every write, even if
@@ -71,19 +70,15 @@ the site metadata in `src/app/layout.tsx` and `src/app/sitemap.ts`. Both hosts
 serve the same deployment, and crawlers are kept off `/dashboard` and `/auth`
 through `src/app/robots.ts`.
 
-Add these Supabase Auth redirect URLs before enabling Google sign-in and the
-secure email sign-in links:
+Add these Supabase Auth redirect URLs before enabling Google sign-in:
 
 ```text
 http://localhost:3000/auth/callback
 https://www.volopilot.app/auth/callback
-http://localhost:3000/auth/confirm
-https://www.volopilot.app/auth/confirm
 ```
 
-Google sign-in returns through `/auth/callback`; the emailed one-time links
-return through `/auth/confirm`. Both must be allowlisted or Supabase falls back
-to the Site URL and the sign-in never completes.
+Google sign-in returns through `/auth/callback`, which must be allowlisted or
+Supabase falls back to the Site URL and the sign-in never completes.
 
 ## Adding the first administrators
 
@@ -190,7 +185,7 @@ The route and error contract is documented in:
 The dashboard is deployed at `https://www.volopilot.app/dashboard`. Production
 Supabase contains the content, app-release, API-connection, and audit tables.
 The approved dashboard accounts are `upoyrazlol@gmail.com` and
-`ipoyraz@hotmail.com`; both can use a one-time email link instead of sharing a
+`ipoyraz@hotmail.com`; each signs in with Google or their own email and
 password. The provider proxy is deployed separately in the mobile repository's
 Supabase project.
 
