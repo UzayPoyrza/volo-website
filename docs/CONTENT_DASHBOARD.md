@@ -61,6 +61,13 @@ NEXT_PUBLIC_SITE_URL=https://www.volopilot.app
 These are browser-safe project identifiers. Never add the Supabase service-role
 key to a `NEXT_PUBLIC_` variable.
 
+`NEXT_PUBLIC_SITE_URL` is used only to build the Supabase sign-in redirect URLs,
+so it must be the host the team opens the dashboard on. It is not the marketing
+site's canonical domain: `voloapp.co` stays the canonical SEO host defined by
+the site metadata in `src/app/layout.tsx` and `src/app/sitemap.ts`. Both hosts
+serve the same deployment, and crawlers are kept off `/dashboard` and `/auth`
+through `src/app/robots.ts`.
+
 Add these Supabase Auth redirect URLs before enabling Google sign-in and the
 secure email sign-in links:
 
