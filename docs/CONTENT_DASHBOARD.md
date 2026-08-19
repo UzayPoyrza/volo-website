@@ -11,7 +11,10 @@ unrelated project.
 - Newsletter articles in English with optional Turkish translations
 - iOS update availability, including the version, message, App Store link, and
   publication time
-- Draft, published, scheduled-by-date, and archived content
+- Draft, published, scheduled-by-date, and archived content. Publication times
+  are entered, stored, and shown in UTC, so a scheduled item goes live at the
+  same moment regardless of the editor's local timezone. Leaving the time empty
+  and choosing Publish publishes immediately.
 - Third-party API provider addresses, endpoint paths, timeouts, cache durations,
   and enabled states
 
@@ -20,7 +23,9 @@ content so it remains recoverable.
 
 ## Security model
 
-1. Every teammate signs in with their own Supabase Auth account.
+1. Every teammate signs in with their own Supabase Auth account, using Google,
+   a one-time email sign-in link, or an email and password. There is no shared
+   account and no public sign-up.
 2. `public.content_admins` is the allowlist of accounts permitted to use the
    dashboard.
 3. Postgres Row Level Security checks that allowlist on every write, even if
