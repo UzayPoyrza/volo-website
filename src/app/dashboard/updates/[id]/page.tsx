@@ -10,6 +10,10 @@ interface ReleasePageProps {
   searchParams: Promise<{ error?: string; saved?: string }>;
 }
 
+export const metadata = {
+  title: "Edit app update — Volo",
+};
+
 export default async function ReleasePage({ params, searchParams }: ReleasePageProps) {
   const { id } = await params;
   const { error: errorMarker, saved } = await searchParams;

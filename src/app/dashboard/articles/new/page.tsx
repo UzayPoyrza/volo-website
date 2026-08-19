@@ -7,6 +7,10 @@ interface NewArticlePageProps {
   searchParams: Promise<{ error?: string }>;
 }
 
+export const metadata = {
+  title: "New article — Volo",
+};
+
 export default async function NewArticlePage({ searchParams }: NewArticlePageProps) {
   const { user } = await requireContentAdmin();
   const { error: errorMarker } = await searchParams;

@@ -4,6 +4,7 @@ import { Archive, ArrowLeft, Eye, Pencil, Send } from "lucide-react";
 import { archiveArticle, publishArticle } from "@/app/dashboard/content-actions";
 import { ContentStatusBadge } from "@/components/content-status";
 import { DashboardShell } from "@/components/dashboard-shell";
+import { DashboardSubmitButton } from "@/components/dashboard-submit-button";
 import { requireContentAdmin } from "@/lib/content/auth";
 import { readFlashError } from "@/lib/content/flash";
 import type { NewsArticle } from "@/lib/content/types";
@@ -12,6 +13,10 @@ interface ArticlePreviewPageProps {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ archived?: string; error?: string; published?: string; saved?: string }>;
 }
+
+export const metadata = {
+  title: "Article preview — Volo",
+};
 
 function publicationLabel(value: string | null) {
   if (!value) return "Immediately after approval";
@@ -33,7 +38,7 @@ export default async function ArticlePreviewPage({ params, searchParams }: Artic
 
   return (
     <DashboardShell email={user.email ?? "Approved team member"} section="articles">
-      <Link href="/dashboard#articles" className="inline-flex items-center gap-2 text-[12px] text-text-secondary transition-colors hover:text-foreground">
+      <Link href="/dashboard#articles" className="inline-flex min-h-11 items-center gap-2 px-1 text-[12px] text-text-secondary transition-colors hover:text-foreground">
         <ArrowLeft size={14} /> Back to articles
       </Link>
 
@@ -43,10 +48,10 @@ export default async function ArticlePreviewPage({ params, searchParams }: Artic
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-cyan">Private preview</p>
             <ContentStatusBadge status={article.status} />
           </div>
-          <h1 className="mt-3 truncate text-[clamp(2rem,5vw,3.4rem)] font-semibold leading-none tracking-[-0.04em]">{article.title_en}</h1>
+          <h1 className="mt-3 break-words text-[clamp(2rem,5vw,3.4rem)] font-semibold leading-[1.05] tracking-[-0.04em]">{article.title_en}</h1>
           <p className="mt-4 text-[12px] text-text-dim">Planned publication: {publicationLabel(article.scheduled_at)}</p>
         </div>
-        <Link href={`/dashboard/articles/${article.id}`} className="inline-flex h-10 shrink-0 items-center gap-2 border border-border-custom px-4 text-[12px] text-text-secondary transition-colors hover:border-text-secondary hover:text-foreground">
+        <Link href={`/dashboard/articles/${article.id}`} className="inline-flex h-11 shrink-0 items-center gap-2 border border-border-custom px-4 text-[12px] text-text-secondary transition-colors hover:border-text-secondary hover:text-foreground">
           <Pencil size={13} /> Edit draft
         </Link>
       </header>
@@ -79,16 +84,23 @@ export default async function ArticlePreviewPage({ params, searchParams }: Artic
       <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-border-custom/50 pt-7">
         <form action={publishArticle}>
           <input type="hidden" name="id" value={article.id} />
-          <button type="submit" className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90">
+          <DashboardSubmitButton
+            pendingLabel="Publishing article..."
+            className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90"
+          >
             <Send size={14} /> {article.status === "published" ? "Publish draft changes" : "Publish article"}
-          </button>
+          </DashboardSubmitButton>
         </form>
         {article.status === "published" ? (
           <form action={archiveArticle} className="ml-auto">
             <input type="hidden" name="id" value={article.id} />
-            <button type="submit" className="inline-flex h-11 items-center gap-2 px-3 text-[12px] text-text-dim transition-colors hover:text-red-300">
+            <DashboardSubmitButton
+              pendingLabel="Archiving..."
+              confirmMessage="Archive this article? The app will stop receiving it."
+              className="inline-flex h-11 items-center gap-2 px-3 text-[12px] text-text-dim transition-colors hover:text-red-300"
+            >
               <Archive size={14} /> Archive
-            </button>
+            </DashboardSubmitButton>
           </form>
         ) : null}
       </div>

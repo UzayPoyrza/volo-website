@@ -65,7 +65,7 @@ export default async function ApiConnectionsPage({ searchParams }: ApiConnection
               <Link
                 key={connection.key}
                 href={`/dashboard/apis/${connection.key}`}
-                className="group grid min-w-0 gap-3 border-b border-border-custom/40 py-5 transition-colors hover:bg-panel/35 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_110px_18px] sm:items-center sm:px-3"
+                className="group grid min-w-0 gap-3 border-b border-border-custom/40 py-5 transition-colors hover:bg-panel/35 focus-visible:bg-panel/35 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_110px_18px] sm:items-center sm:px-3"
               >
                 <div className="min-w-0">
                   <strong className="block truncate text-[15px] font-medium group-hover:text-accent-cyan">{connection.display_name}</strong>

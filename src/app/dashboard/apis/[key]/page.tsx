@@ -10,6 +10,10 @@ interface ApiConnectionPageProps {
   searchParams: Promise<{ error?: string; saved?: string }>;
 }
 
+export const metadata = {
+  title: "Edit API connection — Volo",
+};
+
 export default async function ApiConnectionPage({ params, searchParams }: ApiConnectionPageProps) {
   const { key } = await params;
   const { error: errorMarker, saved } = await searchParams;

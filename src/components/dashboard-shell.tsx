@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
 import { BookOpenText, Cable, Gauge, LogOut, Plane, RefreshCw } from "lucide-react";
 import { signOut } from "@/app/dashboard/auth-actions";
+import { DashboardSubmitButton } from "@/components/dashboard-submit-button";
 
 interface DashboardShellProps {
   children: React.ReactNode;
@@ -15,9 +20,42 @@ const navigation = [
   { id: "apis", href: "/dashboard/apis", label: "API connections", icon: Cable },
 ] as const;
 
+function subscribeToHashChange(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  window.addEventListener("popstate", onChange);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener("popstate", onChange);
+  };
+}
+
+function currentHash() {
+  return window.location.hash;
+}
+
+function serverHash() {
+  return "";
+}
+
 export function DashboardShell({ children, email, section }: DashboardShellProps) {
+  const pathname = usePathname();
+  const hash = useSyncExternalStore(subscribeToHashChange, currentHash, serverHash);
+  const activeSection = pathname === "/dashboard"
+    ? hash === "#articles"
+      ? "articles"
+      : hash === "#updates"
+        ? "updates"
+        : "overview"
+    : pathname.startsWith("/dashboard/articles")
+      ? "articles"
+      : pathname.startsWith("/dashboard/updates")
+        ? "updates"
+        : pathname.startsWith("/dashboard/apis")
+          ? "apis"
+          : section;
+
   return (
-    <main className="min-h-screen bg-background">
+    <main className="dashboard-console min-h-screen bg-background">
       <div className="mx-auto grid min-h-screen max-w-[1500px] grid-cols-[minmax(0,1fr)] lg:grid-cols-[238px_minmax(0,1fr)]">
         <aside className="min-w-0 border-b border-border-custom/50 px-5 py-5 lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r lg:px-7 lg:py-7">
           <div className="flex items-center justify-between lg:block">
@@ -36,29 +74,40 @@ export function DashboardShell({ children, email, section }: DashboardShellProps
           </div>
 
           <nav className="mt-6 flex gap-2 overflow-x-auto lg:mt-10 lg:block lg:space-y-1" aria-label="Dashboard">
-            {navigation.map(({ id, href, label, icon: Icon }) => (
-              <Link
-                key={id}
-                href={href}
-                aria-current={section === id ? "page" : undefined}
-                className={`flex shrink-0 items-center gap-3 border px-3 py-2.5 text-[13px] transition-colors lg:w-full ${
-                  section === id
+            {navigation.map(({ id, href, label, icon: Icon }) => {
+              const className = `flex min-h-11 shrink-0 items-center gap-3 border px-3 py-2.5 text-[13px] transition-colors lg:w-full ${
+                  activeSection === id
                     ? "border-accent-cyan/25 bg-accent-cyan/8 text-foreground"
-                    : "border-transparent text-text-secondary hover:border-border-custom/70 hover:text-foreground"
-                }`}
-              >
-                <Icon size={15} strokeWidth={1.8} className={section === id ? "text-accent-cyan" : "text-text-dim"} />
-                {label}
-              </Link>
-            ))}
+                    : "border-transparent text-text-secondary hover:border-border-custom/70 hover:bg-panel/35 hover:text-foreground"
+                }`;
+              const content = (
+                <>
+                  <Icon size={15} strokeWidth={1.8} className={activeSection === id ? "text-accent-cyan" : "text-text-dim"} />
+                  {label}
+                </>
+              );
+
+              return id === "apis" ? (
+                <Link key={id} href={href} aria-current={activeSection === id ? "page" : undefined} className={className}>
+                  {content}
+                </Link>
+              ) : (
+                <a key={id} href={href} aria-current={activeSection === id ? "page" : undefined} className={className}>
+                  {content}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="mt-5 border-t border-border-custom/40 pt-5 lg:absolute lg:bottom-7 lg:left-7 lg:right-7">
-            <p className="truncate text-[11px] text-text-dim" title={email}>{email}</p>
+            <p className="truncate text-[12px] text-text-dim" title={email}>{email}</p>
             <form action={signOut} className="mt-3">
-              <button type="submit" className="flex items-center gap-2 text-[12px] text-text-secondary transition-colors hover:text-foreground">
+              <DashboardSubmitButton
+                pendingLabel="Signing out..."
+                className="flex min-h-11 items-center gap-2 pr-3 text-[12px] text-text-secondary transition-colors hover:text-foreground"
+              >
                 <LogOut size={13} /> Sign out
-              </button>
+              </DashboardSubmitButton>
             </form>
           </div>
         </aside>

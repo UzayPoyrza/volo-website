@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ArrowLeft, Eye } from "lucide-react";
 import { saveArticle } from "@/app/dashboard/content-actions";
+import { DashboardSubmitButton } from "@/components/dashboard-submit-button";
+import { PublicationScheduleField } from "@/components/publication-schedule-field";
 import type { NewsArticle } from "@/lib/content/types";
-import { toUtcDateTimeInput } from "@/lib/content/types";
 
 interface ArticleEditorProps {
   article?: NewsArticle;
@@ -10,13 +11,13 @@ interface ArticleEditorProps {
   saved?: boolean;
 }
 
-const fieldClass = "mt-2 w-full border border-border-custom bg-panel/60 px-4 py-3 text-[14px] leading-6 text-foreground outline-none transition-colors placeholder:text-text-dim focus:border-accent-cyan/70";
+const fieldClass = "mt-2 min-h-12 w-full border border-border-custom bg-panel/60 px-4 py-3 text-[14px] leading-6 text-foreground outline-none transition-[border-color,box-shadow,background-color] placeholder:text-text-dim hover:border-text-dim focus:border-accent-cyan/70 focus:bg-panel focus:ring-3 focus:ring-accent-cyan/10";
 const labelClass = "block text-[11px] font-medium uppercase tracking-[0.08em] text-text-secondary";
 
 export function ArticleEditor({ article, error, saved }: ArticleEditorProps) {
   return (
     <div>
-      <Link href="/dashboard#articles" className="inline-flex items-center gap-2 text-[12px] text-text-secondary transition-colors hover:text-foreground">
+      <Link href="/dashboard#articles" className="inline-flex min-h-11 items-center gap-2 px-1 text-[12px] text-text-secondary transition-colors hover:text-foreground">
         <ArrowLeft size={14} /> Back to articles
       </Link>
 
@@ -54,21 +55,21 @@ export function ArticleEditor({ article, error, saved }: ArticleEditorProps) {
 
         <section className="mt-10 grid gap-6 border-y border-border-custom/50 py-7 md:grid-cols-2">
           <label className={labelClass}>Article address
-            <div className="mt-2 flex border border-border-custom bg-panel/60 focus-within:border-accent-cyan/70">
+            <div className="mt-2 flex min-h-12 border border-border-custom bg-panel/60 transition-[border-color,box-shadow,background-color] hover:border-text-dim focus-within:border-accent-cyan/70 focus-within:bg-panel focus-within:ring-3 focus-within:ring-accent-cyan/10">
               <span className="flex items-center border-r border-border-custom px-3 font-mono text-[11px] text-text-dim">/news/</span>
               <input className="min-w-0 flex-1 bg-transparent px-3 py-3 font-mono text-[12px] outline-none" name="slug" defaultValue={article?.slug ?? ""} placeholder="created-from-title" />
             </div>
           </label>
-          <label className={labelClass}>Planned publication time (UTC)
-            <input className={fieldClass} type="datetime-local" name="scheduled_at" defaultValue={toUtcDateTimeInput(article?.scheduled_at ?? null)} />
-            <span className="mt-2 block normal-case tracking-normal text-[11px] leading-5 text-text-dim">Enter UTC time, or leave empty to publish immediately after preview approval.</span>
-          </label>
+          <PublicationScheduleField initialValue={article?.scheduled_at} />
         </section>
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
-          <button type="submit" className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90">
+          <DashboardSubmitButton
+            pendingLabel="Saving draft..."
+            className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90"
+          >
             <Eye size={14} /> Save and preview
-          </button>
+          </DashboardSubmitButton>
         </div>
       </form>
     </div>

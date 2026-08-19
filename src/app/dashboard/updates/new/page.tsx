@@ -7,6 +7,10 @@ interface NewReleasePageProps {
   searchParams: Promise<{ error?: string }>;
 }
 
+export const metadata = {
+  title: "New app update — Volo",
+};
+
 export default async function NewReleasePage({ searchParams }: NewReleasePageProps) {
   const { user } = await requireContentAdmin();
   const { error: errorMarker } = await searchParams;

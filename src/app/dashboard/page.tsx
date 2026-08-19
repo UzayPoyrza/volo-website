@@ -18,7 +18,8 @@ function readableDate(value: string | null) {
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-  }).format(new Date(value));
+    timeZone: "UTC",
+  }).format(new Date(value)) + " UTC";
 }
 
 export default async function DashboardPage() {
@@ -49,7 +50,7 @@ export default async function DashboardPage() {
             Draft, schedule, publish, and archive the content Volo reads from Supabase.
           </p>
         </div>
-        <div className="flex items-center gap-5 font-mono text-[10px] uppercase tracking-[0.16em] text-text-dim">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-text-dim">
           <span><b className="mr-1 text-foreground">{publishedArticles}</b> published articles</span>
           <span><b className="mr-1 text-foreground">{releases.length}</b> releases</span>
           <span><b className="mr-1 text-foreground">{enabledConnections}</b> APIs enabled</span>
@@ -57,7 +58,7 @@ export default async function DashboardPage() {
       </header>
 
       <section id="articles" className="scroll-mt-6 pt-12">
-        <div className="mb-6 flex items-end justify-between gap-5">
+        <div className="mb-6 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <div className="flex items-center gap-2 text-accent-cyan">
               <BookOpenText size={16} />
@@ -67,7 +68,7 @@ export default async function DashboardPage() {
           </div>
           <Link
             href="/dashboard/articles/new"
-            className="inline-flex h-10 items-center gap-2 bg-accent-cyan px-4 text-[12px] font-semibold text-background transition-opacity hover:opacity-90"
+            className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-4 text-[12px] font-semibold text-background transition-opacity hover:opacity-90"
           >
             <Plus size={14} /> New article
           </Link>
@@ -78,7 +79,7 @@ export default async function DashboardPage() {
             <Link
               key={article.id}
               href={`/dashboard/articles/${article.id}/preview`}
-              className="group grid gap-3 border-b border-border-custom/40 py-5 transition-colors hover:bg-panel/35 sm:grid-cols-[minmax(0,1fr)_140px_155px_18px] sm:items-center sm:px-3"
+              className="group grid gap-3 border-b border-border-custom/40 py-5 transition-colors hover:bg-panel/35 focus-visible:bg-panel/35 sm:grid-cols-[minmax(0,1fr)_140px_170px_18px] sm:items-center sm:px-3"
             >
               <div className="min-w-0">
                 <strong className="block truncate text-[15px] font-medium group-hover:text-accent-cyan">
@@ -100,7 +101,7 @@ export default async function DashboardPage() {
       </section>
 
       <section id="updates" className="scroll-mt-6 pt-16">
-        <div className="mb-6 flex items-end justify-between gap-5">
+        <div className="mb-6 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <div className="flex items-center gap-2 text-accent-cyan">
               <RefreshCw size={16} />
@@ -110,7 +111,7 @@ export default async function DashboardPage() {
           </div>
           <Link
             href="/dashboard/updates/new"
-            className="inline-flex h-10 items-center gap-2 border border-accent-cyan/40 bg-accent-cyan/8 px-4 text-[12px] font-semibold text-accent-cyan transition-colors hover:bg-accent-cyan/14"
+            className="inline-flex h-11 items-center gap-2 border border-accent-cyan/40 bg-accent-cyan/8 px-4 text-[12px] font-semibold text-accent-cyan transition-colors hover:bg-accent-cyan/14"
           >
             <Plus size={14} /> Add version
           </Link>
@@ -121,7 +122,7 @@ export default async function DashboardPage() {
             <Link
               key={release.id}
               href={`/dashboard/updates/${release.id}/preview`}
-              className="group grid gap-3 border-b border-border-custom/40 py-5 transition-colors hover:bg-panel/35 sm:grid-cols-[90px_minmax(0,1fr)_140px_155px_18px] sm:items-center sm:px-3"
+              className="group grid gap-3 border-b border-border-custom/40 py-5 transition-colors hover:bg-panel/35 focus-visible:bg-panel/35 sm:grid-cols-[90px_minmax(0,1fr)_140px_170px_18px] sm:items-center sm:px-3"
             >
               <span className="font-mono text-[13px] font-semibold text-foreground">v{release.latest_version}</span>
               <strong className="block truncate text-[14px] font-medium group-hover:text-accent-cyan">{release.title_en}</strong>
@@ -143,7 +144,7 @@ export default async function DashboardPage() {
       </section>
 
       <section id="apis" className="scroll-mt-6 pt-16">
-        <div className="mb-6 flex items-end justify-between gap-5">
+        <div className="mb-6 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <div className="flex items-center gap-2 text-accent-cyan">
               <Cable size={16} />
@@ -153,7 +154,7 @@ export default async function DashboardPage() {
           </div>
           <Link
             href="/dashboard/apis"
-            className="inline-flex h-10 items-center gap-2 border border-accent-cyan/40 bg-accent-cyan/8 px-4 text-[12px] font-semibold text-accent-cyan transition-colors hover:bg-accent-cyan/14"
+            className="inline-flex h-11 items-center gap-2 border border-accent-cyan/40 bg-accent-cyan/8 px-4 text-[12px] font-semibold text-accent-cyan transition-colors hover:bg-accent-cyan/14"
           >
             Manage connections <ArrowRight size={14} />
           </Link>
@@ -164,7 +165,7 @@ export default async function DashboardPage() {
             <Link
               key={connection.key}
               href={`/dashboard/apis/${connection.key}`}
-              className="group grid min-w-0 gap-3 border-b border-border-custom/40 py-5 transition-colors hover:bg-panel/35 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_110px_18px] sm:items-center sm:px-3"
+              className="group grid min-w-0 gap-3 border-b border-border-custom/40 py-5 transition-colors hover:bg-panel/35 focus-visible:bg-panel/35 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_110px_18px] sm:items-center sm:px-3"
             >
               <div className="min-w-0">
                 <strong className="block truncate text-[14px] font-medium group-hover:text-accent-cyan">{connection.display_name}</strong>

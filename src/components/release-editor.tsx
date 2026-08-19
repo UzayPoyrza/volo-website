@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ArrowLeft, Eye, ShieldCheck } from "lucide-react";
 import { saveRelease } from "@/app/dashboard/content-actions";
+import { DashboardSubmitButton } from "@/components/dashboard-submit-button";
+import { PublicationScheduleField } from "@/components/publication-schedule-field";
 import type { AppRelease } from "@/lib/content/types";
-import { toUtcDateTimeInput } from "@/lib/content/types";
 
 interface ReleaseEditorProps {
   release?: AppRelease;
@@ -10,13 +11,13 @@ interface ReleaseEditorProps {
   saved?: boolean;
 }
 
-const fieldClass = "mt-2 w-full border border-border-custom bg-panel/60 px-4 py-3 text-[14px] leading-6 text-foreground outline-none transition-colors placeholder:text-text-dim focus:border-accent-cyan/70";
+const fieldClass = "mt-2 min-h-12 w-full border border-border-custom bg-panel/60 px-4 py-3 text-[14px] leading-6 text-foreground outline-none transition-[border-color,box-shadow,background-color] placeholder:text-text-dim hover:border-text-dim focus:border-accent-cyan/70 focus:bg-panel focus:ring-3 focus:ring-accent-cyan/10";
 const labelClass = "block text-[11px] font-medium uppercase tracking-[0.08em] text-text-secondary";
 
 export function ReleaseEditor({ release, error, saved }: ReleaseEditorProps) {
   return (
     <div>
-      <Link href="/dashboard#updates" className="inline-flex items-center gap-2 text-[12px] text-text-secondary transition-colors hover:text-foreground">
+      <Link href="/dashboard#updates" className="inline-flex min-h-11 items-center gap-2 px-1 text-[12px] text-text-secondary transition-colors hover:text-foreground">
         <ArrowLeft size={14} /> Back to app updates
       </Link>
 
@@ -71,10 +72,7 @@ export function ReleaseEditor({ release, error, saved }: ReleaseEditorProps) {
               inputMode="decimal"
             />
           </label>
-          <label className={labelClass}>Planned publication time (UTC)
-            <input className={fieldClass} type="datetime-local" name="scheduled_at" defaultValue={toUtcDateTimeInput(release?.scheduled_at ?? null)} />
-            <span className="mt-2 block normal-case tracking-normal text-[11px] leading-5 text-text-dim">Enter UTC time, or leave empty to publish immediately after preview approval.</span>
-          </label>
+          <PublicationScheduleField initialValue={release?.scheduled_at} />
           <label className={`${labelClass} md:col-span-2`}>App Store URL
             <input
               className={fieldClass}
@@ -91,9 +89,12 @@ export function ReleaseEditor({ release, error, saved }: ReleaseEditorProps) {
         </section>
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
-          <button type="submit" className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90">
+          <DashboardSubmitButton
+            pendingLabel="Saving update..."
+            className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90"
+          >
             <Eye size={14} /> Save and preview
-          </button>
+          </DashboardSubmitButton>
         </div>
       </form>
     </div>

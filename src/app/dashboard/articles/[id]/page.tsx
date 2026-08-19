@@ -10,6 +10,10 @@ interface ArticlePageProps {
   searchParams: Promise<{ error?: string; saved?: string }>;
 }
 
+export const metadata = {
+  title: "Edit article — Volo",
+};
+
 export default async function ArticlePage({ params, searchParams }: ArticlePageProps) {
   const { id } = await params;
   const { error: errorMarker, saved } = await searchParams;

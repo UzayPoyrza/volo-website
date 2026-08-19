@@ -57,6 +57,7 @@ export const metadata: Metadata = {
     images: ["/og-image.png"],
   },
   other: {
+    "mobile-web-app-capable": "yes",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "default",
     "apple-mobile-web-app-title": "Volo",

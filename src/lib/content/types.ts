@@ -77,10 +77,3 @@ export function displayStatus(status: ContentStatus): "Draft" | "Published" | "A
   if (status === "archived") return "Archived";
   return "Published";
 }
-
-export function toUtcDateTimeInput(value: string | null): string {
-  if (!value) return "";
-  const date = new Date(value);
-  if (!Number.isFinite(date.getTime())) return "";
-  return date.toISOString().slice(0, 16);
-}

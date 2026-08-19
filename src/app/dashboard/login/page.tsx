@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import { LockKeyhole } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { readFlashError } from "@/lib/content/flash";
+import { DashboardSubmitButton } from "@/components/dashboard-submit-button";
+import { PasswordField } from "@/components/password-field";
 import { signInWithGoogle, signInWithPassword, signOut } from "../auth-actions";
 
 interface LoginPageProps {
@@ -29,7 +31,7 @@ export default async function DashboardLoginPage({ searchParams }: LoginPageProp
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-24">
+    <main className="dashboard-console relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-24">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-1/3 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-cyan/[0.035] blur-[150px]" />
       </div>
@@ -64,18 +66,23 @@ export default async function DashboardLoginPage({ searchParams }: LoginPageProp
             <div className="mb-5 border border-accent-amber/30 bg-accent-amber/8 px-4 py-3 text-[13px] leading-5 text-amber-100">
               <p>{unapprovedEmail} is signed in but is not on the dashboard admin list.</p>
               <form action={signOut} className="mt-2">
-                <button type="submit" className="text-[12px] font-semibold text-amber-200 underline underline-offset-4">Sign out this account</button>
+                <DashboardSubmitButton
+                  pendingLabel="Signing out..."
+                  className="min-h-11 text-[12px] font-semibold text-amber-200 underline underline-offset-4"
+                >
+                  Sign out this account
+                </DashboardSubmitButton>
               </form>
             </div>
           ) : null}
 
           <form action={signInWithGoogle}>
-            <button
-              type="submit"
+            <DashboardSubmitButton
+              pendingLabel="Opening Google..."
               className="flex h-12 w-full items-center justify-center gap-3 bg-foreground px-5 text-[14px] font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan"
             >
               Continue with Google
-            </button>
+            </DashboardSubmitButton>
           </form>
 
           <div className="my-6 flex items-center gap-3" aria-hidden="true">
@@ -92,26 +99,17 @@ export default async function DashboardLoginPage({ searchParams }: LoginPageProp
                 type="email"
                 autoComplete="email"
                 required
-                className="h-12 w-full border border-border-custom bg-panel/70 px-4 text-[14px] outline-none transition-colors placeholder:text-text-dim focus:border-accent-cyan/70"
+                className="h-12 w-full border border-border-custom bg-panel/70 px-4 text-[14px] outline-none transition-[border-color,box-shadow,background-color] placeholder:text-text-dim hover:border-text-dim focus:border-accent-cyan/70 focus:bg-panel focus:ring-3 focus:ring-accent-cyan/10"
                 placeholder="name@company.com"
               />
             </label>
-            <label className="block">
-              <span className="mb-2 block text-[12px] font-medium text-text-secondary">Password</span>
-              <input
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                className="h-12 w-full border border-border-custom bg-panel/70 px-4 text-[14px] outline-none transition-colors focus:border-accent-cyan/70"
-              />
-            </label>
-            <button
-              type="submit"
+            <PasswordField />
+            <DashboardSubmitButton
+              pendingLabel="Signing in..."
               className="h-12 w-full border border-accent-cyan/45 bg-accent-cyan/10 px-5 text-[14px] font-semibold text-accent-cyan transition-colors hover:bg-accent-cyan/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan"
             >
               Sign in with email and password
-            </button>
+            </DashboardSubmitButton>
           </form>
         </div>
 

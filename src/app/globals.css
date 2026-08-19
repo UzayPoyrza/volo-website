@@ -11,7 +11,7 @@
   --surface: #0f1a2e;
   --border: #1a2d4a;
   --text-secondary: #8b9dc0;
-  --text-dim: #3d5070;
+  --text-dim: #6b80a4;
   --card-bg: #0b1222;
   --card-border: #152240;
 }
@@ -42,6 +42,31 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+.dashboard-console :is(button:not(:disabled), a[href], input[type="date"], input[type="time"], input[type="checkbox"]) {
+  cursor: pointer;
+}
+
+.dashboard-console button:disabled {
+  cursor: wait;
+}
+
+.dashboard-console :is(a[href], button:not(:disabled)):active {
+  transform: translateY(1px);
+}
+
+.dashboard-console :is(input[type="date"], input[type="time"], input[type="datetime-local"]) {
+  color-scheme: dark;
+}
+
+.dashboard-console :is(a[href], button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
 }
 
 /* ── iOS safe area: extend fixed header into status bar / Dynamic Island ── */
@@ -330,6 +355,11 @@ header {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dashboard-console *, .dashboard-console *::before, .dashboard-console *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
   .hero-device-left, .hero-device-right { animation: none; }
 }
 

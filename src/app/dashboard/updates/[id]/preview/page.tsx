@@ -4,6 +4,7 @@ import { Archive, ArrowLeft, ExternalLink, Eye, Pencil, Send } from "lucide-reac
 import { archiveRelease, publishRelease } from "@/app/dashboard/content-actions";
 import { ContentStatusBadge } from "@/components/content-status";
 import { DashboardShell } from "@/components/dashboard-shell";
+import { DashboardSubmitButton } from "@/components/dashboard-submit-button";
 import { requireContentAdmin } from "@/lib/content/auth";
 import { readFlashError } from "@/lib/content/flash";
 import type { AppRelease } from "@/lib/content/types";
@@ -12,6 +13,10 @@ interface ReleasePreviewPageProps {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ archived?: string; error?: string; published?: string; saved?: string }>;
 }
+
+export const metadata = {
+  title: "App update preview — Volo",
+};
 
 function publicationLabel(value: string | null) {
   if (!value) return "Immediately after approval";
@@ -33,7 +38,7 @@ export default async function ReleasePreviewPage({ params, searchParams }: Relea
 
   return (
     <DashboardShell email={user.email ?? "Approved team member"} section="updates">
-      <Link href="/dashboard#updates" className="inline-flex items-center gap-2 text-[12px] text-text-secondary transition-colors hover:text-foreground">
+      <Link href="/dashboard#updates" className="inline-flex min-h-11 items-center gap-2 px-1 text-[12px] text-text-secondary transition-colors hover:text-foreground">
         <ArrowLeft size={14} /> Back to app updates
       </Link>
 
@@ -46,7 +51,7 @@ export default async function ReleasePreviewPage({ params, searchParams }: Relea
           <h1 className="mt-3 text-[clamp(2rem,5vw,3.4rem)] font-semibold leading-none tracking-[-0.04em]">Volo {release.latest_version}</h1>
           <p className="mt-4 text-[12px] text-text-dim">Planned publication: {publicationLabel(release.scheduled_at)}</p>
         </div>
-        <Link href={`/dashboard/updates/${release.id}`} className="inline-flex h-10 shrink-0 items-center gap-2 border border-border-custom px-4 text-[12px] text-text-secondary transition-colors hover:border-text-secondary hover:text-foreground">
+        <Link href={`/dashboard/updates/${release.id}`} className="inline-flex h-11 shrink-0 items-center gap-2 border border-border-custom px-4 text-[12px] text-text-secondary transition-colors hover:border-text-secondary hover:text-foreground">
           <Pencil size={13} /> Edit draft
         </Link>
       </header>
@@ -77,23 +82,30 @@ export default async function ReleasePreviewPage({ params, searchParams }: Relea
         </div>
       </div>
 
-      <a href={release.app_store_url} target="_blank" rel="noreferrer" className="mx-auto mt-5 flex w-fit items-center gap-2 text-[12px] text-text-secondary transition-colors hover:text-accent-cyan">
+      <a href={release.app_store_url} target="_blank" rel="noreferrer" className="mx-auto mt-5 flex min-h-11 w-fit items-center gap-2 px-2 text-[12px] text-text-secondary transition-colors hover:text-accent-cyan">
         Verify App Store link <ExternalLink size={13} />
       </a>
 
       <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-border-custom/50 pt-7">
         <form action={publishRelease}>
           <input type="hidden" name="id" value={release.id} />
-          <button type="submit" className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90">
+          <DashboardSubmitButton
+            pendingLabel="Publishing update..."
+            className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90"
+          >
             <Send size={14} /> {release.status === "published" ? "Publish draft changes" : "Publish update"}
-          </button>
+          </DashboardSubmitButton>
         </form>
         {release.status === "published" ? (
           <form action={archiveRelease} className="ml-auto">
             <input type="hidden" name="id" value={release.id} />
-            <button type="submit" className="inline-flex h-11 items-center gap-2 px-3 text-[12px] text-text-dim transition-colors hover:text-red-300">
+            <DashboardSubmitButton
+              pendingLabel="Archiving..."
+              confirmMessage="Archive this update notice? The app will stop receiving it."
+              className="inline-flex h-11 items-center gap-2 px-3 text-[12px] text-text-dim transition-colors hover:text-red-300"
+            >
               <Archive size={14} /> Archive
-            </button>
+            </DashboardSubmitButton>
           </form>
         ) : null}
       </div>

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowLeft, Cable, Clock3, Save, ShieldCheck } from "lucide-react";
 import { saveApiConnection } from "@/app/dashboard/api-actions";
+import { CopyTextButton } from "@/components/copy-text-button";
+import { DashboardSubmitButton } from "@/components/dashboard-submit-button";
 import type { ApiConnection, ApiConnectionChange } from "@/lib/content/types";
 
 interface ApiConnectionEditorProps {
@@ -10,7 +12,7 @@ interface ApiConnectionEditorProps {
   saved?: boolean;
 }
 
-const fieldClass = "mt-2 w-full border border-border-custom bg-panel/60 px-4 py-3 text-[14px] leading-6 text-foreground outline-none transition-colors placeholder:text-text-dim focus:border-accent-cyan/70";
+const fieldClass = "mt-2 min-h-12 w-full border border-border-custom bg-panel/60 px-4 py-3 text-[14px] leading-6 text-foreground outline-none transition-[border-color,box-shadow,background-color] placeholder:text-text-dim hover:border-text-dim focus:border-accent-cyan/70 focus:bg-panel focus:ring-3 focus:ring-accent-cyan/10";
 const labelClass = "block text-[11px] font-medium uppercase tracking-[0.08em] text-text-secondary";
 
 function readableDate(value: string) {
@@ -20,6 +22,7 @@ function readableDate(value: string) {
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
+    timeZone: "UTC",
   }).format(new Date(value));
 }
 
@@ -34,7 +37,7 @@ export function ApiConnectionEditor({ connection, changes, error, saved }: ApiCo
 
   return (
     <div>
-      <Link href="/dashboard/apis" className="inline-flex items-center gap-2 text-[12px] text-text-secondary transition-colors hover:text-foreground">
+      <Link href="/dashboard/apis" className="inline-flex min-h-11 items-center gap-2 px-1 text-[12px] text-text-secondary transition-colors hover:text-foreground">
         <ArrowLeft size={14} /> Back to API connections
       </Link>
 
@@ -67,9 +70,12 @@ export function ApiConnectionEditor({ connection, changes, error, saved }: ApiCo
             <p className="mt-1 text-[12px] leading-5 text-text-secondary">
               Volo calls this address. The Edge Function reads the provider settings below before making the outside request.
             </p>
-            <code className="mt-3 block overflow-x-auto whitespace-nowrap border-l border-accent-cyan/30 pl-3 font-mono text-[11px] text-accent-cyan">
-              {voloEndpoint}
-            </code>
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap border-l border-accent-cyan/30 pl-3 font-mono text-[11px] text-accent-cyan">
+                {voloEndpoint}
+              </code>
+              <CopyTextButton value={voloEndpoint} />
+            </div>
           </div>
         </div>
       </section>
@@ -122,8 +128,8 @@ export function ApiConnectionEditor({ connection, changes, error, saved }: ApiCo
             </label>
           </div>
 
-          <label className="mt-7 flex cursor-pointer items-start gap-4 border-y border-border-custom/50 py-5">
-            <input name="enabled" type="checkbox" defaultChecked={connection.enabled} className="mt-0.5 h-4 w-4 accent-cyan-400" />
+          <label className="mt-7 flex min-h-16 cursor-pointer items-start gap-4 border-y border-border-custom/50 py-5 transition-colors hover:bg-panel/35">
+            <input name="enabled" type="checkbox" defaultChecked={connection.enabled} className="mt-0.5 h-5 w-5 shrink-0 accent-cyan-400" />
             <span>
               <strong className="block text-[13px] font-medium">Connection enabled</strong>
               <span className="mt-1 block text-[12px] leading-5 text-text-secondary">Turning this off makes the Volo endpoint return a temporary-unavailable response.</span>
@@ -146,10 +152,14 @@ export function ApiConnectionEditor({ connection, changes, error, saved }: ApiCo
           </div>
         </section>
 
-        <div className="mt-7 flex items-center gap-3">
-          <button type="submit" className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-cyan">
+        <div className="mt-7 flex flex-wrap items-center gap-4">
+          <DashboardSubmitButton
+            pendingLabel="Saving connection..."
+            className="inline-flex h-11 items-center gap-2 bg-accent-cyan px-5 text-[12px] font-semibold text-background transition-opacity hover:opacity-90"
+          >
             <Save size={14} /> Save connection
-          </button>
+          </DashboardSubmitButton>
+          <span className="text-[11px] leading-5 text-text-dim">Saved changes apply to the next provider request.</span>
         </div>
       </form>
 
@@ -162,7 +172,7 @@ export function ApiConnectionEditor({ connection, changes, error, saved }: ApiCo
           {changes.length ? changes.map((change) => (
             <div key={change.id} className="grid gap-1 border-b border-border-custom/40 py-4 text-[12px] sm:grid-cols-[minmax(0,1fr)_180px] sm:items-center">
               <span className="truncate text-text-secondary">{changedProvider(change)}</span>
-              <time className="font-mono text-[10px] text-text-dim">{readableDate(change.changed_at)}</time>
+              <time className="font-mono text-[10px] text-text-dim">{readableDate(change.changed_at)} UTC</time>
             </div>
           )) : (
             <p className="border-b border-border-custom/40 py-5 text-[12px] text-text-dim">No changes recorded yet.</p>
