@@ -8,6 +8,7 @@ interface DashboardSubmitButtonProps {
   className: string;
   pendingLabel: string;
   confirmMessage?: string;
+  disabled?: boolean;
 }
 
 export function DashboardSubmitButton({
@@ -15,6 +16,7 @@ export function DashboardSubmitButton({
   className,
   pendingLabel,
   confirmMessage,
+  disabled = false,
 }: DashboardSubmitButtonProps) {
   const { pending } = useFormStatus();
 
@@ -27,8 +29,8 @@ export function DashboardSubmitButton({
   return (
     <button
       type="submit"
-      disabled={pending}
-      aria-disabled={pending}
+      disabled={pending || disabled}
+      aria-disabled={pending || disabled}
       onClick={confirmSubmission}
       className={`${className} cursor-pointer disabled:cursor-wait disabled:opacity-60`}
     >

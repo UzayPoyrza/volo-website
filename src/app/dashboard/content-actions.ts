@@ -135,8 +135,8 @@ export async function saveRelease(formData: FormData) {
     const record = {
       platform: "ios" as const,
       latest_version: latestVersion,
-      title_en: requiredValue(formData, "title_en", "Title", 120),
-      message_en: requiredValue(formData, "message_en", "Message", 500),
+      title_en: "A new Volo update is available",
+      message_en: "Update in the App Store when convenient.",
       app_store_url: parsedUrl.toString(),
       scheduled_at: scheduledDate(formData),
       is_required: false,

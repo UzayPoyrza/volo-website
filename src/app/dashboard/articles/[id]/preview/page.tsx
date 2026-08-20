@@ -68,17 +68,34 @@ export default async function ArticlePreviewPage({ params, searchParams }: Artic
         </p>
       </div>
 
-      <div className="mx-auto mt-10 max-w-[760px] overflow-hidden rounded-[28px] border-[8px] border-[#20252d] bg-[#f5f6f8] text-[#111827] shadow-2xl shadow-black/25">
-        <div className="flex items-center justify-between border-b border-black/8 bg-white px-6 py-4 text-[12px]">
-          <span className="font-semibold">Volo News</span>
-          <span className="text-[#6b7280]">Preview</span>
-        </div>
-        <article className="px-7 py-10 sm:px-12 sm:py-14">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#3d6f87]">Latest from Volo</p>
-          <h2 className="mt-4 text-[clamp(2rem,6vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.045em]">{article.title_en}</h2>
-          {article.excerpt_en ? <p className="mt-6 text-[17px] leading-7 text-[#4b5563]">{article.excerpt_en}</p> : null}
-          <div className="mt-9 border-t border-black/10 pt-8 whitespace-pre-wrap text-[15px] leading-7 text-[#27303f]">{article.body_en}</div>
-        </article>
+      <div className="mt-10 grid gap-7 lg:grid-cols-2">
+        {[
+          { label: "Light", bg: "#e8edf2", card: "#f0f3f7", text: "#0f172a", dim: "#334155", border: "rgba(3,105,161,.3)" },
+          { label: "Dark", bg: "#080c16", card: "rgba(15,23,41,.95)", text: "#e2e8f0", dim: "#94a3b8", border: "rgba(0,212,255,.2)" },
+        ].map((theme) => (
+          <div key={theme.label} className="mx-auto w-full max-w-[430px] min-w-0">
+            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.15em] text-text-dim">{theme.label} app preview</p>
+            <div className="overflow-hidden rounded-[34px] border-[8px] border-[#20252d] shadow-xl shadow-black/20" style={{ background: theme.bg, color: theme.text }}>
+              <div className="flex h-14 items-center border-b px-5" style={{ borderColor: theme.border }}>
+                <span className="text-[16px]">‹</span><strong className="mx-auto text-[15px]">News</strong><span className="w-2" />
+              </div>
+              <div className="p-4">
+                <div className="rounded-2xl border p-4" style={{ background: theme.card, borderColor: theme.border }}>
+                  <strong className="block text-[16px] leading-5">{article.title_en}</strong>
+                  {article.excerpt_en ? <p className="mt-1 line-clamp-2 text-[13px] leading-[18px]" style={{ color: theme.dim }}>{article.excerpt_en}</p> : null}
+                  <p className="mt-3 font-mono text-[10px]" style={{ color: theme.dim }}>{publicationLabel(article.scheduled_at).replace(" UTC", "")}</p>
+                </div>
+                <article className="mt-6 px-1 pb-7">
+                  <p className="font-mono text-[10px] uppercase tracking-[.1em] text-[#00a9cf]">{publicationLabel(article.scheduled_at).replace(" UTC", "")}</p>
+                  <h2 className="mt-3 text-[28px] font-semibold leading-[34px] tracking-[-.02em]">{article.title_en}</h2>
+                  {article.excerpt_en ? <p className="mt-3 text-[16px] leading-6" style={{ color: theme.dim }}>{article.excerpt_en}</p> : null}
+                  <div className="my-5 h-px" style={{ background: theme.border }} />
+                  <div className="max-h-56 overflow-hidden whitespace-pre-wrap text-[16px] leading-[26px]">{article.body_en}</div>
+                </article>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
 
       <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-border-custom/50 pt-7">

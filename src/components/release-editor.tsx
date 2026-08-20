@@ -47,18 +47,13 @@ export function ReleaseEditor({ release, error, saved }: ReleaseEditorProps) {
       <form action={saveRelease} className="mt-9">
         {release ? <input type="hidden" name="id" value={release.id} /> : null}
 
-        <div className="max-w-4xl">
-          <section className="space-y-6">
-            <label className={labelClass}>Update title
-              <input className={fieldClass} name="title_en" maxLength={120} required defaultValue={release?.title_en ?? "A new Volo update is available"} />
-            </label>
-            <label className={labelClass}>Update message
-              <textarea className={`${fieldClass} min-h-32 resize-y`} name="message_en" maxLength={500} required defaultValue={release?.message_en ?? "Update in the App Store when convenient."} />
-            </label>
-          </section>
+        <div className="max-w-4xl border-y border-border-custom/50 py-5">
+          <p className="text-[12px] leading-5 text-text-secondary">
+            The app uses one standard line: <strong className="text-foreground">Volo v[version] is ready · Update in the App Store</strong>. Only the version and App Store link change here.
+          </p>
         </div>
 
-        <section className="mt-10 grid gap-6 border-y border-border-custom/50 py-7 md:grid-cols-2">
+        <section className="mt-8 grid gap-6 border-b border-border-custom/50 pb-7 md:grid-cols-2">
           <label className={labelClass}>Latest iOS version
             <input
               className={fieldClass}

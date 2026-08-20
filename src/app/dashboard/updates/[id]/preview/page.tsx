@@ -68,18 +68,24 @@ export default async function ReleasePreviewPage({ params, searchParams }: Relea
         </p>
       </div>
 
-      <div className="mx-auto mt-12 max-w-[390px] rounded-[42px] border-[9px] border-[#20252d] bg-[#edf1f5] p-4 shadow-2xl shadow-black/30">
-        <div className="mx-auto mb-5 h-5 w-28 rounded-full bg-[#20252d]" />
-        <div className="rounded-[28px] bg-white px-5 py-6 text-[#111827] shadow-sm">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#dff6ff] text-[14px] font-bold text-[#17627e]">V</div>
-            <span className="rounded-full bg-[#eef2f5] px-3 py-1 text-[11px] font-semibold text-[#53606d]">v{release.latest_version}</span>
+      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        {[{ label: "Light", background: "#e8edf2" }, { label: "Dark", background: "#080c16" }].map((theme) => (
+          <div key={theme.label} className="min-w-0">
+            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.15em] text-text-dim">{theme.label} app preview</p>
+            <div className="rounded-[34px] border-[8px] border-[#20252d] p-4 shadow-xl shadow-black/20" style={{ background: theme.background }}>
+              <div className="mb-4 h-16 rounded-2xl border border-white/5 bg-white/5" />
+              <div className="flex min-h-12 items-center rounded-xl bg-gradient-to-r from-[#0891b2] to-[#06b6d4] px-4 text-white">
+                <span className="mr-2 text-[18px]">↥</span>
+                <strong className="min-w-0 flex-1 truncate text-[12px]">Volo v{release.latest_version} is ready · Update in the App Store</strong>
+                <span aria-label="Dismiss" className="ml-3 text-[18px]">×</span>
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <div className="h-28 rounded-2xl border border-cyan-400/15 bg-white/5" />
+                <div className="h-28 rounded-2xl border border-cyan-400/15 bg-white/5" />
+              </div>
+            </div>
           </div>
-          <h2 className="mt-6 text-[22px] font-semibold leading-7 tracking-[-0.025em]">{release.title_en}</h2>
-          <p className="mt-3 text-[14px] leading-6 text-[#5f6975]">{release.message_en}</p>
-          <div className="mt-6 flex h-11 items-center justify-center rounded-xl bg-[#1e7b9b] text-[13px] font-semibold text-white">View in App Store</div>
-          <p className="mt-3 text-center text-[11px] text-[#8a949e]">Optional update · startup is never blocked</p>
-        </div>
+        ))}
       </div>
 
       <a href={release.app_store_url} target="_blank" rel="noreferrer" className="mx-auto mt-5 flex min-h-11 w-fit items-center gap-2 px-2 text-[12px] text-text-secondary transition-colors hover:text-accent-cyan">

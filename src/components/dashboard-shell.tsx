@@ -73,9 +73,9 @@ export function DashboardShell({ children, email, section }: DashboardShellProps
             </span>
           </div>
 
-          <nav className="mt-6 flex gap-2 overflow-x-auto lg:mt-10 lg:block lg:space-y-1" aria-label="Dashboard">
+          <nav className="mt-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:mt-10 lg:block lg:space-y-1" aria-label="Dashboard">
             {navigation.map(({ id, href, label, icon: Icon }) => {
-              const className = `flex min-h-11 shrink-0 items-center gap-3 border px-3 py-2.5 text-[13px] transition-colors lg:w-full ${
+              const className = `flex min-h-11 min-w-0 items-center gap-3 whitespace-nowrap border px-3 py-2.5 text-[12px] transition-colors sm:shrink-0 sm:text-[13px] lg:w-full ${
                   activeSection === id
                     ? "border-accent-cyan/25 bg-accent-cyan/8 text-foreground"
                     : "border-transparent text-text-secondary hover:border-border-custom/70 hover:bg-panel/35 hover:text-foreground"

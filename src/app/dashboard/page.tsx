@@ -125,7 +125,7 @@ export default async function DashboardPage() {
               className="group grid gap-3 border-b border-border-custom/40 py-5 transition-colors hover:bg-panel/35 focus-visible:bg-panel/35 sm:grid-cols-[90px_minmax(0,1fr)_140px_170px_18px] sm:items-center sm:px-3"
             >
               <span className="font-mono text-[13px] font-semibold text-foreground">v{release.latest_version}</span>
-              <strong className="block truncate text-[14px] font-medium group-hover:text-accent-cyan">{release.title_en}</strong>
+              <strong className="block truncate text-[14px] font-medium group-hover:text-accent-cyan">Volo v{release.latest_version} is ready</strong>
               <ContentStatusBadge status={release.status} />
               <span className="text-[11px] text-text-dim">{readableDate(release.status === "published" ? release.published_at : release.scheduled_at)}</span>
               <ArrowRight size={14} className="hidden text-text-dim transition-transform group-hover:translate-x-1 group-hover:text-accent-cyan sm:block" />
