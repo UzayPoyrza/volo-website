@@ -1,9 +1,6 @@
-"use client";
-
-import { useRef, useState, useEffect } from "react";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { AnimatedCounter } from "@/components/animated-counter";
-import { Layers, Clock3, Cloud, SunMoon, Tablet, Smartphone } from "lucide-react";
+import { TestimonialCarousel } from "@/components/testimonial-carousel";
+import { ShieldCheck, Clock3, Languages, Cloud } from "lucide-react";
 
 /* ── Data ── */
 const showcaseFeatures = [
@@ -11,11 +8,11 @@ const showcaseFeatures = [
     tag: "WX",
     title: "Operational Suitability",
     description:
-      "Auto-fetch TAFs for any airport and instantly check weather against ICAO minima. Color-coded results show suitability at a glance.",
+      "Auto-fetch TAFs for any airport and instantly check weather against OM Part A minima. Color-coded results show suitability at a glance.",
     details: [
-      "Paste airports and suitability times straight from your OFP — saves tremendous time",
-      "Rule engine for ICAO weather minima",
-      "Shareable PDF report for the whole flight",
+      "Real-time TAF parsing from aviationweather.gov",
+      "Rule engine for OM Part A weather minima",
+      "Supports multi-airport suitability checks",
     ],
     visual: "suitability",
   },
@@ -25,23 +22,11 @@ const showcaseFeatures = [
     description:
       "Paste your North Atlantic route and validate every waypoint against the HLA database. Great-circle distance and bearing for each leg.",
     details: [
-      "Paste your route directly from the OFP — instant verification",
-      "Great-circle distance & initial bearing per leg",
-      "Export results as a shareable PDF",
+      "Full NAT waypoint coordinate database",
+      "Great-circle distance & initial bearing",
+      "Visual route table with leg-by-leg breakdown",
     ],
     visual: "nat",
-  },
-  {
-    tag: "TEMP",
-    title: "Cold Temp Correction",
-    description:
-      "Apply ICAO cold temperature altitude corrections for safe instrument approaches. Enter aerodrome temp and published altitude to get corrected values.",
-    details: [
-      "ICAO standard cold temperature correction formula",
-      "Supports FAF, step-down fix, and MDA/DA altitudes",
-      "Export corrected altitudes as a shareable PDF",
-    ],
-    visual: "coldtemp",
   },
   {
     tag: "DEP",
@@ -57,363 +42,56 @@ const showcaseFeatures = [
   },
 ];
 
-/* Grid: app order (left-to-right, top-to-bottom), coming soon last */
 const gridFeatures = [
-  { tag: "REST", title: "Crew Rest Time", description: "Calculate overlapping rest slots for 2–4 pilots with a clean, intuitive interface designed for quick inflight use." },
-  { tag: "SLOT", title: "CTOT Calculator", description: "Compute Target Off-Block Times and boarding start times, accounting for taxi time and slot tolerance." },
-  { tag: "REF", title: "Metric Table", description: "Instant meters-to-feet altitude conversion table for RVSM airspace. Export the full table as PDF for quick reference." },
+  { tag: "REST", title: "Crew Rest Time", description: "Calculate overlapping rest slots for 2\u20134 pilots with fatigue regulation compliance." },
+  { tag: "SLOT", title: "CTOT Calculator", description: "Compute Target Off-Block Times accounting for taxi time and slot tolerance." },
+  { tag: "TEMP", title: "Cold Temp Correction", description: "ICAO cold temperature altitude corrections for safe instrument approaches." },
+  { tag: "PA", title: "Cabin Announcements", description: "Bilingual EN/TR briefing scripts for every phase from welcome to emergency." },
+  { tag: "REF", title: "Metric Table", description: "Instant meters-to-feet altitude conversions for RVSM airspace." },
   { tag: "CRG", title: "Cargo Codes", description: "Searchable IMP cargo code reference for DG, perishables, and special handling." },
-  { tag: "TIME", title: "Times Calculator", description: "Add hours and minutes for flight time logbook entries, duty periods, and scheduling." },
-  { tag: "PA", title: "Cabin Announcements", description: "Bilingual EN/TR announcement scripts for every phase from welcome to emergency.", comingSoon: true },
 ];
 
 const trustItems = [
   {
-    label: "All-in-One",
-    icon: Layers,
+    label: "OM Part A Compliant",
+    icon: ShieldCheck,
   },
   {
-    label: "Real-Time Data",
+    label: "9+ Pilot Tools",
     icon: Clock3,
+  },
+  {
+    label: "EN/TR Support",
+    icon: Languages,
   },
   {
     label: "Offline + Online Capable",
     icon: Cloud,
   },
-  {
-    label: "Day & Night Mode",
-    icon: SunMoon,
-  },
 ];
 
-/* ── Visual mocks ── */
-function SuitabilityMock() {
-  const suitRef = useRef<HTMLDivElement>(null);
-  const [suitInView, setSuitInView] = useState(false);
-
-  useEffect(() => {
-    const el = suitRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setSuitInView(true); obs.unobserve(el); } },
-      { threshold: 0.15 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  /* Airport list (input view) — colors from TYPE_COLORS in op-suitability.tsx */
-  const airports = [
-    { icao: "LTFM", role: "DEP", time: "1150–1350Z", color: "#22c55e" },
-    { icao: "KJFK", role: "DEST", time: "2204–0004Z", color: "#00d4ff" },
-    { icao: "KEWR", role: "DEST ALTN", time: "2204–0036Z", color: "#f59e0b" },
-    { icao: "LHBP", role: "IA", time: "1320–1621Z", color: "#94a3b8" },
-    { icao: "EINN", role: "ETOPS ALT", time: "1732–2034Z", color: "#f59e0b" },
-    { icao: "BIKF", role: "ETOPS ALT", time: "1825–2226Z", color: "#f59e0b" },
-    { icao: "CYYT", role: "ETOPS ALT", time: "2005–2222Z", color: "#f59e0b" },
-  ];
-
-  /* TAF result view — SEVERITY_COLORS_DARK from op-suitability.tsx */
-  const S = {
-    red:   { bg: "rgba(239,68,68,0.12)", border: "#ef4444", tc: "#fca5a5" },
-    green: { bg: "rgba(34,197,94,0.12)", border: "#22c55e", tc: "#bbf7d0" },
-    none:  { bg: "transparent", border: "transparent", tc: "" },
-  };
-  const tafResults = [
-    {
-      icao: "LTFM", role: "DEP", roleColor: "#22c55e", time: "1150–1350Z",
-      lines: [
-        { text: "TAF LTFM 040440Z 0406/0512 VRB02KT 0300 FG VV001", ...S.red },
-        { text: "BECMG 0406/0409 01012KT 9999 NSW SCT030", ...S.none },
-        { text: "BECMG 0409/0412 CAVOK", ...S.green },
-        { text: "BECMG 0415/0418 SCT012", ...S.none },
-        { text: "BECMG 0418/0421 21007KT", ...S.none },
-        { text: "PROB40 TEMPO 0420/0424 2500 BR BKN009", ...S.none },
-        { text: "BECMG 0504/0507 CAVOK", ...S.none },
-      ],
-    },
-    {
-      icao: "KJFK", role: "DEST", roleColor: "#00d4ff", time: "2204–0004Z",
-      lines: [
-        { text: "TAF KJFK 040833Z 0409/0512 VRB05KT 3SM BR BKN006 OVC020", ...S.red },
-        { text: "FM041300 32006KT 5SM BR FEW006 BKN015", ...S.none },
-        { text: "FM041600 36005KT P6SM FEW020 SCT250", ...S.none },
-        { text: "FM042000 VRB05KT P6SM SCT100 BKN250", ...S.green },
-        { text: "FM050400 VRB02KT 6SM BR SCT008 BKN100 BKN250", ...S.none },
-        { text: "FM050700 VRB02KT 3SM BR BKN008", ...S.none },
-      ],
-    },
-  ];
-
+/* ── Phone mockup (Neurotype-style) ── */
+function PhoneMockup({ screen, alt = "App screenshot" }: { screen: string; alt?: string }) {
   return (
-    <div ref={suitRef} className="relative overflow-hidden rounded-2xl border border-card-border/50 bg-card-bg/70">
-      {/* View A — Airport List */}
-      <div className={suitInView ? "animate-crossfade-a" : ""}>
-        <div className="border-b border-border-custom/15 px-5 py-3">
-          <span className="text-[12px] font-medium uppercase tracking-wider text-text-dim">Airport List</span>
-        </div>
-        <div className="divide-y divide-border-custom/10">
-          {airports.map((apt) => (
-            <div key={apt.icao + apt.role} className="flex items-center justify-between px-5 py-3">
-              <span className="font-mono text-[16px] font-bold text-foreground">{apt.icao}</span>
-              <div
-                className="rounded-lg border px-3 py-1.5"
-                style={{ backgroundColor: `${apt.color}12`, borderColor: `${apt.color}40` }}
-              >
-                <span className="text-[11px] font-bold" style={{ color: apt.color }}>{apt.role}</span>
-                <span className="ml-2 font-mono text-[11px] font-medium text-text-secondary">{apt.time}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="border-t border-border-custom/15 px-5 py-4">
-          <div className="flex h-[44px] items-center justify-center rounded-xl bg-accent-cyan text-[15px] font-semibold text-background">
-            Check Suitability
-          </div>
-        </div>
+    <div className="device-wrap">
+      <div className="device-screenshot">
+        {/* eslint-disable-next-line @next/next/no-img-element -- device mockup framing is sized by globals.css rules that assume a plain <img> */}
+        <img src={screen} alt={alt} />
       </div>
-
-      {/* View B — TAF Results (stacked, absolute overlay) */}
-      <div className={`${suitInView ? "animate-crossfade-b" : "opacity-0"} absolute inset-0 flex flex-col`}>
-        <div className="flex-1 overflow-hidden">
-          {tafResults.map((taf) => (
-            <div key={taf.icao}>
-              <div className="flex items-center justify-between border-b border-border-custom/15 px-4 py-3">
-                <span className="font-mono text-[22px] font-bold text-foreground">{taf.icao}</span>
-                <div
-                  className="rounded-lg border px-2 py-1"
-                  style={{ backgroundColor: `${taf.roleColor}15`, borderColor: `${taf.roleColor}50` }}
-                >
-                  <span className="text-[13px] font-bold leading-tight" style={{ color: taf.roleColor }}>{taf.role}</span>
-                  <div className="font-mono text-[13px] font-medium leading-tight text-text-dim">{taf.time}</div>
-                </div>
-              </div>
-              <div className="px-3.5 py-1">
-                {taf.lines.map((line: { text: string; bg: string; border: string; tc: string }, i: number) => (
-                  <div
-                    key={i}
-                    className="my-px rounded"
-                    style={{
-                      backgroundColor: line.bg,
-                      borderLeft: `3px solid ${line.border}`,
-                      paddingLeft: line.border !== "transparent" ? 8 : 0,
-                      paddingTop: line.border !== "transparent" ? 3 : 0,
-                      paddingBottom: line.border !== "transparent" ? 3 : 0,
-                    }}
-                  >
-                    <pre
-                      className="whitespace-pre-wrap font-mono text-[13px] text-foreground"
-                      style={{
-                        color: line.tc || undefined,
-                        lineHeight: "20px",
-                      }}
-                    >{line.text}</pre>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="flex items-center justify-center py-3">
-          <div
-            className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2"
-            style={{ backgroundColor: "rgba(0,212,255,0.1)", borderColor: "rgba(0,212,255,0.25)" }}
-          >
-            <svg className="h-5 w-5 text-accent-cyan" viewBox="0 0 24 24" fill="none">
-              <path d="M9 6l3-3 3 3M12 3v12M5 10v9a1 1 0 001 1h12a1 1 0 001-1v-9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span className="text-[12px] text-accent-cyan">PDF</span>
-          </div>
-        </div>
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- device mockup framing is sized by globals.css rules that assume a plain <img> */}
+      <img className="device-frame-img" src="/iphone-frame.png" alt="" />
     </div>
   );
 }
 
-function NatMock() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
+const featureScreens: Record<string, string> = {
+  suitability: "/screen-ops.png",
+  nat: "/screen-nat.png",
+  departure: "/screen-tools.png",
+};
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setInView(true); obs.unobserve(el); } },
-      { threshold: 0.15 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  const legs = [
-    { from: "MALOT", to: "56N020W", tt: "312\u00b0", dist: "342" },
-    { from: "56N020W", to: "57N030W", tt: "298\u00b0", dist: "387" },
-    { from: "57N030W", to: "56N040W", tt: "284\u00b0", dist: "401" },
-    { from: "56N040W", to: "CLAVY", tt: "271\u00b0", dist: "256" },
-  ];
-
-  return (
-    <div ref={ref} className="relative overflow-hidden rounded-2xl border border-card-border/50 bg-card-bg/70">
-      {/* View A — Route Input (named waypoints) */}
-      <div className={inView ? "animate-cf3-a" : ""}>
-        <div className="px-5 py-4">
-          <span className="mb-2 block text-[12px] font-medium text-text-dim">Route Waypoints</span>
-          <div className="rounded-xl border border-border-custom/30 bg-background/40 px-4 py-4" style={{ minHeight: 150 }}>
-            <pre className="font-mono text-[14px] leading-relaxed text-foreground">MALOT 56/20 57/30 56/40 CLAVY</pre>
-          </div>
-          <p className="mt-3 text-center text-[12px] text-text-dim">Paste your NAT route directly from the OFP</p>
-          <div className="mt-3">
-            <div className="flex h-[44px] items-center justify-center rounded-xl bg-accent-cyan text-[15px] font-semibold text-background">
-              Verify Route
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* View B — Same route, different format (DDN coordinates) */}
-      <div className={`${inView ? "animate-cf3-b" : "opacity-0"} absolute inset-0`}>
-        <div className="px-5 py-4">
-          <div className="mb-2 flex items-center justify-between">
-            <span className="text-[12px] font-medium text-text-dim">Route Waypoints</span>
-            <span className="text-[11px] text-accent-cyan">Supports many different formats</span>
-          </div>
-          <div className="rounded-xl border border-border-custom/30 bg-background/40 px-4 py-4" style={{ minHeight: 150 }}>
-            <pre className="font-mono text-[14px] leading-relaxed text-foreground">MALOT DCT 5620N DCT 5730N{"\n"}DCT 5640N DCT CLAVY</pre>
-          </div>
-          <p className="mt-3 text-center text-[12px] text-text-dim">Paste your NAT route directly from the OFP</p>
-          <div className="mt-3">
-            <div className="flex h-[44px] items-center justify-center rounded-xl bg-accent-cyan text-[15px] font-semibold text-background">
-              Verify Route
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* View C — Results Table */}
-      <div className={`${inView ? "animate-cf3-c" : "opacity-0"} absolute inset-0 flex flex-col`}>
-        <div className="flex-1 overflow-hidden">
-          <div className="flex bg-background/60 px-5 py-3">
-            <span className="flex-1 text-[11px] font-bold uppercase tracking-widest text-text-dim">From</span>
-            <span className="flex-1 text-[11px] font-bold uppercase tracking-widest text-text-dim">To</span>
-            <span className="w-16 text-right text-[11px] font-bold uppercase tracking-widest text-text-dim">TT (&deg;)</span>
-            <span className="w-16 text-right text-[11px] font-bold uppercase tracking-widest text-text-dim">Dist</span>
-          </div>
-          {legs.map((leg, i) => (
-            <div key={i} className="flex border-b border-accent-cyan/[0.08] px-5 py-2.5 last:border-b-0">
-              <span className="flex-1 font-mono text-[13px] font-medium text-foreground">{leg.from}</span>
-              <span className="flex-1 font-mono text-[13px] font-medium text-foreground">{leg.to}</span>
-              <span className="w-16 text-right font-mono text-[13px] font-bold text-accent-cyan">{leg.tt}</span>
-              <span className="w-16 text-right font-mono text-[13px] font-bold text-accent-cyan">{leg.dist}</span>
-            </div>
-          ))}
-        </div>
-        <div className="flex items-center justify-center py-2">
-          <div
-            className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2"
-            style={{ backgroundColor: "rgba(0,212,255,0.1)", borderColor: "rgba(0,212,255,0.25)" }}
-          >
-            <svg className="h-5 w-5 text-accent-cyan" viewBox="0 0 24 24" fill="none">
-              <path d="M9 6l3-3 3 3M12 3v12M5 10v9a1 1 0 001 1h12a1 1 0 001-1v-9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span className="text-[12px] text-accent-cyan">PDF</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ColdTempMock() {
-  const fixes = [
-    { label: "Fix 1", input: "3200", result: "3520" },
-    { label: "Fix 2", input: "2800", result: "3060" },
-    { label: "Fix 3", input: "5000", result: "5500" },
-  ];
-
-  return (
-    <div className="overflow-hidden rounded-2xl border border-card-border/50 bg-card-bg/70">
-      {/* Inputs: Temp + Elevation */}
-      <div className="border-b border-border-custom/15 px-5 py-4">
-        <div className="mb-3 flex items-center justify-between">
-          <span className="text-[12px] font-medium uppercase tracking-wider text-text-dim">Aerodrome Temp</span>
-          <span className="font-mono text-[15px] font-bold text-foreground">&minus;15 &deg;C</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-[12px] font-medium uppercase tracking-wider text-text-dim">Aerodrome Elev</span>
-          <span className="font-mono text-[15px] font-bold text-foreground">2,000 ft</span>
-        </div>
-      </div>
-      {/* Fix rows */}
-      <div className="px-5 py-4 space-y-3">
-        {fixes.map((fix) => (
-          <div key={fix.label} className="flex items-end gap-3">
-            <div className="flex-1">
-              <span className="mb-1 block text-[12px] font-medium text-text-dim">{fix.label}</span>
-              <div className="rounded-xl border border-border-custom/30 bg-background/40 px-4 py-2.5">
-                <span className="font-mono text-[14px] text-foreground">{fix.input}</span>
-              </div>
-            </div>
-            <div className="rounded-xl border border-accent-cyan/30 bg-accent-cyan/[0.08] px-4 py-2.5">
-              <span className="font-mono text-[14px] font-bold text-accent-cyan">&rarr; {fix.result} ft</span>
-            </div>
-          </div>
-        ))}
-      </div>
-      {/* Share PDF pill */}
-      <div className="flex items-center justify-center py-2">
-        <div className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2"
-          style={{ backgroundColor: "rgba(0,212,255,0.1)", borderColor: "rgba(0,212,255,0.25)" }}>
-          <svg className="h-5 w-5 text-accent-cyan" viewBox="0 0 24 24" fill="none">
-            <path d="M9 6l3-3 3 3M12 3v12M5 10v9a1 1 0 001 1h12a1 1 0 001-1v-9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span className="text-[12px] text-accent-cyan">PDF</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function DepartureMock() {
-  const rows = [
-    { label: "EOBT", value: "07:50Z", highlight: true },
-    { label: "TOBT", value: "07:45Z", highlight: false },
-    { label: "TSAT", value: "07:52Z", highlight: true },
-    { label: "CTOT", value: "08:25Z", highlight: false },
-    { label: "Stand", value: "F12", highlight: false },
-    { label: "Runway", value: "35L", highlight: true },
-    { label: "SID", value: "BAVMA 2A", highlight: false },
-  ];
-
-  return (
-    <div className="overflow-hidden rounded-2xl border border-card-border/50 bg-card-bg/70">
-      <div className="flex items-center justify-between border-b border-accent-cyan/15 px-5 py-3.5">
-        <div>
-          <div className="font-mono text-[20px] font-bold text-foreground">THY 1990</div>
-          <div className="font-mono text-[14px] text-text-dim mt-0.5">TK1990</div>
-        </div>
-        <div className="text-right">
-          <div className="font-mono text-[20px] font-bold text-accent-cyan">LTFM → EGLL</div>
-          <div className="font-mono text-[14px] text-text-dim mt-0.5">B77W</div>
-        </div>
-      </div>
-      {rows.map((row) => (
-        <div
-          key={row.label}
-          className={`flex items-center justify-between border-b border-accent-cyan/[0.08] px-5 py-3 last:border-b-0 ${row.highlight ? "bg-accent-cyan/[0.04]" : ""}`}
-        >
-          <span className="text-[14px] font-medium text-text-dim">{row.label}</span>
-          <span className="font-mono text-[15px] font-bold text-foreground">{row.value}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-const visuals: Record<string, () => React.ReactNode> = {
-  suitability: SuitabilityMock,
-  nat: NatMock,
-  coldtemp: ColdTempMock,
-  departure: DepartureMock,
+const featureScreens2: Record<string, string> = {
+  suitability: "/screen-taf.png",
 };
 
 /* ── Radar ── */
@@ -459,14 +137,13 @@ function RadarSweep() {
   );
 }
 
-/* ── MFD ── */
 
 /* ══════════════════════ PAGE ══════════════════════ */
 export default function Home() {
   return (
     <main className="relative overflow-hidden">
       {/* ── HERO ── */}
-      <section className="hero-section relative flex min-h-screen items-center justify-center px-10 lg:px-14">
+      <section className="hero-section relative flex min-h-[90vh] items-center justify-center px-10 lg:px-14">
         {/* Mobile: top-down glow */}
         <div className="pointer-events-none absolute inset-0 lg:hidden">
           <div className="absolute left-1/2 top-0 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/4 rounded-full bg-accent-cyan/[0.04] blur-[160px]" />
@@ -479,159 +156,174 @@ export default function Home() {
           <RadarSweep />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[900px] text-center">
-          <div className="animate-fade-up">
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-border-custom/30 bg-card-bg/50 px-5 py-2.5 text-[14px] text-text-secondary backdrop-blur-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-green" />
-              </span>
-              Airline pilot companion app
-            </span>
-          </div>
+        <div className="relative z-10 mx-auto w-full max-w-[1400px]">
+          <div className="grid items-center gap-0 lg:grid-cols-[1fr_1fr] lg:gap-20">
+            {/* Left — Copy */}
+            <div className="-mt-12 text-center lg:mt-0 lg:text-left">
+              <h1 className="animate-fade-up mt-10 text-[clamp(3rem,5.5vw,5rem)] font-bold leading-[1.1] tracking-[-0.025em]">
+                Your flight ops
+                <br />
+                toolkit,{" "}
+                <span className="text-accent-cyan">
+                  in your pocket
+                </span>
+              </h1>
 
-          <h1 className="animate-fade-up delay-200 mt-10 text-[clamp(3rem,6vw,5.5rem)] font-bold leading-[1.1] tracking-[-0.025em]">
-            Your flight ops
-            <br />
-            toolkit,{" "}
-            <span className="bg-gradient-to-r from-accent-cyan to-accent-green bg-clip-text text-transparent">
-              in your pocket
-            </span>
-          </h1>
+              <p className="animate-fade-up delay-400 mx-auto mt-8 max-w-[500px] text-[18px] leading-relaxed text-text-secondary lg:mx-0">
+                Weather suitability, crew rest, CTOT, NAT routes, cabin briefings, and more.
+                Tools that actually solve real cockpit problems.
+              </p>
 
-          <div className="animate-fade-up delay-300 mt-6 inline-flex items-center gap-3 rounded-full border border-accent-cyan/20 bg-accent-cyan/[0.06] px-5 py-2.5">
-            <div className="flex items-center gap-1.5 text-accent-cyan">
-              <Smartphone className="h-4 w-4" />
-              <span className="text-[13px] font-semibold">iPhone</span>
-            </div>
-            <span className="text-[16px] font-bold text-accent-cyan/50">+</span>
-            <div className="flex items-center gap-1.5 text-accent-cyan">
-              <Tablet className="h-4 w-4" />
-              <span className="text-[13px] font-semibold">iPad</span>
-            </div>
-            <span className="text-text-dim">|</span>
-            <div className="flex items-center gap-1.5 text-text-dim">
-              <Smartphone className="h-4 w-4" />
-              <span className="text-[13px] font-medium">Android</span>
-              <span className="text-[10px] font-medium text-accent-amber">SOON</span>
-            </div>
-          </div>
-
-          <p className="animate-fade-up delay-400 mx-auto mt-8 max-w-[600px] text-[18px] leading-relaxed text-text-secondary">
-            Check weather suitability, calculate crew rest and slot times, cold temperature corrections, verify NAT routes, metric table and flight time calculator — all offline, from one app.
-          </p>
-
-          <div className="animate-fade-up delay-500 mt-10 flex flex-wrap items-center justify-center gap-5">
-            <a
-              href="#features"
-              className="inline-flex items-center gap-2.5 rounded-xl bg-accent-cyan px-8 py-4 text-[15px] font-semibold text-background transition-all hover:shadow-[0_0_32px_rgba(0,212,255,0.18)]"
-            >
-              Explore Features
-              <svg width="15" height="15" viewBox="0 0 14 14" fill="none">
-                <path d="M2 7h10m0 0L8.5 3.5M12 7L8.5 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-            <div className="flex items-center gap-2.5 rounded-xl border border-border-custom/40 px-6 py-4">
-              <span className="h-2 w-2 rounded-full bg-accent-amber" />
-              <span className="text-[14px] text-text-secondary">App Store — Soon</span>
-            </div>
-            <div className="flex items-center gap-2.5 rounded-xl border border-border-custom/40 px-6 py-4">
-              <span className="h-2 w-2 rounded-full bg-accent-amber" />
-              <span className="text-[14px] text-text-secondary">Google Play — Soon</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── TRUST STRIP ── */}
-      <section className="border-y border-border-custom/15 py-16">
-        <div className="mx-auto max-w-[1400px] px-10 lg:px-14">
-          <ScrollReveal>
-            <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
-              {trustItems.map((item) => (
-                <div key={item.label} className="text-center">
-                  <div className="mx-auto mb-4 flex h-[54px] w-[54px] items-center justify-center text-accent-cyan">
-                    <item.icon className="h-[54px] w-[54px]" strokeWidth={1.75} aria-hidden="true" />
+              <div className="animate-fade-up delay-500 mt-10 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
+                <a
+                  href="https://apps.apple.com/app/volo-pilot-companion/id6744076307"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-4 rounded-xl bg-black px-6 py-3 transition-opacity hover:opacity-80"
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                  </svg>
+                  <div className="flex flex-col leading-tight text-white">
+                    <span className="text-[10px] font-normal">Download on the</span>
+                    <span className="text-[18px] font-semibold -mt-0.5">App Store</span>
                   </div>
-                  <p className="text-[14px] font-medium tracking-wide text-text-secondary">{item.label}</p>
-                </div>
-              ))}
+                </a>
+                <a
+                  href="#features"
+                  className="inline-flex items-center justify-center rounded-full border border-text-secondary/40 px-8 py-3 text-[15px] font-semibold text-foreground transition-colors hover:border-foreground"
+                >
+                  Learn More
+                </a>
+              </div>
             </div>
-          </ScrollReveal>
-        </div>
-      </section>
 
-      {/* ── STATS ── */}
-      <section className="py-20">
-        <div className="mx-auto max-w-[1100px] px-10 lg:px-14">
-          <div className="grid grid-cols-2 gap-10 md:grid-cols-2">
-            {[
-              { target: 9, suffix: "+", label: "Pilot Tools" },
-              { target: 0, suffix: "", label: "Ads, Ever", static: true },
-            ].map((stat, i) => (
-              <ScrollReveal key={stat.label} delay={i * 120}>
-                <div className="text-center">
-                  <p className="font-mono text-[46px] font-bold leading-none text-accent-cyan md:text-[54px]">
-                    {stat.static ? "0" : <AnimatedCounter target={stat.target} suffix={stat.suffix} />}
-                  </p>
-                  <p className="mt-4 text-[14px] font-medium tracking-wide text-text-secondary">{stat.label}</p>
+            {/* Right — Phone Mockups */}
+            <div className="animate-fade-up delay-600 order-first lg:order-none">
+              <div className="hero-phones">
+                <div className="hero-device hero-device-left">
+                  <PhoneMockup screen="/screen-home.png" alt="Volo home screen" />
                 </div>
-              </ScrollReveal>
-            ))}
+                <div className="hero-device hero-device-right">
+                  <div className="ipad-wrap">
+                    <div className="ipad-screenshot">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- device mockup framing is sized by globals.css rules that assume a plain <img> */}
+                      <img src="/screen-ipad.jpg" alt="Volo on iPad" />
+                    </div>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- device mockup framing is sized by globals.css rules that assume a plain <img> */}
+                    <img className="ipad-frame-img" src="/ipad-frame.png" alt="" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+      {/* ── TRUST STRIP (marquee) ── */}
+      <section className="marquee-section mt-8 border-y border-border-custom/15 overflow-hidden py-5">
+        <div className="marquee-track flex w-max gap-16">
+          {[...trustItems, ...trustItems].map((item, i) => (
+            <div key={`${item.label}-${i}`} className="flex shrink-0 items-center gap-3">
+              <item.icon className="h-6 w-6 text-accent-cyan" strokeWidth={1.75} aria-hidden="true" />
+              <span className="whitespace-nowrap text-[14px] font-medium tracking-wide text-text-secondary">{item.label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── TESTIMONIALS ── */}
+      <TestimonialCarousel />
 
       {/* ── FEATURE SHOWCASE ── */}
-      <section id="features" className="py-28">
+      <section id="features" className="py-20">
         <div className="mx-auto max-w-[1400px] px-10 lg:px-14">
-          <ScrollReveal>
-            <div className="mb-24 max-w-[650px]">
-              <p className="mb-5 text-[14px] font-medium uppercase tracking-[0.15em] text-accent-cyan">
-                Features
-              </p>
-              <h2 className="text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.15] tracking-[-0.02em]">
-                Every tool solves a real cockpit problem
-              </h2>
-              <p className="mt-6 text-[17px] leading-relaxed text-text-secondary">
-                Four flagship features powered by live aviation data, plus six
-                more calculators and references — all working offline.*
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="space-y-36">
+          <div className="space-y-28">
             {showcaseFeatures.map((feature, i) => {
-              const Visual = visuals[feature.visual];
               const reversed = i % 2 === 1;
               return (
-                <div key={feature.tag} className={`grid items-center gap-14 lg:grid-cols-2 lg:gap-24 ${reversed ? "lg:[direction:rtl]" : ""}`}>
-                  <ScrollReveal direction={reversed ? "right" : "left"} className={reversed ? "lg:[direction:ltr]" : ""}>
-                    <div>
-                      <span className="mb-5 inline-block rounded-full border border-accent-cyan/15 bg-accent-cyan/5 px-4 py-1.5 font-mono text-[12px] font-medium uppercase tracking-widest text-accent-cyan">
-                        {feature.tag}
-                      </span>
-                      <h3 className="text-[30px] font-bold leading-[1.2] tracking-[-0.015em] md:text-[36px]">
-                        {feature.title}
-                      </h3>
-                      <p className="mt-5 max-w-[460px] text-[16px] leading-relaxed text-text-secondary">
-                        {feature.description}
-                      </p>
-                      <ul className="mt-7 space-y-3.5">
-                        {feature.details.map((detail) => (
-                          <li key={detail} className="flex items-start gap-3 text-[15px] text-text-secondary">
-                            <svg className="mt-1 h-4 w-4 shrink-0 text-accent-cyan" viewBox="0 0 16 16" fill="none">
-                              <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
-                            {detail}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </ScrollReveal>
-                  <ScrollReveal direction={reversed ? "left" : "right"} delay={150} className={reversed ? "lg:[direction:ltr]" : ""}>
-                    {Visual && <Visual />}
-                  </ScrollReveal>
+                <div key={feature.tag}>
+                  {/* Desktop: side by side */}
+                  <div className={`hidden items-center gap-24 lg:grid lg:grid-cols-2 ${reversed ? "lg:[direction:rtl]" : ""}`}>
+                    <ScrollReveal direction={reversed ? "right" : "left"} className={reversed ? "lg:[direction:ltr]" : ""}>
+                      <div>
+                        <span className="mb-5 inline-block rounded-full border border-accent-cyan/15 bg-accent-cyan/5 px-4 py-1.5 font-mono text-[12px] font-medium uppercase tracking-widest text-accent-cyan">
+                          {feature.tag}
+                        </span>
+                        <h3 className="text-[30px] font-bold leading-[1.2] tracking-[-0.015em] md:text-[36px]">
+                          {feature.title}
+                        </h3>
+                        <p className="mt-5 max-w-[460px] text-[16px] leading-relaxed text-text-secondary">
+                          {feature.description}
+                        </p>
+                        <ul className="mt-7 space-y-3.5">
+                          {feature.details.map((detail) => (
+                            <li key={detail} className="flex items-start gap-3 text-[15px] text-text-secondary">
+                              <svg className="mt-1 h-4 w-4 shrink-0 text-accent-cyan" viewBox="0 0 16 16" fill="none">
+                                <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
+                              {detail}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </ScrollReveal>
+                    <ScrollReveal direction={reversed ? "left" : "right"} delay={150} className={reversed ? "lg:[direction:ltr]" : ""}>
+                      {featureScreens[feature.visual] && (
+                        featureScreens2[feature.visual] ? (
+                          <div className="feature-phones-duo">
+                            <div className="feature-device">
+                              <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                            </div>
+                            <div className="feature-device">
+                              <PhoneMockup screen={featureScreens2[feature.visual]} alt={`${feature.title} detail`} />
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="flex justify-center">
+                            <div className="feature-device">
+                              <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                            </div>
+                          </div>
+                        )
+                      )}
+                    </ScrollReveal>
+                  </div>
+
+                  {/* Mobile: centered text, phone below */}
+                  <div className="lg:hidden">
+                    <ScrollReveal>
+                      <div className="mx-auto max-w-[700px] text-center">
+                        <span className="mb-5 inline-block rounded-full border border-accent-cyan/15 bg-accent-cyan/5 px-4 py-1.5 font-mono text-[12px] font-medium uppercase tracking-widest text-accent-cyan">
+                          {feature.tag}
+                        </span>
+                        <h3 className="text-[30px] font-bold leading-[1.2] tracking-[-0.015em] md:text-[36px]">
+                          {feature.title}
+                        </h3>
+                        <p className="mx-auto mt-5 max-w-[520px] text-[16px] leading-relaxed text-text-secondary">
+                          {feature.description}
+                        </p>
+                      </div>
+                      {featureScreens[feature.visual] && (
+                        featureScreens2[feature.visual] ? (
+                          <div className="feature-phones-duo mt-10">
+                            <div className="feature-device">
+                              <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                            </div>
+                            <div className="feature-device">
+                              <PhoneMockup screen={featureScreens2[feature.visual]} alt={`${feature.title} detail`} />
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="mt-10 flex justify-center">
+                            <div className="feature-device">
+                              <PhoneMockup screen={featureScreens[feature.visual]} alt={feature.title} />
+                            </div>
+                          </div>
+                        )
+                      )}
+                    </ScrollReveal>
+                  </div>
                 </div>
               );
             })}
@@ -640,15 +332,15 @@ export default function Home() {
       </section>
 
       {/* ── MORE TOOLS ── */}
-      <section className="py-28">
+      <section className="py-16">
         <div className="mx-auto max-w-[1400px] px-10 lg:px-14">
           <ScrollReveal>
-            <div className="mb-16 text-center">
+            <div className="mb-12 text-center">
               <p className="mb-5 text-[14px] font-medium uppercase tracking-[0.15em] text-accent-cyan">
                 More Tools
               </p>
               <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold tracking-[-0.015em]">
-                And even more tools
+                Six more for the toolkit
               </h2>
             </div>
           </ScrollReveal>
@@ -656,12 +348,7 @@ export default function Home() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {gridFeatures.map((feature, i) => (
               <ScrollReveal key={feature.tag} delay={i * 70}>
-                <div className="instrument-card relative rounded-2xl border border-card-border/50 bg-card-bg/50 p-8">
-                  {"comingSoon" in feature && feature.comingSoon && (
-                    <span className="absolute right-5 top-5 rounded-full border border-accent-amber/20 bg-accent-amber/10 px-3 py-1 text-[11px] font-medium text-accent-amber">
-                      Coming Soon
-                    </span>
-                  )}
+                <div className="instrument-card rounded-2xl border border-card-border/50 bg-card-bg/50 p-8">
                   <span className="mb-5 inline-block rounded-full border border-accent-cyan/15 bg-accent-cyan/5 px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-accent-cyan">
                     {feature.tag}
                   </span>
@@ -675,7 +362,7 @@ export default function Home() {
       </section>
 
       {/* ── QUOTE ── */}
-      <section className="py-28">
+      <section className="py-16">
         <div className="mx-auto max-w-[900px] px-10 lg:px-14">
           <ScrollReveal>
             <div className="relative rounded-2xl border border-card-border/30 bg-card-bg/30 px-12 py-16 text-center backdrop-blur-sm md:px-20">
@@ -693,38 +380,35 @@ export default function Home() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="relative py-36">
+      <section className="relative py-20">
         <div className="pointer-events-none absolute inset-0">
           <div className="animate-pulse-glow absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-cyan/[0.02] blur-[140px]" />
         </div>
         <div className="relative z-10 mx-auto max-w-[650px] px-10 text-center">
           <ScrollReveal>
-            <p className="mb-5 text-[14px] font-medium uppercase tracking-[0.15em] text-accent-cyan">
-              Get Started
-            </p>
             <h2 className="text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.15] tracking-[-0.02em]">
               Ready for your next flight?
             </h2>
             <p className="mt-6 text-[17px] text-text-secondary">
-              Bring a smarter toolkit to the flight deck.
+              Available now on the App Store.
             </p>
-            <div className="mt-12 inline-flex items-center gap-3 rounded-full border border-border-custom/30 bg-card-bg/50 px-7 py-4 backdrop-blur-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-amber opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-amber" />
-              </span>
-              <span className="text-[15px] text-text-secondary">Coming soon to the App Store & Google Play</span>
-            </div>
+            <a
+              href="https://apps.apple.com/app/volo-pilot-companion/id6744076307"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-10 inline-flex items-center gap-4 rounded-xl bg-black px-6 py-3 transition-opacity hover:opacity-80"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+              </svg>
+              <div className="flex flex-col leading-tight text-white">
+                <span className="text-[10px] font-normal">Download on the</span>
+                <span className="text-[18px] font-semibold -mt-0.5">App Store</span>
+              </div>
+            </a>
           </ScrollReveal>
         </div>
       </section>
-
-      {/* ── FOOTNOTE ── */}
-      <div className="mx-auto max-w-[1400px] px-10 pb-12 lg:px-14">
-        <p className="text-[13px] leading-relaxed text-text-dim">
-          *Operational Suitability and Departure Assist require an internet connection for real-time weather and flight data.
-        </p>
-      </div>
     </main>
   );
 }

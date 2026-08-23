@@ -1,6 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/dashboard") || pathname.startsWith("/auth")) return null;
+
   return (
     <footer className="border-t border-border-custom/20">
       <div className="mx-auto max-w-[1400px] px-10 py-16 lg:px-14">
