@@ -3,8 +3,10 @@ import { ArrowRight, BookOpenText, Cable, Plus, RefreshCw } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { ContentStatusBadge } from "@/components/content-status";
 import { requireContentAdmin } from "@/lib/content/auth";
+import { readFlashError } from "@/lib/content/flash";
 import { formatEasternDateTime } from "@/lib/content/time";
 import type { ApiConnection, AppRelease, NewsArticle } from "@/lib/content/types";
+import { DashboardToast } from "@/components/dashboard-toast";
 
 export const metadata = {
   title: "Publishing dashboard — Volo",
@@ -17,11 +19,12 @@ function readableDate(value: string | null) {
 }
 
 interface DashboardPageProps {
-  searchParams: Promise<{ deleted?: string }>;
+  searchParams: Promise<{ deleted?: string; error?: string }>;
 }
 
 export default async function DashboardPage({ searchParams }: DashboardPageProps) {
   const state = await searchParams;
+  const deletionError = await readFlashError(state.error);
   const { supabase, user } = await requireContentAdmin();
   const [articlesResult, releasesResult, connectionsResult] = await Promise.all([
     supabase.from("news_articles").select("*").order("updated_at", { ascending: false }),
@@ -37,6 +40,10 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
 
   return (
     <DashboardShell email={user.email ?? "Approved team member"} section="overview">
+      {deletionError ? <DashboardToast kind="error" message={deletionError} /> : null}
+      {state.deleted === "article" ? <DashboardToast kind="success" message="The article is no longer in the database or the app's News response." /> : null}
+      {state.deleted === "update" ? <DashboardToast kind="success" message="The app update is no longer in the database or the update response." /> : null}
+
       <header className="flex flex-col gap-6 border-b border-border-custom/50 pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent-cyan">
@@ -55,9 +62,6 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
           <span><b className="mr-1 text-foreground">{enabledConnections}</b> APIs enabled</span>
         </div>
       </header>
-
-      {state.deleted === "article" ? <p role="status" className="mt-6 border border-accent-green/30 bg-accent-green/8 px-4 py-3 text-[13px] text-green-300">Article permanently deleted.</p> : null}
-      {state.deleted === "update" ? <p role="status" className="mt-6 border border-accent-green/30 bg-accent-green/8 px-4 py-3 text-[13px] text-green-300">App update permanently deleted.</p> : null}
 
       <section id="articles" className="scroll-mt-6 pt-12">
         <div className="mb-6 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">

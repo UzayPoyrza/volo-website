@@ -176,6 +176,12 @@ async function previewActionError(path: string, error: unknown): Promise<never> 
   redirect(`${path}?error=1`);
 }
 
+async function dashboardActionError(anchor: string, error: unknown): Promise<never> {
+  const message = error instanceof Error ? error.message : "The deletion could not be confirmed.";
+  await setFlashError(message);
+  redirect(`/dashboard?error=1#${anchor}`);
+}
+
 export async function publishArticle(formData: FormData) {
   const id = requiredValue(formData, "id", "Article", 100);
   const previewPath = `/dashboard/articles/${id}/preview`;
@@ -209,6 +215,18 @@ export async function deleteArticle(formData: FormData) {
 
   const { error } = await supabase.rpc("delete_news_article_v1", { p_article_id: id });
   if (error) await previewActionError(previewPath, error);
+
+  const { data: remainingArticle, error: verificationError } = await supabase
+    .from("news_articles")
+    .select("id")
+    .eq("id", id)
+    .maybeSingle();
+  if (verificationError) {
+    await dashboardActionError("articles", new Error("The delete request finished, but the database confirmation failed. Refresh the article list before trying again."));
+  }
+  if (remainingArticle) {
+    await previewActionError(previewPath, new Error("The article is still in the database and was not deleted."));
+  }
 
   revalidatePath("/dashboard");
   redirect("/dashboard?deleted=article#articles");
@@ -247,6 +265,18 @@ export async function deleteRelease(formData: FormData) {
 
   const { error } = await supabase.rpc("delete_app_release_v1", { p_release_id: id });
   if (error) await previewActionError(previewPath, error);
+
+  const { data: remainingRelease, error: verificationError } = await supabase
+    .from("app_releases")
+    .select("id")
+    .eq("id", id)
+    .maybeSingle();
+  if (verificationError) {
+    await dashboardActionError("updates", new Error("The delete request finished, but the database confirmation failed. Refresh the app update list before trying again."));
+  }
+  if (remainingRelease) {
+    await previewActionError(previewPath, new Error("The app update is still in the database and was not deleted."));
+  }
 
   revalidatePath("/dashboard");
   redirect("/dashboard?deleted=update#updates");
