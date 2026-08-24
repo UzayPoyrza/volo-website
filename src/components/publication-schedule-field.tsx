@@ -82,7 +82,7 @@ export function PublicationScheduleField({ initialValue }: PublicationScheduleFi
             ? "Choose both a date and a time."
             : readable
               ? `Scheduled for ${readable}.`
-              : "No date set. It becomes available when you press Publish on the preview screen."}
+              : "No date set. Publishing will make it available immediately."}
         </p>
         {date || time ? (
           <button

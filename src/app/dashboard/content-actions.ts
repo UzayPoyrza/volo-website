@@ -202,6 +202,18 @@ export async function archiveArticle(formData: FormData) {
   redirect(`${previewPath}?archived=1`);
 }
 
+export async function deleteArticle(formData: FormData) {
+  const id = requiredValue(formData, "id", "Article", 100);
+  const previewPath = `/dashboard/articles/${id}/preview`;
+  const { supabase } = await requireContentAdmin();
+
+  const { error } = await supabase.rpc("delete_news_article_v1", { p_article_id: id });
+  if (error) await previewActionError(previewPath, error);
+
+  revalidatePath("/dashboard");
+  redirect("/dashboard?deleted=article#articles");
+}
+
 export async function publishRelease(formData: FormData) {
   const id = requiredValue(formData, "id", "App update", 100);
   const previewPath = `/dashboard/updates/${id}/preview`;
@@ -226,4 +238,16 @@ export async function archiveRelease(formData: FormData) {
   revalidatePath("/dashboard");
   revalidatePath(previewPath);
   redirect(`${previewPath}?archived=1`);
+}
+
+export async function deleteRelease(formData: FormData) {
+  const id = requiredValue(formData, "id", "App update", 100);
+  const previewPath = `/dashboard/updates/${id}/preview`;
+  const { supabase } = await requireContentAdmin();
+
+  const { error } = await supabase.rpc("delete_app_release_v1", { p_release_id: id });
+  if (error) await previewActionError(previewPath, error);
+
+  revalidatePath("/dashboard");
+  redirect("/dashboard?deleted=update#updates");
 }

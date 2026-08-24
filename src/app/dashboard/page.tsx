@@ -16,7 +16,12 @@ function readableDate(value: string | null) {
   return formatEasternDateTime(value);
 }
 
-export default async function DashboardPage() {
+interface DashboardPageProps {
+  searchParams: Promise<{ deleted?: string }>;
+}
+
+export default async function DashboardPage({ searchParams }: DashboardPageProps) {
+  const state = await searchParams;
   const { supabase, user } = await requireContentAdmin();
   const [articlesResult, releasesResult, connectionsResult] = await Promise.all([
     supabase.from("news_articles").select("*").order("updated_at", { ascending: false }),
@@ -50,6 +55,9 @@ export default async function DashboardPage() {
           <span><b className="mr-1 text-foreground">{enabledConnections}</b> APIs enabled</span>
         </div>
       </header>
+
+      {state.deleted === "article" ? <p role="status" className="mt-6 border border-accent-green/30 bg-accent-green/8 px-4 py-3 text-[13px] text-green-300">Article permanently deleted.</p> : null}
+      {state.deleted === "update" ? <p role="status" className="mt-6 border border-accent-green/30 bg-accent-green/8 px-4 py-3 text-[13px] text-green-300">App update permanently deleted.</p> : null}
 
       <section id="articles" className="scroll-mt-6 pt-12">
         <div className="mb-6 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">

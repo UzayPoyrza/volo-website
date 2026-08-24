@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Archive, ArrowLeft, ExternalLink, Eye, Pencil, Send } from "lucide-react";
-import { archiveRelease, publishRelease } from "@/app/dashboard/content-actions";
+import { Archive, ArrowLeft, ExternalLink, Eye, Pencil, Send, Trash2 } from "lucide-react";
+import { archiveRelease, deleteRelease, publishRelease } from "@/app/dashboard/content-actions";
+import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import { ContentStatusBadge } from "@/components/content-status";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { DashboardSubmitButton } from "@/components/dashboard-submit-button";
@@ -20,7 +21,7 @@ export const metadata = {
 };
 
 function publicationLabel(value: string | null) {
-  if (!value) return "Immediately after approval";
+  if (!value) return "Immediately when published";
   return formatEasternDateTime(value);
 }
 
@@ -99,18 +100,30 @@ export default async function ReleasePreviewPage({ params, searchParams }: Relea
             <Send size={14} /> {release.status === "published" ? "Publish draft changes" : "Publish update"}
           </DashboardSubmitButton>
         </form>
-        {release.status === "published" ? (
-          <form action={archiveRelease} className="ml-auto">
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          {release.status === "published" ? (
+            <form action={archiveRelease}>
+              <input type="hidden" name="id" value={release.id} />
+              <DashboardSubmitButton
+                pendingLabel="Archiving..."
+                confirmMessage="Archive this update notice? The app will stop receiving it."
+                className="inline-flex h-11 items-center gap-2 px-3 text-[12px] text-text-dim transition-colors hover:text-red-300"
+              >
+                <Archive size={14} /> Archive
+              </DashboardSubmitButton>
+            </form>
+          ) : null}
+          <form action={deleteRelease}>
             <input type="hidden" name="id" value={release.id} />
-            <DashboardSubmitButton
-              pendingLabel="Archiving..."
-              confirmMessage="Archive this update notice? The app will stop receiving it."
-              className="inline-flex h-11 items-center gap-2 px-3 text-[12px] text-text-dim transition-colors hover:text-red-300"
+            <ConfirmSubmitButton
+              confirmation={`Permanently delete Volo ${release.latest_version}? This removes the draft and any published copy. It cannot be restored.`}
+              pendingLabel="Deleting..."
+              className="inline-flex min-h-11 items-center gap-2 border border-accent-red/30 px-3 text-[12px] text-red-200 transition-colors hover:bg-accent-red/10 disabled:opacity-50"
             >
-              <Archive size={14} /> Archive
-            </DashboardSubmitButton>
+              <Trash2 size={14} /> Delete permanently
+            </ConfirmSubmitButton>
           </form>
-        ) : null}
+        </div>
       </div>
     </DashboardShell>
   );

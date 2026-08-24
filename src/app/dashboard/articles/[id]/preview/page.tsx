@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Archive, ArrowLeft, Eye, Pencil, Send } from "lucide-react";
-import { archiveArticle, publishArticle } from "@/app/dashboard/content-actions";
+import { Archive, ArrowLeft, Eye, Pencil, Send, Trash2 } from "lucide-react";
+import { archiveArticle, deleteArticle, publishArticle } from "@/app/dashboard/content-actions";
+import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import { ContentStatusBadge } from "@/components/content-status";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { DashboardSubmitButton } from "@/components/dashboard-submit-button";
@@ -20,7 +21,7 @@ export const metadata = {
 };
 
 function publicationLabel(value: string | null) {
-  if (!value) return "Immediately after approval";
+  if (!value) return "Immediately when published";
   return formatEasternDateTime(value);
 }
 
@@ -105,18 +106,30 @@ export default async function ArticlePreviewPage({ params, searchParams }: Artic
             <Send size={14} /> {article.status === "published" ? "Publish draft changes" : "Publish article"}
           </DashboardSubmitButton>
         </form>
-        {article.status === "published" ? (
-          <form action={archiveArticle} className="ml-auto">
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          {article.status === "published" ? (
+            <form action={archiveArticle}>
+              <input type="hidden" name="id" value={article.id} />
+              <DashboardSubmitButton
+                pendingLabel="Archiving..."
+                confirmMessage="Archive this article? The app will stop receiving it."
+                className="inline-flex h-11 items-center gap-2 px-3 text-[12px] text-text-dim transition-colors hover:text-red-300"
+              >
+                <Archive size={14} /> Archive
+              </DashboardSubmitButton>
+            </form>
+          ) : null}
+          <form action={deleteArticle}>
             <input type="hidden" name="id" value={article.id} />
-            <DashboardSubmitButton
-              pendingLabel="Archiving..."
-              confirmMessage="Archive this article? The app will stop receiving it."
-              className="inline-flex h-11 items-center gap-2 px-3 text-[12px] text-text-dim transition-colors hover:text-red-300"
+            <ConfirmSubmitButton
+              confirmation={`Permanently delete "${article.title_en}"? This removes the draft and any published copy. It cannot be restored.`}
+              pendingLabel="Deleting..."
+              className="inline-flex min-h-11 items-center gap-2 border border-accent-red/30 px-3 text-[12px] text-red-200 transition-colors hover:bg-accent-red/10 disabled:opacity-50"
             >
-              <Archive size={14} /> Archive
-            </DashboardSubmitButton>
+              <Trash2 size={14} /> Delete permanently
+            </ConfirmSubmitButton>
           </form>
-        ) : null}
+        </div>
       </div>
     </DashboardShell>
   );
