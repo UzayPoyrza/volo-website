@@ -3,6 +3,7 @@ import { ArrowRight, BookOpenText, Cable, Plus, RefreshCw } from "lucide-react";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { ContentStatusBadge } from "@/components/content-status";
 import { requireContentAdmin } from "@/lib/content/auth";
+import { formatEasternDateTime } from "@/lib/content/time";
 import type { ApiConnection, AppRelease, NewsArticle } from "@/lib/content/types";
 
 export const metadata = {
@@ -12,14 +13,7 @@ export const metadata = {
 
 function readableDate(value: string | null) {
   if (!value) return "Not scheduled";
-  return new Intl.DateTimeFormat("en", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "UTC",
-  }).format(new Date(value)) + " UTC";
+  return formatEasternDateTime(value);
 }
 
 export default async function DashboardPage() {
@@ -85,7 +79,6 @@ export default async function DashboardPage() {
                 <strong className="block truncate text-[15px] font-medium group-hover:text-accent-cyan">
                   {article.title_en}
                 </strong>
-                <span className="mt-1 block truncate font-mono text-[10px] text-text-dim">/{article.slug}</span>
               </div>
               <ContentStatusBadge status={article.status} />
               <span className="text-[11px] text-text-dim">{readableDate(article.status === "published" ? article.published_at : article.scheduled_at)}</span>

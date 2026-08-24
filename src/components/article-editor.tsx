@@ -38,6 +38,7 @@ export function ArticleEditor({ article, error, saved }: ArticleEditorProps) {
 
       <form action={saveArticle} className="mt-9">
         {article ? <input type="hidden" name="id" value={article.id} /> : null}
+        {article ? <input type="hidden" name="slug" value={article.slug} /> : null}
 
         <div className="max-w-4xl">
           <section className="space-y-6">
@@ -53,13 +54,7 @@ export function ArticleEditor({ article, error, saved }: ArticleEditorProps) {
           </section>
         </div>
 
-        <section className="mt-10 grid gap-6 border-y border-border-custom/50 py-7 md:grid-cols-2">
-          <label className={labelClass}>Article address
-            <div className="mt-2 flex min-h-12 border border-border-custom bg-panel/60 transition-[border-color,box-shadow,background-color] hover:border-text-dim focus-within:border-accent-cyan/70 focus-within:bg-panel focus-within:ring-3 focus-within:ring-accent-cyan/10">
-              <span className="flex items-center border-r border-border-custom px-3 font-mono text-[11px] text-text-dim">/news/</span>
-              <input className="min-w-0 flex-1 bg-transparent px-3 py-3 font-mono text-[12px] outline-none" name="slug" defaultValue={article?.slug ?? ""} placeholder="created-from-title" />
-            </div>
-          </label>
+        <section className="mt-10 max-w-4xl border-y border-border-custom/50 py-7">
           <PublicationScheduleField initialValue={article?.scheduled_at} />
         </section>
 

@@ -7,6 +7,7 @@ import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import { ApiProposalForm, ApplyTestedButton } from "@/components/api-proposal-form";
 import { DashboardSubmitButton } from "@/components/dashboard-submit-button";
 import type { ApiConnection, ApiConnectionChange, ApiConnectionVersion, ApiHealthCheck, ApiProviderTarget } from "@/lib/content/types";
+import { formatEasternDateTime } from "@/lib/content/time";
 
 interface ApiConnectionEditorProps {
   connection: ApiConnection;
@@ -25,14 +26,7 @@ const fieldClass = "mt-2 min-h-12 w-full border border-border-custom bg-panel/60
 const labelClass = "block text-[11px] font-medium uppercase tracking-[0.08em] text-text-secondary";
 
 function readableDate(value: string) {
-  return new Intl.DateTimeFormat("en", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "UTC",
-  }).format(new Date(value));
+  return formatEasternDateTime(value);
 }
 
 function changedProvider(change: ApiConnectionChange): string {
@@ -77,9 +71,9 @@ export function ApiConnectionEditor({ connection, changes, versions, healthCheck
           <span className={`font-mono text-[9px] uppercase tracking-[0.12em] ${latest?.status === "working" ? "text-green-300" : latest?.status === "down" ? "text-red-300" : "text-text-dim"}`}>{latest?.status === "working" ? "Working" : latest?.status === "down" ? "Down" : "Not tested"}</span>
         </div>
         {latest ? <dl className="mt-3 grid gap-2 text-[10px] text-text-dim sm:grid-cols-2">
-          <div><dt>Last check</dt><dd className="mt-1 font-mono text-text-secondary">{readableDate(latest.checked_at)} UTC</dd></div>
+          <div><dt>Last check</dt><dd className="mt-1 font-mono text-text-secondary">{readableDate(latest.checked_at)}</dd></div>
           <div><dt>Latency</dt><dd className="mt-1 font-mono text-text-secondary">{latest.latency_ms === null ? "—" : `${latest.latency_ms} ms`}</dd></div>
-          <div><dt>Last success</dt><dd className="mt-1 font-mono text-text-secondary">{lastSuccess ? `${readableDate(lastSuccess.checked_at)} UTC` : "None recorded"}</dd></div>
+          <div><dt>Last success</dt><dd className="mt-1 font-mono text-text-secondary">{lastSuccess ? readableDate(lastSuccess.checked_at) : "None recorded"}</dd></div>
           <div><dt>Output</dt><dd className="mt-1 font-mono text-text-secondary">{latest.output_valid ? "Recognized" : "Invalid"}</dd></div>
         </dl> : null}
         {latest?.error_message ? <p className="mt-3 break-words text-[10px] leading-4 text-red-200">{latest.error_message}</p> : null}
@@ -267,7 +261,7 @@ export function ApiConnectionEditor({ connection, changes, versions, healthCheck
           {changes.length ? changes.map((change) => (
             <div key={change.id} className="grid gap-1 border-b border-border-custom/40 py-4 text-[12px] sm:grid-cols-[minmax(0,1fr)_180px] sm:items-center">
               <span className="truncate text-text-secondary">{changedProvider(change)}</span>
-              <time className="font-mono text-[10px] text-text-dim">{readableDate(change.changed_at)} UTC</time>
+              <time className="font-mono text-[10px] text-text-dim">{readableDate(change.changed_at)}</time>
             </div>
           )) : (
             <p className="border-b border-border-custom/40 py-5 text-[12px] text-text-dim">No changes recorded yet.</p>
@@ -281,7 +275,7 @@ export function ApiConnectionEditor({ connection, changes, versions, healthCheck
         <div className="mt-4 border-t border-border-custom/40">
           {versions.slice(0, 8).map((version) => (
             <div key={version.id} className="flex min-h-14 items-center justify-between gap-4 border-b border-border-custom/40 py-3">
-              <div className="min-w-0"><span className="block text-[12px] capitalize text-text-secondary">{version.event_type}</span><time className="font-mono text-[10px] text-text-dim">{readableDate(version.changed_at)} UTC</time></div>
+              <div className="min-w-0"><span className="block text-[12px] capitalize text-text-secondary">{version.event_type}</span><time className="font-mono text-[10px] text-text-dim">{readableDate(version.changed_at)}</time></div>
               <form action={restoreApiConnectionVersion}>
                 <input type="hidden" name="key" value={connection.key} /><input type="hidden" name="version_id" value={version.id} />
                 <DashboardSubmitButton pendingLabel="Restoring..." className="min-h-11 px-3 text-[11px] text-text-secondary hover:text-accent-cyan">Restore</DashboardSubmitButton>

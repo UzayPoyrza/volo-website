@@ -7,6 +7,7 @@ import { DashboardShell } from "@/components/dashboard-shell";
 import { DashboardSubmitButton } from "@/components/dashboard-submit-button";
 import { requireContentAdmin } from "@/lib/content/auth";
 import { readFlashError } from "@/lib/content/flash";
+import { formatEasternDateTime } from "@/lib/content/time";
 import type { AppRelease } from "@/lib/content/types";
 
 interface ReleasePreviewPageProps {
@@ -20,11 +21,7 @@ export const metadata = {
 
 function publicationLabel(value: string | null) {
   if (!value) return "Immediately after approval";
-  return new Intl.DateTimeFormat("en", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "UTC",
-  }).format(new Date(value)) + " UTC";
+  return formatEasternDateTime(value);
 }
 
 export default async function ReleasePreviewPage({ params, searchParams }: ReleasePreviewPageProps) {

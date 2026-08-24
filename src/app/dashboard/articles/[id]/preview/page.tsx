@@ -7,6 +7,7 @@ import { DashboardShell } from "@/components/dashboard-shell";
 import { DashboardSubmitButton } from "@/components/dashboard-submit-button";
 import { requireContentAdmin } from "@/lib/content/auth";
 import { readFlashError } from "@/lib/content/flash";
+import { formatEasternDateTime } from "@/lib/content/time";
 import type { NewsArticle } from "@/lib/content/types";
 
 interface ArticlePreviewPageProps {
@@ -20,11 +21,7 @@ export const metadata = {
 
 function publicationLabel(value: string | null) {
   if (!value) return "Immediately after approval";
-  return new Intl.DateTimeFormat("en", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "UTC",
-  }).format(new Date(value)) + " UTC";
+  return formatEasternDateTime(value);
 }
 
 export default async function ArticlePreviewPage({ params, searchParams }: ArticlePreviewPageProps) {
@@ -83,10 +80,10 @@ export default async function ArticlePreviewPage({ params, searchParams }: Artic
                 <div className="rounded-2xl border p-4" style={{ background: theme.card, borderColor: theme.border }}>
                   <strong className="block text-[16px] leading-5">{article.title_en}</strong>
                   {article.excerpt_en ? <p className="mt-1 line-clamp-2 text-[13px] leading-[18px]" style={{ color: theme.dim }}>{article.excerpt_en}</p> : null}
-                  <p className="mt-3 font-mono text-[10px]" style={{ color: theme.dim }}>{publicationLabel(article.scheduled_at).replace(" UTC", "")}</p>
+                  <p className="mt-3 font-mono text-[10px]" style={{ color: theme.dim }}>{publicationLabel(article.scheduled_at)}</p>
                 </div>
                 <article className="mt-6 px-1 pb-7">
-                  <p className="font-mono text-[10px] uppercase tracking-[.1em] text-[#00a9cf]">{publicationLabel(article.scheduled_at).replace(" UTC", "")}</p>
+                  <p className="font-mono text-[10px] uppercase tracking-[.1em] text-[#00a9cf]">{publicationLabel(article.scheduled_at)}</p>
                   <h2 className="mt-3 text-[28px] font-semibold leading-[34px] tracking-[-.02em]">{article.title_en}</h2>
                   {article.excerpt_en ? <p className="mt-3 text-[16px] leading-6" style={{ color: theme.dim }}>{article.excerpt_en}</p> : null}
                   <div className="my-5 h-px" style={{ background: theme.border }} />

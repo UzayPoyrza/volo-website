@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireContentAdmin } from "@/lib/content/auth";
 import { setFlashError } from "@/lib/content/flash";
+import { parseEasternDateTime } from "@/lib/content/time";
 
 function value(formData: FormData, name: string): string {
   return String(formData.get(name) ?? "").trim();
@@ -31,13 +32,7 @@ function optionalLimitedValue(formData: FormData, name: string, label: string, m
 function scheduledDate(formData: FormData): string | null {
   const raw = value(formData, "scheduled_at");
   if (!raw) return null;
-
-  const match = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(:\d{2})?$/.exec(raw);
-  if (!match) throw new Error("Publication date is invalid.");
-
-  const date = new Date(`${match[1]}${match[2] ?? ":00"}Z`);
-  if (!Number.isFinite(date.getTime())) throw new Error("Publication date is invalid.");
-  return date.toISOString();
+  return parseEasternDateTime(raw);
 }
 
 function slugify(input: string): string {
@@ -66,7 +61,7 @@ export async function saveArticle(formData: FormData) {
     const titleEn = requiredValue(formData, "title_en", "Title", 160);
     const requestedSlug = optionalValue(formData, "slug");
     const slug = slugify(requestedSlug ?? titleEn);
-    if (!slug) throw new Error("Add a title that can be used as an article address.");
+    if (!slug) throw new Error("Add at least one letter or number to the title.");
 
     const record = {
       slug,
@@ -85,7 +80,7 @@ export async function saveArticle(formData: FormData) {
         .select("id")
         .maybeSingle();
       if (error) {
-        throw new Error(error.code === "23505" ? "That article address is already in use." : error.message);
+        throw new Error(error.code === "23505" ? "An article with this title already exists." : error.message);
       }
       if (!data) throw new Error("This article no longer exists.");
       destination = `/dashboard/articles/${id}/preview?saved=1`;
@@ -96,7 +91,7 @@ export async function saveArticle(formData: FormData) {
         .select("id")
         .single();
       if (error || !data) {
-        throw new Error(error?.code === "23505" ? "That article address is already in use." : error?.message);
+        throw new Error(error?.code === "23505" ? "An article with this title already exists." : error?.message);
       }
       destination = `/dashboard/articles/${data.id}/preview?saved=1`;
     }
