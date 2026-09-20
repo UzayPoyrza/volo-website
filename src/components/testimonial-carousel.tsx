@@ -29,10 +29,10 @@ export function TestimonialCarousel() {
 
   return (
     <section className="border-b border-border-custom/15 py-5">
-      <div className="mx-auto flex max-w-[1400px] items-start gap-6 px-10 lg:px-14">
+      <div className="site-container flex items-start gap-2 sm:gap-6">
         <button
           onClick={() => handleNav((idx - 1 + testimonials.length) % testimonials.length)}
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-accent-cyan text-accent-cyan transition-opacity hover:opacity-70"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent-cyan text-accent-cyan transition-opacity hover:opacity-70"
           aria-label="Previous testimonial"
         >
           <svg width="20" height="20" viewBox="0 0 14 14" fill="none" strokeWidth="1.75">
@@ -50,7 +50,7 @@ export function TestimonialCarousel() {
             </p>
             <button
               onClick={() => setShowOriginal(!showOriginal)}
-              className="mt-1.5 text-[11px] text-accent-cyan/60 transition-colors hover:text-accent-cyan"
+              className="mt-1.5 min-h-11 text-[13px] text-accent-cyan/80 transition-colors hover:text-accent-cyan"
             >
               {showOriginal ? "See translation" : "See original (TR)"}
             </button>
@@ -59,7 +59,7 @@ export function TestimonialCarousel() {
 
         <button
           onClick={() => handleNav((idx + 1) % testimonials.length)}
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-accent-cyan text-accent-cyan transition-opacity hover:opacity-70"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-accent-cyan text-accent-cyan transition-opacity hover:opacity-70"
           aria-label="Next testimonial"
         >
           <svg width="20" height="20" viewBox="0 0 14 14" fill="none" strokeWidth="1.75">

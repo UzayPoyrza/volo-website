@@ -1,21 +1,22 @@
 import type { MetadataRoute } from "next";
+import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://voloapp.co",
+      url: site.url,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: "https://voloapp.co/privacy",
+      url: `${site.url}/privacy`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
-      url: "https://voloapp.co/terms",
+      url: `${site.url}/terms`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5,

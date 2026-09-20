@@ -9,9 +9,9 @@ export default function TermsOfService() {
   return (
     <main className="relative min-h-screen pt-28 pb-20">
       {/* Background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-accent-cyan/[0.02] blur-[120px]" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[400px] w-full max-w-[600px] -translate-x-1/2 rounded-full bg-accent-cyan/[0.02] blur-[120px]" />
 
-      <div className="relative z-10 mx-auto w-full max-w-[900px] px-8">
+      <div className="site-container relative z-10 max-w-[900px]">
         {/* Header */}
         <div className="mb-14">
           <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.15em] text-accent-cyan">
@@ -21,7 +21,7 @@ export default function TermsOfService() {
             Terms of Service
           </h1>
           <p className="mt-4 text-[13px] text-text-dim">
-            Last updated: March 23, 2026
+            Last updated: September 20, 2026
           </p>
         </div>
 
@@ -34,8 +34,8 @@ export default function TermsOfService() {
               <strong className="text-foreground">Bundle ID:</strong>{" "}
               com.volo.aviaassist
               <br />
-              <strong className="text-foreground">Platforms:</strong> iOS
-              (primary), Android, Web
+              <strong className="text-foreground">Available on:</strong> iPhone
+              and iPad
               <br />
               <strong className="text-foreground">
                 Developer/Company:
@@ -74,7 +74,7 @@ export default function TermsOfService() {
                 official/authoritative source.
               </p>
               <p className="mb-3 text-sm text-foreground">
-                Weather data and departure information are fetched from
+                Weather, NOTAMs, and departure information are fetched from
                 third-party sources and may not always be current, complete, or
                 accurate.
               </p>
@@ -90,7 +90,7 @@ export default function TermsOfService() {
             <ul className="list-none space-y-2.5 text-sm">
               {[
                 "Operational decisions must be based on official and approved sources.",
-                "Volo outputs (calculations, reference lookups, route checks, weather suitability checks, departure assist info, scripts, and PDFs) may contain errors, omissions, or outdated content.",
+                "Volo outputs, including calculations, reference lookups, route checks, weather and NOTAM reviews, departure information, pilot notes, DGR summaries, and PDFs, may contain errors, omissions, or outdated content.",
                 "Use of the App is at your own risk, and you remain responsible for compliance with all applicable regulations, airline policies, and operational requirements.",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
@@ -107,10 +107,12 @@ export default function TermsOfService() {
               2. Description of the service
             </h2>
             <p className="mb-2 text-sm">
-              Volo provides an aviation toolkit including calculators, reference
-              data, bilingual briefing scripts, and real-time information
-              features. Some features work entirely offline; others require
-              network access.
+              Volo provides aviation calculators, NAT route checks, weather and
+              NOTAM reviews, departure information, shared airport notes, DGR
+              drill summaries, reference tables, and Volo News. Calculators and
+              bundled references run on-device. Fresh aviation data, note and
+              draft syncing, news, and notifications require network access.
+              Previously cached notes can be read offline.
             </p>
             <p className="text-sm">
               The App may change over time (features may be added, modified, or
@@ -260,9 +262,11 @@ export default function TermsOfService() {
             </h2>
             <p className="mb-3 text-sm">
               The App may retrieve data from third-party sources (e.g.,
-              aviationweather.gov, mobilecdm.igairport.aero, flightaware.com)
-              and uses third-party authentication providers (Apple/Google) and
-              Supabase.
+              aviationweather.gov, notams.aim.faa.gov,
+              mobilecdm.igairport.aero, and flightaware.com) through Volo&apos;s
+              authenticated backend. It also uses Apple and Google for sign-in,
+              Supabase for backend services, platform map services, and Expo for
+              optional push notifications.
             </p>
             <p className="mb-3 text-sm">
               You acknowledge and agree that:
@@ -291,7 +295,7 @@ export default function TermsOfService() {
             </h2>
             <ul className="mb-3 list-none space-y-2.5 text-sm">
               {[
-                "Clipboard: Clipboard reading occurs to support paste actions; clipboard data is not stored or transmitted by Volo.",
+                "Clipboard: Text you paste is processed by the feature you use. Airport codes extracted from pasted OFP text are sent to the backend when you request aviation data.",
                 "PDF export/sharing: PDFs are generated on-device; if you share them, you control where they go.",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
@@ -447,8 +451,8 @@ export default function TermsOfService() {
               Apple subscription. You must cancel through Apple account settings.
             </p>
             <p className="text-sm">
-              Account deletion requests (if available) or data deletion requests
-              are handled as described in the Privacy Policy.
+              You can delete your account from Settings → Manage Account →
+              Delete Account. Data deletion is described in the Privacy Policy.
             </p>
           </section>
 

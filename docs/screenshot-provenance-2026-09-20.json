@@ -1,0 +1,90 @@
+{
+  "source_commit": "a75ecaf9b5ca609a2fc96c8e87f7dfba2886a6f6",
+  "source_ref": "origin/main",
+  "app_version": "1.6",
+  "app_build": "53",
+  "captured_at": "2026-09-20",
+  "screenshots": {
+    "public/screen-home.png": {
+      "sha256": "09ae252d3ddd3647342ca4826d16b9af0f0d5aed059fe50eb38260b8a51538a5",
+      "device": "iPhone 17 Pro",
+      "simulator_runtime": "iOS 26.1",
+      "build_configuration": "Debug",
+      "state": "Current main dashboard with Pro badges temporarily hidden for the user-requested marketing capture",
+      "capture_override": "showPro: false in isolated dashboard checkout only; restored after capture"
+    },
+    "public/screen-ipad.png": {
+      "sha256": "e87a0b77ffada7ca4fb4606c00dd9a9b355c021e774a529115c4e89b020f63f5",
+      "device": "iPad Pro 13-inch M5",
+      "simulator_runtime": "iOS 26.1",
+      "build_configuration": "Debug",
+      "state": "Current main dashboard with Pro badges temporarily hidden for the user-requested marketing capture",
+      "capture_override": "showPro: false in isolated dashboard checkout only; restored after capture"
+    },
+    "public/screen-ops.png": {
+      "sha256": "cf7a9f0c2ce845d1f62f4b19567c34c289b818679f9b6ffbdc6b5bd615f101b0",
+      "device": "iPhone 17 Pro",
+      "simulator_runtime": "iOS 26.1",
+      "build_configuration": "Debug",
+      "state": "Live LTFG LPPT LTAC lookup; Gazipasa and Lisbon results visible"
+    },
+    "public/screen-notams.png": {
+      "sha256": "2f818af20178da848ce72e67d8245cbbc6d92baa13a281626b3d39f75b36d2f3",
+      "device": "iPhone 17 Pro",
+      "simulator_runtime": "iOS 26.1",
+      "build_configuration": "Debug",
+      "state": "Expanded LTFG critical, significant, and Other NOTAMs"
+    },
+    "public/screen-notams-pdf.png": {
+      "sha256": "0ffd492717079243b698c57f13cface4c86ce16f0bc8056861d78948e4734aeb",
+      "device": "iPhone 17 Pro",
+      "simulator_runtime": "iOS 26.1",
+      "build_configuration": "Debug",
+      "state": "Native All NOTAMs export for LTFG LPPT LTAC opened in iOS Preview; nine pages"
+    },
+    "public/screen-nat.png": {
+      "sha256": "81562d1d47871b25e9286bf7cb13a72a639afff9a7af3ecabdd356c82a5d4775",
+      "device": "iPhone 17 Pro",
+      "simulator_runtime": "iOS 26.1",
+      "build_configuration": "Release",
+      "state": "Built-in example NAT route results"
+    },
+    "public/screen-arrival.png": {
+      "sha256": "0a98752a51d27a1308bac3c630b70ddd316134168580871d5a84080f687e69d5",
+      "device": "iPhone 17 Pro",
+      "simulator_runtime": "iOS 26.1",
+      "build_configuration": "Release",
+      "state": "Airport map and summary list"
+    },
+    "public/screen-arrival-note.png": {
+      "sha256": "263dfef81e26e807fbd27c162413f9171dbc5910409bb964d82c90e8ec462e83",
+      "device": "iPhone 17 Pro",
+      "simulator_runtime": "iOS 26.1",
+      "build_configuration": "Release",
+      "state": "Existing KLAX pilot note; no note created or edited"
+    },
+    "public/screen-departure.png": {
+      "sha256": "651b2151478bc44fc55c7725ecd52aa0c063651d165df26985b848ebfe58a364",
+      "device": "iPhone 17 Pro",
+      "simulator_runtime": "iOS 26.1",
+      "build_configuration": "Release",
+      "state": "TK1 fetched from FlightAware; normalized THY1 result"
+    },
+    "public/screen-dgr.png": {
+      "sha256": "2b96e8044bc4e06bc75b137eab441434d0d107fd58587a3d9be1595c909751d1",
+      "device": "iPhone 17 Pro",
+      "simulator_runtime": "iOS 26.1",
+      "build_configuration": "Debug",
+      "state": "Top of DGR page with every input visible, drill 3 and letter F selected, and result summary below"
+    },
+    "public/screen-nat-pdf.png": {
+      "device": "iPhone 17 Pro",
+      "simulator_runtime": "iOS 26.1",
+      "build_configuration": "Debug",
+      "state": "Actual exported NAT HLA route report opened in iOS Preview; title, route, legs, and total visible",
+      "sha256": "dee9b5d5384a334d3802e0dde39b07902913ef782bc7d739e2b1601bc743b032"
+    }
+  },
+  "release_javascript_bundle_sha256": "5c8296e75cb42b639d858afe26e175b1d8f97106a1cf8bf5ce1a315436dfb102",
+  "capture_notes": "Current main Release and Debug simulator captures. Only the two dashboard images used a temporary showPro:false presentation override, explicitly requested by the user; the source was restored afterward. All report content was exported by the app. No subscription, backend, or release configuration changed."
+}

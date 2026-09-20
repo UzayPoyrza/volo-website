@@ -3,6 +3,7 @@ import { DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { site } from "@/lib/site";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -21,10 +22,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Volo — Pilot Companion",
-  description:
-    "Aviation assistant for airline pilots. Calculators, weather suitability, crew rest planning, and cabin briefings — all in one app.",
-  metadataBase: new URL("https://voloapp.co"),
+  title: site.title,
+  description: site.description,
+  metadataBase: new URL(site.url),
   icons: {
     icon: [
       { url: "/icon-192x192.png", sizes: "192x192", type: "image/png" },
@@ -33,10 +33,9 @@ export const metadata: Metadata = {
     apple: "/icon-192x192.png",
   },
   openGraph: {
-    title: "Volo — Pilot Companion",
-    description:
-      "Aviation assistant for airline pilots. Calculators, weather suitability, crew rest planning, and cabin briefings — all in one app.",
-    url: "https://voloapp.co",
+    title: site.title,
+    description: site.description,
+    url: site.url,
     siteName: "Volo",
     images: [
       {
@@ -51,9 +50,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Volo — Pilot Companion",
-    description:
-      "Aviation assistant for airline pilots. Calculators, weather suitability, crew rest planning, and cabin briefings.",
+    title: site.title,
+    description: site.description,
     images: ["/og-image.png"],
   },
   other: {
