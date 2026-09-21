@@ -54,8 +54,7 @@ header {
 }
 
 .site-container {
-  width: 100%;
-  max-width: 1400px;
+  width: min(100%, 1400px);
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }

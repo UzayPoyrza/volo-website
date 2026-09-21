@@ -98,7 +98,7 @@ export function Header() {
           <div className="site-container flex flex-col gap-1 py-4">
             {[
               { href: "/#features", label: "Features" },
-            { href: "/#faq", label: "FAQ" },
+              { href: "/#faq", label: "FAQ" },
               { href: "/privacy", label: "Privacy" },
               { href: "/terms", label: "Terms" },
             ].map((link) => (
