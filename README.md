@@ -41,3 +41,5 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # test
 # test
+
+Production builds use Webpack (`npm run build`) to avoid the Turbopack Google Font resolution failure observed in Vercel builds.
