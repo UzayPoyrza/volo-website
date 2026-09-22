@@ -1,6 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/dashboard") || pathname.startsWith("/auth")) return null;
+
   return (
     <footer className="border-t border-border-custom/20">
       <div className="site-container py-12 sm:py-16">

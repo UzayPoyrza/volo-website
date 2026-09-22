@@ -43,6 +43,31 @@ body {
   color: var(--foreground);
 }
 
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+.dashboard-console :is(button:not(:disabled), a[href], input[type="date"], input[type="time"], input[type="checkbox"]) {
+  cursor: pointer;
+}
+
+.dashboard-console button:disabled {
+  cursor: wait;
+}
+
+.dashboard-console :is(a[href], button:not(:disabled)):active {
+  transform: translateY(1px);
+}
+
+.dashboard-console :is(input[type="date"], input[type="time"], input[type="datetime-local"]) {
+  color-scheme: dark;
+}
+
+.dashboard-console :is(a[href], button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
 /* ── iOS safe area: extend fixed header into status bar / Dynamic Island ── */
 header {
   padding-top: env(safe-area-inset-top, 0px) !important;
@@ -89,7 +114,7 @@ header {
 .scroll-reveal[data-reveal="visible"] { opacity: 1; transform: none; }
 section[id] { scroll-margin-top: 5.5rem; }
 button, a { -webkit-tap-highlight-color: transparent; }
-button { cursor: pointer; }
+button:not(:disabled) { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 5px; }
 
 .hero-layout { display: grid; align-items: center; gap: 3rem; min-width: 0; }
@@ -426,6 +451,7 @@ button { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .dashboard-console *, .dashboard-console *::before, .dashboard-console *::after { scroll-behavior: auto !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

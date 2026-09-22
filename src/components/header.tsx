@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 
 export function Header() {
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -34,6 +36,8 @@ export function Header() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
+
+  if (pathname.startsWith("/dashboard") || pathname.startsWith("/auth")) return null;
 
   return (
     <header
