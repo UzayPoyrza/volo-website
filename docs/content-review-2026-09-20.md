@@ -1,6 +1,6 @@
 # Website content review
 
-Reviewed September 20, 2026, against the newest GitHub `origin/main`, commit `a75ecaf9b5ca609a2fc96c8e87f7dfba2886a6f6`, fetched from the Volo repository. The original `/Users/uzaypoyraz/volo` directory was on an older feature branch, so the final review and simulator build used an isolated checkout at `/private/tmp/volo-website-main-20260920`. Uzay confirmed that the website should describe current main, including features beyond the public App Store listing. Testimonials and the attributed Volo Team quote were left unchanged.
+Reviewed September 20, 2026, against the newest GitHub `origin/main`, commit `a75ecaf9b5ca609a2fc96c8e87f7dfba2886a6f6`, fetched from the Volo repository. The original `/Users/uzaypoyraz/volo` directory was on an older feature branch, so the final review and simulator build used an isolated checkout at `/private/tmp/volo-website-main-20260920`. Uzay confirmed that the website should describe current main, including features beyond the public App Store listing. Testimonials were left unchanged. The Volo Team quote was later shortened at Uzay's request.
 
 ## Corrections
 
@@ -35,7 +35,7 @@ Reviewed September 20, 2026, against the newest GitHub `origin/main`, commit `a7
 - **Hosting and legal commitments.** The existing United States hosting statement, international-transfer safeguards, New York governing law, and company/contact details were retained. The mobile repository does not prove the hosting region, contractual safeguards, or legal choices.
 - **Release availability.** The public listing returned version 1.3.1 during this review. The website intentionally describes the current project per your instruction. This review did not archive, upload, release, or deploy anything.
 - **Provider coverage.** The app implements IGA CDM, FlightAware, weather, and NOTAM lookups. Source inspection does not establish uninterrupted availability or complete geographic coverage, so the site no longer promises either.
-- **Testimonials.** All testimonial wording, attribution, and performance claims remain as supplied. The attributed Volo Team quote also remains unchanged.
+- **Testimonials.** All testimonial wording, attribution, and performance claims remain as supplied. The Volo Team quote now reads: "Built with pilots on our team. The tools we wished we had on every flight." It remains in its original position.
 
 ## Verification
 
@@ -75,3 +75,12 @@ The original Volo checkout, production backend configuration, testimonials, webs
 
 - Final browser checks also covered 844-pixel landscape, 1024-pixel, and 1920-pixel layouts. No page overflow or broken images; calculator cards have equal heights at every tested width. Hover, keyboard, touch FAQ controls, mobile-menu Escape dismissal, and reduced-motion behavior passed.
 - Fixed the shared container width so the quote and legal pages honor their 900-pixel limit and the final download section honors its 650-pixel limit. Rechecked the homepage and both legal pages in the production build at 320 and 1440 pixels.
+
+## Approved presentation, September 22
+
+- The final headline is "All your flight preparation. In seconds." All lines use the same typeface and weight; only "In seconds." uses Volo's blue.
+- Replaced the radar with a quiet horizon background and retained the original angled device mockups and their motion.
+- Kept the time-saving copy separate from the references and shared-note benefits.
+- The scrolling feature strip now uses two equal groups that cover the viewport, with matching spacing at the loop boundary. Verified 320 through 2560 pixels, hover pause, and a complete static list for reduced motion.
+- Verified both testimonial arrows, wraparound, translation controls, keyboard activation, and mobile taps. Also checked mobile navigation and FAQ interactions.
+- Shortened the Volo Team quote without moving it. The scrolling-plane experiment was rejected and is excluded from the release.

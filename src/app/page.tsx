@@ -1,6 +1,6 @@
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { TestimonialCarousel } from "@/components/testimonial-carousel";
-import { TabletSmartphone, Clock3, FileText, Cloud } from "lucide-react";
+import { TabletSmartphone, Clock3, FileText, Cloud, ArrowRight } from "lucide-react";
 import { site } from "@/lib/site";
 import { Faq } from "@/components/faq";
 
@@ -132,93 +132,42 @@ const featureScreenDescriptions: Record<string, [string, string?]> = {
   dgr: ["DGR Assist with all input fields visible and drill 3F selected"],
 };
 
-/* ── Radar ── */
-function RadarSweep() {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute left-1/2 top-[46%] h-[1500px] w-[1500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-cyan/[0.008] blur-[200px]" />
-
-      <div className="absolute left-1/2 top-[46%] h-[1280px] w-[1280px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent-cyan/[0.013]" />
-      <div className="absolute left-1/2 top-[46%] h-[980px] w-[980px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent-cyan/[0.01]" />
-      <div className="absolute left-1/2 top-[46%] h-[680px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent-cyan/[0.013]" />
-
-      <div className="absolute left-1/2 top-[46%] h-px w-[1400px] -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-transparent via-accent-cyan/[0.014] to-transparent" />
-      <div className="absolute left-1/2 top-[46%] h-[1400px] w-px -translate-x-1/2 -translate-y-1/2 bg-gradient-to-b from-transparent via-accent-cyan/[0.014] to-transparent" />
-
-      <div className="animate-radar absolute left-1/2 top-[46%] h-[1280px] w-[1280px] -translate-x-1/2 -translate-y-1/2 rounded-full">
-        <div
-          className="h-full w-full rounded-full"
-          style={{
-            background:
-              "conic-gradient(from 0deg, rgba(0,212,255,0.055) 0deg, rgba(0,212,255,0.024) 40deg, rgba(0,212,255,0.005) 84deg, transparent 130deg, transparent 360deg)",
-            filter: "blur(1.2px)",
-          }}
-        />
-      </div>
-
-      <div
-        className="absolute left-1/2 top-[46%] h-[1280px] w-[1280px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{ animation: "radar-sweep 28s linear infinite reverse" }}
-      >
-        <div
-          className="h-full w-full rounded-full"
-          style={{
-            background:
-              "conic-gradient(from 180deg, rgba(34,197,94,0.02) 0deg, rgba(34,197,94,0.009) 24deg, transparent 62deg, transparent 360deg)",
-            filter: "blur(1.4px)",
-          }}
-        />
-      </div>
-
-      <div className="absolute left-1/2 top-[46%] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-cyan/25 shadow-[0_0_12px_rgba(0,212,255,0.16)]" />
-    </div>
-  );
-}
-
-
 /* ══════════════════════ PAGE ══════════════════════ */
 export default function Home() {
   return (
     <main className="relative">
       {/* ── HERO ── */}
       <section className="hero-section relative overflow-clip">
-        {/* Mobile: top-down glow */}
-        <div className="pointer-events-none absolute inset-0 lg:hidden">
-          <div className="absolute left-1/2 top-0 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/4 rounded-full bg-accent-cyan/[0.04] blur-[160px]" />
+        <div className="hero-sky" aria-hidden="true">
+          <div className="hero-horizon" />
         </div>
-        {/* Desktop: full radar + glow */}
-        <div className="pointer-events-none absolute inset-0 hidden lg:block">
-          <div className="animate-pulse-glow absolute left-1/2 top-[35%] h-[700px] w-[700px] -translate-x-1/2 rounded-full bg-accent-cyan/[0.025] blur-[160px]" />
-        </div>
-        <div className="hidden lg:block">
-          <RadarSweep />
-        </div>
-
         <div className="site-container relative z-10">
           <div className="hero-layout">
-            {/* Left — Copy */}
             <div className="hero-copy">
-              <h1 className="hero-title animate-fade-up">
-                Your flight ops
-                <br />
-                toolkit,{" "}
-                <span className="text-accent-cyan">
-                  in your pocket
-                </span>
+              <p className="hero-eyebrow">The airline pilot companion</p>
+              <h1 className="hero-title">
+                <span>All your</span>{" "}
+                <span>flight preparation.</span>{" "}
+                <span className="hero-title-emphasis">In seconds.</span>
               </h1>
 
-              <p className="animate-fade-up delay-400 mx-auto mt-8 max-w-[500px] text-[18px] leading-relaxed text-text-secondary lg:mx-0">
-                Save an estimated 30 minutes per flight on pre-flight preparation.
-                METARs, TAFs, NOTAMs, NAT routes, departure tools, calculators,
-                and airport notes from fellow pilots, all in one app.
-              </p>
+              <div className="hero-description">
+                <p>
+                  Save ≈30 minutes per flight with METARs, TAFs, NOTAMs, NAT routes,
+                  departure tools, and calculators in one place.
+                </p>
+                <p>
+                  Make flying easier with handy references and airport notes
+                  from fellow pilots.
+                </p>
+              </div>
 
-              <div className="animate-fade-up delay-500 mt-10 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
+              <div className="hero-actions">
                 <a
                   href={site.appStoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-4 rounded-xl bg-black px-6 py-3 transition-opacity hover:opacity-80"
+                  className="inline-flex items-center gap-4 rounded-lg border border-text-secondary/30 bg-black px-6 py-3 transition-opacity hover:opacity-80"
                 >
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
                     <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
@@ -230,15 +179,15 @@ export default function Home() {
                 </a>
                 <a
                   href="#features"
-                  className="inline-flex items-center justify-center rounded-full border border-text-secondary/40 px-8 py-3 text-[15px] font-semibold text-foreground transition-colors hover:border-foreground"
+                  className="hero-explore"
                 >
-                  Learn More
+                  Explore the tools
+                  <ArrowRight size={17} strokeWidth={1.5} aria-hidden="true" />
                 </a>
               </div>
             </div>
 
-            {/* Right — Phone Mockups */}
-            <div className="hero-media animate-fade-up delay-600">
+            <div className="hero-media">
               <div className="hero-phones">
                 <div className="hero-device hero-device-left">
                   <PhoneMockup screen="/screen-home.png" alt="Volo home screen" />
@@ -258,13 +207,17 @@ export default function Home() {
       </section>
 
       {/* ── TRUST STRIP (marquee) ── */}
-      <section className="marquee-section mt-8 border-y border-border-custom/15 overflow-hidden py-5">
-        <div className="marquee-track flex w-max gap-16">
-          {[...trustItems, ...trustItems].map((item, i) => (
-            <div key={`${item.label}-${i}`} className="flex shrink-0 items-center gap-3">
-              <item.icon className="h-6 w-6 text-accent-cyan" strokeWidth={1.75} aria-hidden="true" />
-              <span className="whitespace-nowrap text-[14px] font-medium tracking-wide text-text-secondary">{item.label}</span>
-            </div>
+      <section aria-label="Volo at a glance" className="marquee-section mt-8 border-y border-border-custom/15 overflow-hidden py-5">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="marquee-group" aria-hidden={copy === 1 ? true : undefined}>
+              {trustItems.map((item) => (
+                <li key={item.label} className="flex shrink-0 items-center gap-3">
+                  <item.icon className="h-6 w-6 text-accent-cyan" strokeWidth={1.75} aria-hidden="true" />
+                  <span className="whitespace-nowrap text-[14px] font-medium tracking-wide text-text-secondary">{item.label}</span>
+                </li>
+              ))}
+            </ul>
           ))}
         </div>
       </section>
@@ -397,8 +350,8 @@ export default function Home() {
                 &ldquo;
               </div>
               <p className="relative z-10 text-[22px] font-medium leading-[1.6] tracking-[-0.01em] md:text-[26px]">
-                Built by pilots with our dev team to solve real cockpit workflow
-                needs. The tools we wished we had on every flight.
+                Built with pilots on our team.
+                The tools we wished we had on every flight.
               </p>
               <p className="mt-10 text-[14px] tracking-wide text-text-dim">The Volo Team</p>
             </div>
