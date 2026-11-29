@@ -2,37 +2,73 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { VoloMark } from "@/components/links";
+import { site } from "@/lib/site";
 
+const COLUMNS = [
+  {
+    title: "Volo",
+    links: [
+      { href: "/#features", label: "Features" },
+      { href: "/#reports", label: "PDF reports" },
+      { href: "/#tools", label: "Calculators and references" },
+      { href: "/#faq", label: "FAQ" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { href: "/privacy", label: "Privacy Policy" },
+      { href: "/terms", label: "Terms of Service" },
+    ],
+  },
+];
+
+const LINK = "inline-flex min-h-11 items-center text-[13px] leading-6 text-white/55 transition-colors hover:text-white sm:min-h-0";
+
+/** one row on black: the mark and the legal line, the link columns, and the airport the app comes from */
 export function Footer() {
   const pathname = usePathname();
   if (pathname.startsWith("/dashboard") || pathname.startsWith("/auth")) return null;
 
   return (
-    <footer className="border-t border-border-custom/20">
-      <div className="site-container py-12 sm:py-16">
-        <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-accent-cyan/25 bg-accent-cyan/8">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="h-[18px] w-[18px]">
-                <path fill="currentColor" className="text-accent-cyan" d="M186.62,464H160a16,16,0,0,1-14.57-22.6l64.46-142.25L113.1,297,77.8,339.77C71.07,348.23,65.7,352,52,352H34.08a17.66,17.66,0,0,1-14.7-7.06c-2.38-3.21-4.72-8.65-2.44-16.41l19.82-71c.15-.53.33-1.06.53-1.58a.38.38,0,0,0,0-.15,14.82,14.82,0,0,1-.53-1.59L16.92,182.76c-2.15-7.61.2-12.93,2.56-16.06a16.83,16.83,0,0,1,13.6-6.7H52c10.23,0,20.16,4.59,26,12l34.57,42.05,97.32-1.44-64.44-142A16,16,0,0,1,160,48h26.91a25,25,0,0,1,19.35,9.8l125.05,152,57.77-1.52c4.23-.23,15.95-.31,18.66-.31C463,208,496,225.94,496,256c0,9.46-3.78,27-29.07,38.16-14.93,6.6-34.85,9.94-59.21,9.94-2.68,0-14.37-.08-18.66-.31l-57.76-1.54-125.36,152A25,25,0,0,1,186.62,464Z"/>
-              </svg>
-            </div>
-            <span className="text-[17px] font-semibold tracking-tight">Volo</span>
+    <footer data-nav-theme="dark" className="g-black relative px-gutter">
+      <div className="mx-auto max-w-page border-t border-white/10 pt-10 sm:pt-12" style={{ paddingBottom: "max(2.5rem, env(safe-area-inset-bottom))" }}>
+        <div className="grid gap-10 lg:grid-flow-col lg:auto-cols-fr lg:gap-12">
+          <div>
+            <Link href="/" aria-label="Volo home" className="inline-flex min-h-11 items-center gap-2 text-white sm:min-h-0">
+              <VoloMark className="h-[17px] w-[17px] text-accent-cyan" />
+              <span className="text-[16px] font-semibold tracking-[-0.03em]">Volo</span>
+            </Link>
+            <p className="mt-4 text-[12px] leading-6 text-white/50">
+              &copy; {new Date().getFullYear()} LaunchSpace LLC. All rights reserved.
+            </p>
           </div>
-
-          <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <Link href="/privacy" className="inline-flex min-h-11 items-center text-[15px] text-text-secondary transition-colors hover:text-foreground">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="inline-flex min-h-11 items-center text-[15px] text-text-secondary transition-colors hover:text-foreground">
-              Terms of Service
-            </Link>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-9 lg:contents">
+            {COLUMNS.map((col) => (
+              <div key={col.title}>
+                <h2 className="mb-2.5 text-[12px] font-medium leading-6 text-white">{col.title}</h2>
+                <ul>
+                  {col.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className={LINK}>
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </nav>
-        </div>
-
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-border-custom/15 pt-8 text-center sm:justify-between">
-          <p className="text-[14px] text-text-dim">&copy; {new Date().getFullYear()} LaunchSpace LLC</p>
-          <p className="text-[14px] text-text-dim">IST / LTFM</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] leading-6 text-white/50 lg:flex-col lg:items-end">
+            <a href={site.appStoreUrl} target="_blank" rel="noopener noreferrer" className={`${LINK} !text-[12px]`}>
+              App Store
+            </a>
+            <span className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] tracking-[0.08em] sm:min-h-0">
+              <span aria-hidden="true" className="h-1.5 w-1.5 bg-accent-cyan" />
+              IST / LTFM
+            </span>
+          </div>
         </div>
       </div>
     </footer>

@@ -2,122 +2,207 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { AppStoreButton, VoloMark } from "@/components/links";
 
+const LINKS = [
+  { href: "/#features", label: "Features" },
+  { href: "/#reports", label: "Reports" },
+  { href: "/#tools", label: "Tools" },
+  { href: "/#faq", label: "FAQ" },
+];
+
+/* the glass comes on past 24px and goes at 12px, so it never strobes on the boundary */
+const STICK_ON = 24;
+const STICK_OFF = 12;
+/* where the bar asks what ground is under it: just under its midline */
+const PROBE = 40;
+
+/**
+ * Transparent over the opening; once scrolled, a floating pane of glass a
+ * few pixels off the top edge. The type is white while a surface marked
+ * `data-nav-theme="dark"` sits under the bar, and black over the light
+ * grounds. The App Store button comes in once the opening has gone by.
+ */
 export function Header() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const home = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const [overDark, setOverDark] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => {
+    let raf = 0;
+    let sticky = false;
+    let past = false;
+    const hero = document.querySelector<HTMLElement>("[data-hero]");
+    const read = () => {
+      raf = 0;
       const y = window.scrollY;
-      setScrolled(y > 20);
-    };
-    const onResize = () => {
-      if (window.innerWidth >= 768) setMobileOpen(false);
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMobileOpen(false);
-        if (menuButton.current?.getAttribute("aria-expanded") === "true") {
-          menuButton.current.focus();
-        }
+      const nextSticky = sticky ? y > STICK_OFF : y > STICK_ON;
+      if (nextSticky !== sticky) {
+        sticky = nextSticky;
+        setScrolled(nextSticky);
+      }
+      const heroH = hero ? hero.offsetHeight : 0;
+      const nextPast = !hero || y > heroH * (past ? 0.6 : 0.72);
+      if (nextPast !== past) {
+        past = nextPast;
+        setPastHero(nextPast);
       }
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("keydown", onKeyDown);
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(read);
     };
-  }, []);
+    read();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
+
+  /* which ground is under the bar: an observer watching a one-pixel line at the probe */
+  useEffect(() => {
+    let io: IntersectionObserver | null = null;
+    const build = () => {
+      io?.disconnect();
+      const over = new Set<Element>();
+      const below = Math.max(0, window.innerHeight - PROBE - 1);
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) over.add(e.target);
+            else over.delete(e.target);
+          }
+          setOverDark(over.size > 0);
+        },
+        { rootMargin: `-${PROBE}px 0px -${below}px 0px` },
+      );
+      const surfaces = document.querySelectorAll("[data-nav-theme='dark']");
+      surfaces.forEach((s) => io!.observe(s));
+      if (!surfaces.length) setOverDark(false);
+    };
+    const raf = requestAnimationFrame(build);
+    window.addEventListener("resize", build);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", build);
+      io?.disconnect();
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 900) setMenuOpen(false);
+    };
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
 
   if (pathname.startsWith("/dashboard") || pathname.startsWith("/auth")) return null;
 
+  const solid = (home ? pastHero : scrolled) || menuOpen;
+  const dark = overDark || menuOpen;
+  const ink = dark ? "text-white" : "text-[#0a0a0a]";
+  const ctaOn = pastHero || menuOpen;
+
   return (
-    <header
-      className={`fixed top-0 z-50 w-full border-b border-transparent ${
-        scrolled
-          ? "border-border-custom/20 bg-background/50 backdrop-blur-2xl shadow-[0_10px_30px_rgba(0,0,0,0.2)]"
-          : "bg-background"
-      }`}
-      style={{ transition: "opacity 150ms ease, background-color 500ms ease, border-color 500ms ease, box-shadow 500ms ease" }}
-    >
-      <div className="site-container flex h-[60px] items-center justify-between">
-        <Link href="/" className="flex min-h-11 items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-accent-cyan/25 bg-accent-cyan/8">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" className="h-[18px] w-[18px]">
-              <path fill="currentColor" className="text-accent-cyan" d="M186.62,464H160a16,16,0,0,1-14.57-22.6l64.46-142.25L113.1,297,77.8,339.77C71.07,348.23,65.7,352,52,352H34.08a17.66,17.66,0,0,1-14.7-7.06c-2.38-3.21-4.72-8.65-2.44-16.41l19.82-71c.15-.53.33-1.06.53-1.58a.38.38,0,0,0,0-.15,14.82,14.82,0,0,1-.53-1.59L16.92,182.76c-2.15-7.61.2-12.93,2.56-16.06a16.83,16.83,0,0,1,13.6-6.7H52c10.23,0,20.16,4.59,26,12l34.57,42.05,97.32-1.44-64.44-142A16,16,0,0,1,160,48h26.91a25,25,0,0,1,19.35,9.8l125.05,152,57.77-1.52c4.23-.23,15.95-.31,18.66-.31C463,208,496,225.94,496,256c0,9.46-3.78,27-29.07,38.16-14.93,6.6-34.85,9.94-59.21,9.94-2.68,0-14.37-.08-18.66-.31l-57.76-1.54-125.36,152A25,25,0,0,1,186.62,464Z"/>
-            </svg>
-          </div>
-          <span className="text-[14px] font-semibold tracking-tight">Volo</span>
-        </Link>
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div style={{ paddingLeft: "max(12px, env(safe-area-inset-left))", paddingRight: "max(12px, env(safe-area-inset-right))" }} className="relative z-50">
+        <div data-solid={solid} className="nav-row relative mx-auto flex h-[56px] items-center justify-between px-3 sm:h-[60px] sm:px-5">
+          <span aria-hidden="true" data-on={solid && !menuOpen} className="nav-glass pointer-events-none absolute inset-0">
+            <span data-on={!dark} className="nav-tint absolute inset-0 bg-white/40 shadow-[0_8px_24px_-14px_rgba(10,10,10,0.18)]" />
+            <span data-on={dark} className="nav-tint absolute inset-0 bg-[#050506]/45" />
+          </span>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-10 md:flex">
-          {[
-            { href: "/#features", label: "Features" },
-            { href: "/#faq", label: "FAQ" },
-            { href: "/privacy", label: "Privacy" },
-            { href: "/terms", label: "Terms" },
-          ].map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="inline-flex min-h-11 items-center text-[14px] text-text-secondary transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+          <Link
+            href="/"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Volo home"
+            className={`relative flex min-h-11 items-center gap-2.5 transition-colors duration-300 ${ink}`}
+          >
+            <VoloMark className={`h-[19px] w-[19px] transition-colors duration-300 ${dark ? "text-accent-cyan" : "text-[#0a0a0a]"}`} />
+            <span className="text-[17px] font-semibold tracking-[-0.03em]">Volo</span>
+          </Link>
 
-        <button
-          ref={menuButton}
-          className="flex h-11 w-11 items-center justify-center rounded-lg border border-border-custom/40 md:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-        >
-          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" className="text-text-secondary">
-            {mobileOpen ? (
-              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            ) : (
-              <>
-                <path d="M2 4H14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                <path d="M2 8H14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                <path d="M2 12H10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              </>
-            )}
-          </svg>
-        </button>
-      </div>
-
-      {mobileOpen && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-border-custom/20 bg-background/95 backdrop-blur-2xl md:hidden">
-          <div className="site-container flex flex-col gap-1 py-4">
-            {[
-              { href: "/#features", label: "Features" },
-              { href: "/#faq", label: "FAQ" },
-              { href: "/privacy", label: "Privacy" },
-              { href: "/terms", label: "Terms" },
-            ].map((link) => (
+          <nav aria-label="Main navigation" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 min-[900px]:flex">
+            {LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-lg px-4 py-3 text-[15px] text-text-secondary transition-colors hover:text-foreground"
-                onClick={() => setMobileOpen(false)}
+                className={`relative inline-flex min-h-11 items-center text-[14px] font-medium transition-[color,opacity] duration-300 hover:opacity-100 ${ink} opacity-75`}
               >
                 {link.label}
               </Link>
             ))}
+          </nav>
+
+          <div className="relative flex items-center gap-2">
+            <div data-on={ctaOn} aria-hidden={ctaOn ? undefined : true} inert={!ctaOn} className="nav-cta">
+              <AppStoreButton size="sm" tone={dark ? "light" : "dark"} />
+            </div>
+            <button
+              ref={menuButton}
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              className={`relative flex h-11 w-11 items-center justify-center transition-colors duration-300 min-[900px]:hidden ${ink}`}
+            >
+              <span className="relative block h-[12px] w-[20px]">
+                <span className="menu-bar menu-bar-1 absolute left-0 top-0 h-[1.5px] w-full bg-current" />
+                <span className="menu-bar menu-bar-2 absolute left-0 top-[5.25px] h-[1.5px] w-full bg-current" />
+                <span className="menu-bar menu-bar-3 absolute left-0 top-[10.5px] h-[1.5px] w-full bg-current" />
+              </span>
+            </button>
           </div>
+        </div>
+      </div>
+
+      <div
+        id="site-menu"
+        data-open={menuOpen}
+        inert={!menuOpen}
+        className="menu-sheet fixed inset-0 z-40 flex flex-col bg-black px-gutter pb-10 pt-[calc(96px+env(safe-area-inset-top))] text-white min-[900px]:hidden"
+      >
+        <nav aria-label="Mobile navigation">
+          <ul>
+            {[...LINKS, { href: "/privacy", label: "Privacy" }, { href: "/terms", label: "Terms" }].map((link, i) => (
+              <li key={link.href} style={{ "--i": i } as CSSProperties} className="border-b border-white/12">
+                <Link
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between py-4 text-[clamp(1.75rem,7vw,2.5rem)] font-normal tracking-[-0.035em]"
+                >
+                  {link.label}
+                  <span aria-hidden="true" className="text-[18px] text-white/50">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
-      )}
+        <p className="mt-auto text-[13px] text-white/50">The airline pilot companion, on iPhone and iPad.</p>
+      </div>
     </header>
   );
 }

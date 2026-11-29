@@ -30,7 +30,7 @@ export function ScrollReveal({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.05 }
+      { threshold: 0.05, rootMargin: "0px 0px -8% 0px" }
     );
 
     observer.observe(el);
@@ -41,9 +41,9 @@ export function ScrollReveal({
   }, []);
 
   const transforms = {
-    up: "translate3d(0, 20px, 0)",
-    left: "translate3d(0, 20px, 0)",
-    right: "translate3d(0, 20px, 0)",
+    up: "translate3d(0, 18px, 0)",
+    left: "translate3d(0, 18px, 0)",
+    right: "translate3d(0, 18px, 0)",
     none: "translate3d(0, 0, 0)",
   };
 

@@ -8,20 +8,15 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <main className="relative min-h-screen pt-28 pb-20">
-      {/* Background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[400px] w-full max-w-[600px] -translate-x-1/2 rounded-full bg-accent-cyan/[0.02] blur-[120px]" />
-
-      <div className="site-container relative z-10 max-w-[900px]">
+    <main data-nav-theme="dark" className="legal-page g-black relative min-h-screen px-gutter pb-24 pt-36 sm:pb-32 sm:pt-44">
+      <div className="relative mx-auto max-w-[56rem]">
         {/* Header */}
-        <div className="mb-14">
-          <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.15em] text-accent-cyan">
-            Legal
-          </p>
-          <h1 className="text-[clamp(2rem,4vw,2.75rem)] font-bold tracking-[-0.01em]">
+        <div className="mb-16 sm:mb-20">
+          <p className="fg2 text-[15px] font-medium">Legal</p>
+          <h1 className="fg mt-5 text-[clamp(2.5rem,5vw,4.25rem)] font-normal leading-[1.02] tracking-[-0.04em]">
             Privacy Policy
           </h1>
-          <p className="mt-4 text-[13px] text-text-dim">
+          <p className="fg3 mt-6 font-mono text-[12px] tracking-[0.06em]">
             Last updated: September 20, 2026
           </p>
         </div>

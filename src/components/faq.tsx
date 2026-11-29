@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Plus } from "lucide-react";
 
 const questions = [
@@ -28,31 +28,42 @@ const questions = [
 
 export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  /* a question opens under a resting mouse, after a short beat so a pass across the list does not open each one */
+  const intent = useRef(0);
+  useEffect(() => () => window.clearTimeout(intent.current), []);
+  const hover = (index: number) => (event: PointerEvent) => {
+    if (event.pointerType !== "mouse" || !window.matchMedia("(hover: hover)").matches) return;
+    window.clearTimeout(intent.current);
+    intent.current = window.setTimeout(() => setOpenIndex(index), 140);
+  };
+  const leave = () => window.clearTimeout(intent.current);
 
   return (
-    <div className="faq-table">
+    <div className="rule border-t">
       {questions.map((item, index) => {
         const open = openIndex === index;
         const id = `faq-answer-${index}`;
 
         return (
-          <div key={item.question} className="faq-row" data-open={open}>
+          <div key={item.question} className="faq-row rule border-b" data-open={open}>
             <h3>
               <button
                 id={`faq-question-${index}`}
-                className="faq-question"
+                className="fg grid w-full grid-cols-[2.25rem_minmax(0,1fr)_1.25rem] items-center gap-3 py-6 text-left text-[clamp(1.125rem,1.6vw,1.375rem)] font-normal leading-[1.35] tracking-[-0.02em] sm:grid-cols-[3rem_minmax(0,1fr)_1.25rem]"
                 aria-expanded={open}
                 aria-controls={id}
-                onClick={() => setOpenIndex(open ? null : index)}
-                onPointerEnter={(event) => {
-                  if (event.pointerType === "mouse" && window.matchMedia("(hover: hover)").matches) {
-                    setOpenIndex(index);
-                  }
+                onClick={() => {
+                  window.clearTimeout(intent.current);
+                  setOpenIndex(open ? null : index);
                 }}
+                onPointerEnter={hover(index)}
+                onPointerLeave={leave}
               >
-                <span className="faq-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <span>{item.question}</span>
-                <Plus className="faq-icon" size={20} aria-hidden="true" />
+                <span className="faq-num fg3 font-mono text-[12px] tracking-[0.08em]" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="faq-q">{item.question}</span>
+                <Plus className="faq-icon fg2" size={20} strokeWidth={1.5} aria-hidden="true" />
               </button>
             </h3>
             <div
@@ -63,7 +74,9 @@ export function Faq() {
               aria-hidden={!open}
               inert={!open}
             >
-              <div><p>{item.answer}</p></div>
+              <div>
+                <p className="fg2 max-w-[60ch] pb-7 pl-[3.0rem] pr-8 text-[16px] leading-[1.65] sm:pl-[3.75rem]">{item.answer}</p>
+              </div>
             </div>
           </div>
         );

@@ -1,11 +1,17 @@
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { TestimonialCarousel } from "@/components/testimonial-carousel";
-import { TabletSmartphone, Clock3, FileText, Cloud, ArrowRight } from "lucide-react";
-import { site } from "@/lib/site";
+import { Footage } from "@/components/footage";
+import { PhoneMockup } from "@/components/devices";
+import { HeroDevices } from "@/components/hero-devices";
+import { ScrollWords } from "@/components/scroll-words";
+import { AppStoreButton, ArrowLink } from "@/components/links";
+import { FeatureTour, type TourFeature } from "@/components/feature-tour";
+import { Testimonials } from "@/components/testimonials";
+import { ToolTiles, type Tool } from "@/components/tool-tiles";
 import { Faq } from "@/components/faq";
+import { H1, H2, LABEL, LEAD, STATEMENT } from "@/components/type";
 
 /* ── Data ── */
-const showcaseFeatures = [
+const showcaseFeatures: TourFeature[] = [
   {
     tag: "WX",
     title: "Operational Suitability",
@@ -16,7 +22,10 @@ const showcaseFeatures = [
       "Color-coded weather, with Significant and Other NOTAM sections",
       "Export weather, NOTAMs, or both as a PDF",
     ],
-    visual: "suitability",
+    screens: [
+      { src: "/screen-ops.png", alt: "Weather and Significant and Other NOTAM groups for Gazipaşa and Lisbon" },
+      { src: "/screen-notams.png", alt: "Expanded NOTAM results with red critical, amber significant, and neutral Other entries" },
+    ],
   },
   {
     tag: "ARR",
@@ -29,7 +38,10 @@ const showcaseFeatures = [
       "Read cached notes offline and vote on shared notes online",
       "Export an individual airport note as a PDF",
     ],
-    visual: "arrival",
+    screens: [
+      { src: "/screen-arrival.png", alt: "Arrival Assist airport map and shared notes" },
+      { src: "/screen-arrival-note.png", alt: "A pilot's posted KLAX arrival and departure note" },
+    ],
   },
   {
     tag: "NAV",
@@ -41,7 +53,7 @@ const showcaseFeatures = [
       "Unrecognized waypoints flagged for review",
       "Leg-by-leg route table, total distance, and PDF export",
     ],
-    visual: "nat",
+    screens: [{ src: "/screen-nat.png", alt: "NAT HLA route results with coordinates, tracks, and distances" }],
   },
   {
     tag: "DEP",
@@ -53,7 +65,7 @@ const showcaseFeatures = [
       "Stand, runway, and SID when supplied by IGA CDM",
       "FlightAware route details depend on source coverage",
     ],
-    visual: "departure",
+    screens: [{ src: "/screen-departure.png", alt: "TK1 flight details fetched in Departure Assist" }],
   },
   {
     tag: "DGR",
@@ -65,11 +77,11 @@ const showcaseFeatures = [
       "Keep multiple selected codes visible together",
       "Quick reference to use alongside your operator's procedures",
     ],
-    visual: "dgr",
+    screens: [{ src: "/screen-dgr.png", alt: "DGR Assist with all input fields visible and drill 3F selected" }],
   },
 ];
 
-const gridFeatures = [
+const gridFeatures: Tool[] = [
   { tag: "REST", title: "Rest Time", description: "Divide a rest window into 2, 3, or 4 periods, with 0, 5, or 10 minutes between slots. View start, wake-up, and duration for each period." },
   { tag: "SLOT", title: "CTOT Calculator", description: "Plan takeoff, TOBT, boarding, and door-close times using STD, CTOT, taxi time, and the engine-start setting." },
   { tag: "TEMP", title: "Cold Temp Correction", description: "Enter aerodrome temperature, elevation, and fix altitudes to calculate cold temperature corrections. Export the table as a PDF." },
@@ -77,219 +89,110 @@ const gridFeatures = [
   { tag: "REF", title: "Metric Table", description: "Search the meters-to-feet altitude reference table and export the full table as a PDF." },
 ];
 
-const trustItems = [
-  {
-    label: "iPhone & iPad",
-    icon: TabletSmartphone,
-  },
-  {
-    label: `${showcaseFeatures.length + gridFeatures.length} Pilot Tools`,
-    icon: Clock3,
-  },
-  {
-    label: "Shareable PDF Reports",
-    icon: FileText,
-  },
-  {
-    label: "Offline Calculators",
-    icon: Cloud,
-  },
+const reports = [
+  { screen: "/screen-notams-pdf.png", title: "Weather & NOTAMs", caption: "A multi-airport NOTAM report", alt: "Volo NOTAM report for Gazipaşa, Lisbon, and Ankara with the report title visible" },
+  { screen: "/screen-nat-pdf.png", title: "NAT HLA", caption: "Route verification and leg details", alt: "NAT HLA Route Verification PDF with its title, route table, and total distance" },
 ];
-
-/* ── Phone mockup (Neurotype-style) ── */
-function PhoneMockup({ screen, alt = "App screenshot" }: { screen: string; alt?: string }) {
-  return (
-    <div className="device-wrap">
-      <div className="device-screenshot">
-        <img src={screen} alt={alt} />
-      </div>
-      <img className="device-frame-img" src="/iphone-frame.png" alt="" />
-    </div>
-  );
-}
-
-const featureScreens: Record<string, string> = {
-  suitability: "/screen-ops.png",
-  nat: "/screen-nat.png",
-  arrival: "/screen-arrival.png",
-  departure: "/screen-departure.png",
-  dgr: "/screen-dgr.png",
-};
-
-const featureScreens2: Record<string, string> = {
-  suitability: "/screen-notams.png",
-  arrival: "/screen-arrival-note.png",
-};
-
-const featureScreenDescriptions: Record<string, [string, string?]> = {
-  suitability: [
-    "Weather and Significant and Other NOTAM groups for Gazipaşa and Lisbon",
-    "Expanded NOTAM results with red critical, amber significant, and neutral Other entries",
-  ],
-  arrival: ["Arrival Assist airport map and shared notes", "A pilot's posted KLAX arrival and departure note"],
-  nat: ["NAT HLA route results with coordinates, tracks, and distances"],
-  departure: ["TK1 flight details fetched in Departure Assist"],
-  dgr: ["DGR Assist with all input fields visible and drill 3F selected"],
-};
 
 /* ══════════════════════ PAGE ══════════════════════ */
 export default function Home() {
   return (
-    <main className="relative">
-      {/* ── HERO ── */}
-      <section className="hero-section relative overflow-clip">
-        <div className="hero-sky" aria-hidden="true">
-          <div className="hero-horizon" />
+    <main className="relative bg-black">
+      {/* ── 1 · The opening: the apron at dusk, held still while the page comes up over it; the claim, the call, the app; then, over the darkening apron, what it is in a sentence ── */}
+      <section data-nav-theme="dark" className="g-black relative isolate overflow-hidden px-gutter [clip-path:inset(0)]">
+        <div aria-hidden="true" className="fixed inset-0 -z-10">
+          <Footage src="/footage/apron.mp4" poster="/footage/apron.jpg" className="[filter:grayscale(1)_contrast(1.05)_brightness(0.8)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.5)_42%,rgba(0,0,0,0.12)_100%)]" />
+          <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(0,0,0,0.5),transparent)]" />
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,#000_0%,rgba(0,0,0,0.55)_45%,transparent_100%)]" />
         </div>
-        <div className="site-container relative z-10">
-          <div className="hero-layout">
-            <div className="hero-copy">
-              <p className="hero-eyebrow">The airline pilot companion</p>
-              <h1 className="hero-title">
-                <span>All your</span>{" "}
-                <span>flight preparation.</span>{" "}
-                <span className="hero-title-emphasis">In seconds.</span>
-              </h1>
 
-              <div className="hero-description">
-                <p>
-                  Save ≈30 minutes per flight with METARs, TAFs, NOTAMs, NAT routes,
-                  departure tools, and calculators in one place.
-                </p>
-                <p>
-                  Make flying easier with handy references and airport notes
-                  from fellow pilots.
-                </p>
-              </div>
+        {/* the apron darkens under the sentence that follows the claim */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-[75svh] -z-[5] bg-[linear-gradient(180deg,transparent,rgba(0,0,0,0.55)_35%,rgba(0,0,0,0.8))]" />
 
-              <div className="hero-actions">
-                <a
-                  href={site.appStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-4 rounded-lg border border-text-secondary/30 bg-black px-6 py-3 transition-opacity hover:opacity-80"
-                >
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                  </svg>
-                  <div className="flex flex-col leading-tight text-white">
-                    <span className="text-[10px] font-normal">Download on the</span>
-                    <span className="text-[18px] font-semibold -mt-0.5">App Store</span>
-                  </div>
-                </a>
-                <a
-                  href="#features"
-                  className="hero-explore"
-                >
-                  Explore the tools
-                  <ArrowRight size={17} strokeWidth={1.5} aria-hidden="true" />
-                </a>
-              </div>
+        <div data-hero className="mx-auto grid min-h-svh w-full max-w-page items-center gap-x-12 gap-y-6 pb-10 pt-32 lg:grid-cols-12 lg:pb-16 lg:pt-28">
+          <div className="relative z-10 lg:col-span-6 [text-shadow:0_1px_2px_rgba(0,0,0,0.25),0_2px_28px_rgba(0,0,0,0.4)]">
+            <p className="rise-in text-[15px] font-medium text-white/70">The airline pilot companion</p>
+            <h1 className={`${H1} mt-6`}>
+              <span className="reveal-line" style={{ animationDelay: "0.15s" }}>All your</span>
+              <span className="reveal-line" style={{ animationDelay: "0.45s" }}>flight preparation.</span>
+              <span className="reveal-line text-accent-cyan" style={{ animationDelay: "0.8s" }}>In seconds.</span>
+            </h1>
+            <p className="rise-in mt-7 max-w-[32rem] text-[clamp(1.0625rem,1.3vw,1.25rem)] leading-[1.5] text-white/75" style={{ animationDelay: "1.15s" }}>
+              Save ≈30 minutes per flight with METARs, TAFs, NOTAMs, NAT routes, departure tools, and calculators in one place.
+            </p>
+            <div className="rise-in mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 [text-shadow:none]" style={{ animationDelay: "1.3s" }}>
+              <AppStoreButton tone="light" />
+              <ArrowLink href="#features">Explore the tools</ArrowLink>
             </div>
+          </div>
 
-            <div className="hero-media">
-              <div className="hero-phones">
-                <div className="hero-device hero-device-left">
-                  <PhoneMockup screen="/screen-home.png" alt="Volo home screen" />
-                </div>
-                <div className="hero-device hero-device-right">
-                  <div className="ipad-wrap">
-                    <div className="ipad-screenshot">
-                      <img src="/screen-ipad.png" alt="Volo tools dashboard on iPad" />
-                    </div>
-                    <img className="ipad-frame-img" src="/ipad-frame.png" alt="" />
-                  </div>
-                </div>
-              </div>
+          {/* the devices in 3D, given room to turn past their column */}
+          <div className="relative h-[min(112vw,560px)] lg:col-span-6 lg:h-[min(80svh,780px)]">
+            <div className="absolute -inset-x-[8%] -inset-y-[6%] lg:-inset-x-[14%]">
+              <HeroDevices />
             </div>
+          </div>
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-page pb-44 pt-24 sm:pb-56 sm:pt-32">
+          <ScrollWords
+            className="fg max-w-[24ch] text-[clamp(2rem,4.2vw,4rem)] font-normal leading-[1.1] tracking-[-0.035em] [text-shadow:0_2px_30px_rgba(0,0,0,0.5)]"
+            parts={[{ text: "Make flying easier" }, { text: "with handy references and airport notes from fellow pilots.", soft: true }]}
+          />
+        </div>
+      </section>
+
+      {/* ── 2 · What pilots say ── */}
+      <section aria-label="What pilots say" className="g-white relative z-10 px-gutter py-24 sm:py-32">
+        <div className="mx-auto max-w-page">
+          <ScrollReveal>
+            <p className={LABEL}>From the flight deck</p>
+          </ScrollReveal>
+          <ScrollReveal delay={80} className="mt-8">
+            <Testimonials />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ── 3 · The flight tools, one at a time beside a phone that holds still ── */}
+      <section id="features" className="g-slate relative z-10 px-gutter pb-16 pt-28 sm:pt-36 lg:pb-0">
+        <div className="mx-auto max-w-page">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <ScrollReveal className="lg:col-span-7">
+              <h2 className={`${H2} max-w-[15ch]`}>Flight operations tools for airline pilots</h2>
+            </ScrollReveal>
+            <ScrollReveal delay={80} className="lg:col-span-4 lg:col-start-9">
+              <p className={LEAD}>Weather and NOTAMs, airport notes, NAT routes, departure details, and dangerous goods drills.</p>
+            </ScrollReveal>
+          </div>
+          <div className="mt-6 lg:mt-0">
+            <FeatureTour features={showcaseFeatures} />
           </div>
         </div>
       </section>
 
-      {/* ── TRUST STRIP (marquee) ── */}
-      <section aria-label="Volo at a glance" className="marquee-section mt-8 border-y border-border-custom/15 overflow-hidden py-5">
-        <div className="marquee-track">
-          {[0, 1].map((copy) => (
-            <ul key={copy} className="marquee-group" aria-hidden={copy === 1 ? true : undefined}>
-              {trustItems.map((item) => (
-                <li key={item.label} className="flex shrink-0 items-center gap-3">
-                  <item.icon className="h-6 w-6 text-accent-cyan" strokeWidth={1.75} aria-hidden="true" />
-                  <span className="whitespace-nowrap text-[14px] font-medium tracking-wide text-text-secondary">{item.label}</span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </section>
-
-      {/* ── TESTIMONIALS ── */}
-      <TestimonialCarousel />
-
-      {/* ── FEATURE SHOWCASE ── */}
-      <section id="features" className="section-space">
-        <div className="site-container feature-list">
-          {showcaseFeatures.map((feature, index) => (
-            <div key={feature.tag} className={`feature-row ${index % 2 === 1 ? "feature-row-reversed" : ""}`}>
-              <ScrollReveal className="feature-copy">
-                <span className="section-label">{feature.tag}</span>
-                <h2 className="feature-title">{feature.title}</h2>
-                <p className="mt-5 text-base leading-relaxed text-text-secondary">{feature.description}</p>
-                <ul className="mt-6 space-y-3">
-                  {feature.details.map((detail) => (
-                    <li key={detail} className="flex items-start gap-3 text-[15px] leading-relaxed text-text-secondary">
-                      <svg className="mt-1 h-4 w-4 shrink-0 text-accent-cyan" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      {detail}
-                    </li>
-                  ))}
-                </ul>
-              </ScrollReveal>
-              <ScrollReveal delay={100} className="feature-media">
-                <div className={featureScreens2[feature.visual] ? "feature-phones-duo" : "feature-phone-single"}>
-                  <div className="feature-device">
-                    <PhoneMockup screen={featureScreens[feature.visual]} alt={featureScreenDescriptions[feature.visual][0]} />
-                  </div>
-                  {featureScreens2[feature.visual] && (
-                    <div className="feature-device">
-                      <PhoneMockup screen={featureScreens2[feature.visual]} alt={featureScreenDescriptions[feature.visual][1]} />
-                    </div>
-                  )}
-                </div>
-              </ScrollReveal>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="pdf-export" className="section-space">
-        <div className="site-container feature-row">
-          <ScrollReveal className="feature-copy">
-            <span className="section-label">PDF reports</span>
-            <h2 className="feature-title">Your results, ready to share</h2>
-            <p className="mt-5 text-base leading-relaxed text-text-secondary">
-              Export weather and NOTAM reports, NAT route checks, airport notes,
-              and departure details. Selected calculators and reference tools
-              also export to PDF, including cold temperature corrections,
-              flight time totals, and the metric table.
+      {/* ── 4 · PDF reports ── */}
+      <section id="reports" data-nav-theme="dark" className="g-deep relative z-10 overflow-hidden px-gutter py-28 sm:py-36">
+        <div className="mx-auto grid max-w-page items-center gap-x-16 gap-y-16 lg:grid-cols-12">
+          <ScrollReveal className="lg:col-span-5">
+            <p className={LABEL}>PDF reports</p>
+            <h2 className={`${H2} mt-5 max-w-[13ch]`}>Your results, ready to share</h2>
+            <p className={`${LEAD} mt-7 max-w-[42ch]`}>
+              Export weather and NOTAM reports, NAT route checks, airport notes, and departure details. Selected calculators and reference tools also export to PDF, including cold temperature corrections, flight time totals, and the metric table.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-text-secondary">
-              Save a copy on your device or share it with your crew.
-            </p>
+            <p className={`${LEAD} mt-4 max-w-[42ch]`}>Save a copy on your device or share it with your crew.</p>
           </ScrollReveal>
-          <ScrollReveal delay={100} className="feature-media">
-            <div className="feature-phones-duo report-phones">
-              {[
-                { screen: "/screen-notams-pdf.png", title: "Weather & NOTAMs", caption: "A multi-airport NOTAM report", alt: "Volo NOTAM report for Gazipaşa, Lisbon, and Ankara with the report title visible" },
-                { screen: "/screen-nat-pdf.png", title: "NAT HLA", caption: "Route verification and leg details", alt: "NAT HLA Route Verification PDF with its title, route table, and total distance" },
-              ].map((report) => (
+          <ScrollReveal delay={100} className="lg:col-span-6 lg:col-start-7">
+            <div className="feature-phones-duo !w-[min(100%,560px)]">
+              {reports.map((report) => (
                 <figure key={report.screen}>
                   <div className="feature-device">
                     <PhoneMockup screen={report.screen} alt={report.alt} />
                   </div>
-                  <figcaption className="report-caption">
-                    <span>{report.title}</span>
-                    {report.caption}
+                  <figcaption className="rule mt-6 border-t pt-4">
+                    <span className="fg block text-[15px] font-medium">{report.title}</span>
+                    <span className="fg2 mt-1 block text-[14px] leading-[1.45]">{report.caption}</span>
                   </figcaption>
                 </figure>
               ))}
@@ -298,96 +201,61 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── MORE TOOLS ── */}
-      <section id="calculators" className="section-space">
-        <div className="site-container">
-          <ScrollReveal>
-            <div className="mb-12 text-center">
-              <p className="mb-5 text-[14px] font-medium uppercase tracking-[0.15em] text-accent-cyan">
-                More Tools
-              </p>
-              <h2 className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-bold tracking-[-0.015em]">
-                Calculators and references
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <div className="calculator-grid">
-            {gridFeatures.map((feature, i) => (
-              <ScrollReveal key={feature.tag} delay={i * 70} className="min-w-0">
-                <div className="instrument-card h-full rounded-2xl border border-card-border/50 bg-card-bg/50 p-6 sm:p-8">
-                  <span className="mb-5 inline-block rounded-full border border-accent-cyan/15 bg-accent-cyan/5 px-3.5 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-accent-cyan">
-                    {feature.tag}
-                  </span>
-                  <h3 className="mb-3 text-[19px] font-semibold tracking-tight">{feature.title}</h3>
-                  <p className="text-[15px] leading-relaxed text-text-secondary">{feature.description}</p>
-                </div>
-              </ScrollReveal>
-            ))}
+      {/* ── 5 · Calculators and references, as a mosaic of instruments ── */}
+      <section id="tools" className="g-white relative z-10 px-gutter py-28 sm:py-36">
+        <div className="mx-auto max-w-page">
+          <div className="mb-12 grid gap-6 sm:mb-16 lg:grid-cols-12 lg:items-end">
+            <ScrollReveal className="lg:col-span-7">
+              <p className={LABEL}>More tools</p>
+              <h2 className={`${H2} mt-5`}>Calculators and references</h2>
+            </ScrollReveal>
+            <ScrollReveal delay={80} className="lg:col-span-4 lg:col-start-9">
+              <p className={LEAD}>Rest periods, slot times, cold temperature corrections, flight time totals, and altitudes in feet. No connection needed.</p>
+            </ScrollReveal>
           </div>
+          <ToolTiles tools={gridFeatures} />
         </div>
       </section>
 
-      <section id="faq" className="section-space">
-        <div className="site-container faq-layout">
-          <ScrollReveal>
-            <span className="section-label">Questions & answers</span>
-            <h2 className="feature-title">Using Volo</h2>
-            <p className="mt-5 max-w-[360px] text-base leading-relaxed text-text-secondary">
-              A few things to know before your next flight.
-            </p>
+      {/* ── 6 · Questions & answers ── */}
+      <section id="faq" data-nav-theme="dark" className="g-graphite relative z-10 px-gutter py-28 sm:py-36">
+        <div className="mx-auto grid max-w-page gap-x-16 gap-y-12 lg:grid-cols-12">
+          <ScrollReveal className="lg:col-span-4">
+            <p className={LABEL}>Questions & answers</p>
+            <h2 className={`${H2} mt-5`}>Using Volo</h2>
+            <p className={`${LEAD} mt-6 max-w-[26ch]`}>A few things to know before your next flight.</p>
           </ScrollReveal>
-          <ScrollReveal delay={100}><Faq /></ScrollReveal>
-        </div>
-      </section>
-
-      {/* ── QUOTE ── */}
-      <section className="py-16">
-        <div className="site-container max-w-[900px]">
-          <ScrollReveal>
-            <div className="relative rounded-2xl border border-card-border/30 bg-card-bg/30 px-6 py-10 text-center sm:px-12 sm:py-16 backdrop-blur-sm md:px-20">
-              <div className="pointer-events-none absolute left-8 top-6 text-[80px] leading-none text-accent-cyan/8 md:left-14 md:top-10">
-                &ldquo;
-              </div>
-              <p className="relative z-10 text-[22px] font-medium leading-[1.6] tracking-[-0.01em] md:text-[26px]">
-                Built with pilots on our team.
-                The tools we wished we had on every flight.
-              </p>
-              <p className="mt-10 text-[14px] tracking-wide text-text-dim">The Volo Team</p>
-            </div>
+          <ScrollReveal delay={100} className="lg:col-span-7 lg:col-start-6">
+            <Faq />
           </ScrollReveal>
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section className="relative overflow-clip py-20">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="animate-pulse-glow absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-cyan/[0.02] blur-[140px]" />
+      {/* ── 7 · From the team ── */}
+      <section aria-label="From the Volo team" className="g-slate relative z-10 px-gutter py-28 sm:py-36">
+        <ScrollReveal className="mx-auto max-w-page">
+          <figure>
+            <blockquote className={`${STATEMENT} max-w-[30ch]`}>
+              Built with pilots on our team. <span className="fg2">The tools we wished we had on every flight.</span>
+            </blockquote>
+            <figcaption className={`${LABEL} mt-10`}>The Volo Team</figcaption>
+          </figure>
+        </ScrollReveal>
+      </section>
+
+      {/* ── 8 · The call: a takeoff through the airport fence, in black and white, running into the footer ── */}
+      <section id="download" data-nav-theme="dark" className="g-black relative isolate z-10 overflow-hidden px-gutter py-36 sm:py-48">
+        <div aria-hidden="true" className="absolute inset-0 -z-10">
+          <Footage src="/footage/takeoff.mp4" poster="/footage/takeoff.jpg" className="[filter:grayscale(1)_contrast(1.15)_brightness(0.6)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,rgba(0,0,0,0.35),rgba(0,0,0,0.75))]" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,#000,transparent)]" />
+          <div className="absolute inset-x-0 top-0 h-1/4 bg-[linear-gradient(180deg,#000,transparent)]" />
         </div>
-        <div className="site-container relative z-10 max-w-[650px] text-center">
-          <ScrollReveal>
-            <h2 className="text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.15] tracking-[-0.02em]">
-              Ready for your next flight?
-            </h2>
-            <p className="mt-6 text-[17px] text-text-secondary">
-              Available now on the App Store.
-            </p>
-            <a
-              href={site.appStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-10 inline-flex items-center gap-4 rounded-xl bg-black px-6 py-3 transition-opacity hover:opacity-80"
-            >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-              </svg>
-              <div className="flex flex-col leading-tight text-white">
-                <span className="text-[10px] font-normal">Download on the</span>
-                <span className="text-[18px] font-semibold -mt-0.5">App Store</span>
-              </div>
-            </a>
-          </ScrollReveal>
-        </div>
+        <ScrollReveal className="mx-auto flex max-w-page flex-col items-center text-center">
+          <h2 className={H2}>Ready for your next flight?</h2>
+          <p className={`${LEAD} mt-5`}>Available now on the App Store.</p>
+          <AppStoreButton tone="light" className="mt-10" />
+        </ScrollReveal>
       </section>
     </main>
   );
