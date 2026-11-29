@@ -165,6 +165,17 @@ section[id] { scroll-margin-top: 4.5rem; }
   to { opacity: 1; transform: none; }
 }
 
+/* the opening's words, each out of a blur and a little below */
+.word-in {
+  display: inline-block;
+  opacity: 0;
+  animation: word-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes word-in {
+  from { opacity: 0; filter: blur(14px); transform: translateY(0.18em); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
 .scroll-reveal {
   transition:
     opacity 1050ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay),
@@ -321,70 +332,6 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 /* the screen's corners as a share of its own box, so they match the frame at any size */
 
-.ipad-wrap {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.35)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.2));
-}
-.ipad-screenshot {
-  position: absolute;
-  top: 2.2%;
-  left: 3.2%;
-  right: 3.2%;
-  bottom: 2.2%;
-  border-radius: 14px;
-  overflow: hidden;
-}
-.ipad-screenshot img {
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  display: block;
-}
-.ipad-frame-img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* the opening's two devices, scaling with their column */
-.hero-phones {
-  position: relative;
-  width: min(100%, 640px);
-  aspect-ratio: 1.18;
-  margin-inline: auto;
-}
-.hero-device { position: absolute; height: auto; }
-.hero-device-left {
-  z-index: 2;
-  width: 38%;
-  aspect-ratio: 938 / 1926;
-  left: 10%;
-  top: 12%;
-  animation: float-left 7s ease-in-out infinite;
-}
-.hero-device-right {
-  z-index: 1;
-  width: 47%;
-  aspect-ratio: 7 / 10;
-  left: 46%;
-  top: 6%;
-  animation: float-right 7s ease-in-out 0.6s infinite;
-}
-@keyframes float-left {
-  0%, 100% { transform: perspective(1800px) rotateZ(-10deg) rotateY(25deg) rotateX(3deg) translateY(0); }
-  50% { transform: perspective(1800px) rotateZ(-10deg) rotateY(25deg) rotateX(3deg) translateY(-10px); }
-}
-@keyframes float-right {
-  0%, 100% { transform: perspective(1800px) rotateZ(8deg) rotateY(-16deg) rotateX(4deg) scale(0.97) translateY(0); }
-  50% { transform: perspective(1800px) rotateZ(8deg) rotateY(-16deg) rotateX(4deg) scale(0.97) translateY(-8px); }
-}
-
 /* a phone in a column, keeping the frame's ratio */
 .feature-device {
   width: min(100%, 280px);
@@ -444,7 +391,6 @@ section[id] { scroll-margin-top: 4.5rem; }
   }
   .reveal-line { opacity: 1; -webkit-mask-image: none; mask-image: none; filter: none; transform: none; }
   .rise-in { opacity: 1; transform: none; }
+  .word-in { opacity: 1; filter: none; transform: none; }
   .scroll-reveal { opacity: 1 !important; transform: none !important; }
-  .hero-device-left { transform: perspective(1800px) rotateZ(-10deg) rotateY(25deg) rotateX(3deg); }
-  .hero-device-right { transform: perspective(1800px) rotateZ(8deg) rotateY(-16deg) rotateX(4deg) scale(0.97); }
 }

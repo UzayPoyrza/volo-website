@@ -2,11 +2,10 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /**
- * An iPhone and an iPad, built from a few rounded slabs at Apple's sizes in
- * millimetres: a titanium band with softened edges, black glass at the front
- * with the screenshot lit from within and the room reflected over it, frosted
- * glass at the back with the cameras, the buttons on the sides. Shared by the
- * opening (hero-scene) and the features (tour-scene).
+ * An iPhone, built from a few rounded slabs at Apple's sizes in millimetres:
+ * a titanium band with softened edges, black glass at the front with the
+ * screenshot lit from within, frosted glass at the back with the cameras, the
+ * buttons on the sides. Used by the features (tour-scene).
  */
 
 export const TAU = Math.PI * 2;
@@ -15,7 +14,6 @@ export const smooth = (a: number, b: number, x: number) => {
   const t = clamp01((x - a) / (b - a));
   return t * t * (3 - 2 * t);
 };
-export const easeOut = (t: number) => 1 - Math.pow(1 - clamp01(t), 4);
 /** frame-rate independent approach of `from` to `to` */
 export const damp = (from: number, to: number, rate: number, dt: number) => from + (to - from) * (1 - Math.exp(-rate * dt));
 
@@ -248,46 +246,6 @@ export function phone() {
   });
 }
 
-/** an iPad Pro 13-inch, 215.5 × 281.6 × 5.1 mm */
-export function pad() {
-  return device({
-    width: 215.5,
-    depth: 5.1,
-    edge: 0.9,
-    bezel: 7.55,
-    aspect: 2064 / 2752,
-    screenR: 9,
-    build(m, back, { w, h, gw, gh }) {
-      const top = button(m, 18, "x");
-      top.scale.y = 0.42;
-      top.position.set(w / 2 - 28, h / 2 - 0.1, 0);
-      back.parent!.add(top);
-      for (const from of [26, 44]) {
-        const b = button(m, 14);
-        b.scale.x = 0.42;
-        b.position.set(w / 2 - 0.1, h / 2 - from, 0);
-        back.parent!.add(b);
-      }
-      const pw = 17;
-      const ph = 28;
-      const inset = 8;
-      const cx = gw / 2 - inset - pw / 2;
-      const cy = gh / 2 - inset - ph / 2;
-      const plateau = new THREE.Mesh(slab(pw, ph, 8.5, 1.4, 0.5, 4), m.plateau);
-      plateau.position.set(cx, cy, -0.7);
-      back.add(plateau);
-      const l = lens(m, 6);
-      l.position.set(cx, cy + 5, -1.4);
-      back.add(l);
-      const lidar = dot(m.lens, 2.2);
-      lidar.position.set(cx + 3.6, cy - 8, -1.4 - 0.15);
-      const flash = dot(m.flash, 1.8);
-      flash.position.set(cx - 3.6, cy - 8, -1.4 - 0.15);
-      back.add(lidar, flash);
-    },
-  });
-}
-
 export type Stage = {
   renderer: THREE.WebGLRenderer;
   scene: THREE.Scene;
@@ -457,25 +415,5 @@ export function loop(el: Element, frame: (dt: number, time: number) => void) {
   return () => {
     io.disconnect();
     cancelAnimationFrame(raf);
-  };
-}
-
-/** the mouse's place over the window, -1 to 1 on each axis, smoothed; a touch screen keeps it at rest */
-export function pointer() {
-  const target = { x: 0, y: 0 };
-  const now = { x: 0, y: 0 };
-  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const move = (e: PointerEvent) => {
-    target.x = (e.clientX / window.innerWidth) * 2 - 1;
-    target.y = (e.clientY / window.innerHeight) * 2 - 1;
-  };
-  if (fine) window.addEventListener("pointermove", move, { passive: true });
-  return {
-    now,
-    step(dt: number) {
-      now.x = damp(now.x, target.x, 3, dt);
-      now.y = damp(now.y, target.y, 3, dt);
-    },
-    dispose: () => window.removeEventListener("pointermove", move),
   };
 }

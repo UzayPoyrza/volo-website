@@ -1,14 +1,14 @@
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { Footage } from "@/components/footage";
 import { PhoneMockup } from "@/components/devices";
-import { HeroDevices } from "@/components/hero-devices";
+import { Hero } from "@/components/hero";
 import { ScrollWords } from "@/components/scroll-words";
-import { AppStoreButton, ArrowLink } from "@/components/links";
+import { AppStoreButton } from "@/components/links";
 import { FeatureTour, type TourFeature } from "@/components/feature-tour";
 import { Testimonials } from "@/components/testimonials";
 import { ToolTiles, type Tool } from "@/components/tool-tiles";
 import { Faq } from "@/components/faq";
-import { H1, H2, LABEL, LEAD, STATEMENT } from "@/components/type";
+import { H2, LABEL, LEAD, STATEMENT } from "@/components/type";
 
 /* ── Data ── */
 const showcaseFeatures: TourFeature[] = [
@@ -101,7 +101,7 @@ export default function Home() {
       {/* ── 1 · The opening: the apron at dusk, held still while the page comes up over it; the claim, the call, the app; then, over the darkening apron, what it is in a sentence ── */}
       <section data-nav-theme="dark" className="g-black relative isolate overflow-hidden px-gutter [clip-path:inset(0)]">
         <div aria-hidden="true" className="fixed inset-0 -z-10">
-          <Footage src="/footage/apron.mp4" poster="/footage/apron.jpg" className="[filter:grayscale(1)_contrast(1.05)_brightness(0.8)]" />
+          <Footage src="/footage/apron.mp4" poster="/footage/apron.jpg" className="[filter:grayscale(1)_contrast(1.1)_brightness(0.55)_blur(3px)]" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.5)_42%,rgba(0,0,0,0.12)_100%)]" />
           <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(0,0,0,0.5),transparent)]" />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,#000_0%,rgba(0,0,0,0.55)_45%,transparent_100%)]" />
@@ -110,30 +110,7 @@ export default function Home() {
         {/* the apron darkens under the sentence that follows the claim */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-[75svh] -z-[5] bg-[linear-gradient(180deg,transparent,rgba(0,0,0,0.55)_35%,rgba(0,0,0,0.8))]" />
 
-        <div data-hero className="mx-auto grid min-h-svh w-full max-w-page items-center gap-x-12 gap-y-6 pb-10 pt-32 lg:grid-cols-12 lg:pb-16 lg:pt-28">
-          <div className="relative z-10 lg:col-span-6 [text-shadow:0_1px_2px_rgba(0,0,0,0.25),0_2px_28px_rgba(0,0,0,0.4)]">
-            <p className="rise-in text-[15px] font-medium text-white/70">The airline pilot companion</p>
-            <h1 className={`${H1} mt-6`}>
-              <span className="reveal-line" style={{ animationDelay: "0.15s" }}>All your</span>
-              <span className="reveal-line" style={{ animationDelay: "0.45s" }}>flight preparation.</span>
-              <span className="reveal-line text-accent-cyan" style={{ animationDelay: "0.8s" }}>In seconds.</span>
-            </h1>
-            <p className="rise-in mt-7 max-w-[32rem] text-[clamp(1.0625rem,1.3vw,1.25rem)] leading-[1.5] text-white/75" style={{ animationDelay: "1.15s" }}>
-              Save ≈30 minutes per flight with METARs, TAFs, NOTAMs, NAT routes, departure tools, and calculators in one place.
-            </p>
-            <div className="rise-in mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 [text-shadow:none]" style={{ animationDelay: "1.3s" }}>
-              <AppStoreButton tone="light" />
-              <ArrowLink href="#features">Explore the tools</ArrowLink>
-            </div>
-          </div>
-
-          {/* the devices in 3D, given room to turn past their column */}
-          <div className="relative h-[min(112vw,560px)] lg:col-span-6 lg:h-[min(80svh,780px)]">
-            <div className="absolute -inset-x-[8%] -inset-y-[6%] lg:-inset-x-[14%]">
-              <HeroDevices />
-            </div>
-          </div>
-        </div>
+        <Hero />
 
         <div className="relative z-10 mx-auto max-w-page pb-44 pt-24 sm:pb-56 sm:pt-32">
           <ScrollWords

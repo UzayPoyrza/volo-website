@@ -11,15 +11,3 @@ export function PhoneMockup({ screen, alt = "App screenshot", eager = false }: {
     </div>
   );
 }
-
-/** an iPad: the screenshot under the frame */
-export function IPadMockup({ screen, alt }: { screen: string; alt: string }) {
-  return (
-    <div className="ipad-wrap">
-      <div className="ipad-screenshot">
-        <img src={screen} alt={alt} decoding="async" />
-      </div>
-      <img className="ipad-frame-img" src="/ipad-frame.png" alt="" decoding="async" />
-    </div>
-  );
-}
