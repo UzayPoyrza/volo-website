@@ -70,6 +70,19 @@ export function Footer() {
             </span>
           </div>
         </div>
+        <a
+          href="https://vimina.ai"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Powered by Vimina"
+          className="mt-12 inline-flex min-h-11 items-center gap-3 text-[12px] leading-6 text-white/50 transition-colors hover:text-white sm:min-h-0"
+        >
+          Powered by
+          <span
+            aria-hidden="true"
+            className="inline-block h-5 w-[75px] bg-current [mask:url(/vimina-lockup.png)_left_center/contain_no-repeat]"
+          />
+        </a>
       </div>
     </footer>
   );
