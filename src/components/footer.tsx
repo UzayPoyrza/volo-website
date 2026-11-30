@@ -43,6 +43,19 @@ export function Footer() {
             <p className="mt-4 text-[12px] leading-6 text-white/50">
               &copy; {new Date().getFullYear()} LaunchSpace LLC. All rights reserved.
             </p>
+            <a
+              href="https://vimina.ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Powered by Vimina"
+              className="mt-1 inline-flex min-h-11 items-center gap-3 text-[12px] leading-6 text-white/50 transition-colors hover:text-white sm:min-h-0"
+            >
+              Powered by
+              <span
+                aria-hidden="true"
+                className="inline-block h-5 w-[75px] bg-current [mask:url(/vimina-lockup.png)_left_center/contain_no-repeat]"
+              />
+            </a>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-9 lg:contents">
             {COLUMNS.map((col) => (
@@ -70,19 +83,6 @@ export function Footer() {
             </span>
           </div>
         </div>
-        <a
-          href="https://vimina.ai"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Powered by Vimina"
-          className="mt-12 inline-flex min-h-11 items-center gap-3 text-[12px] leading-6 text-white/50 transition-colors hover:text-white sm:min-h-0"
-        >
-          Powered by
-          <span
-            aria-hidden="true"
-            className="inline-block h-5 w-[75px] bg-current [mask:url(/vimina-lockup.png)_left_center/contain_no-repeat]"
-          />
-        </a>
       </div>
     </footer>
   );
