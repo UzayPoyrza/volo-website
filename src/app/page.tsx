@@ -220,10 +220,10 @@ export default function Home() {
         </ScrollReveal>
       </section>
 
-      {/* ── 8 · The call: a takeoff through the airport fence, in black and white, running into the footer ── */}
+      {/* ── 8 · The call: a plane climbing out overhead, in black and white, running into the footer ── */}
       <section id="download" data-nav-theme="dark" className="g-black relative isolate z-10 overflow-hidden px-gutter py-36 sm:py-48">
         <div aria-hidden="true" className="absolute inset-0 -z-10">
-          <Footage src="/footage/takeoff.mp4" poster="/footage/takeoff.jpg" className="[filter:grayscale(1)_contrast(1.15)_brightness(0.6)]" />
+          <Footage src="/footage/climb.mp4" poster="/footage/climb.jpg" className="[filter:grayscale(1)_contrast(1.15)_brightness(0.6)]" />
           <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,rgba(0,0,0,0.35),rgba(0,0,0,0.75))]" />
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,#000,transparent)]" />
           <div className="absolute inset-x-0 top-0 h-1/4 bg-[linear-gradient(180deg,#000,transparent)]" />
